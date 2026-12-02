@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D1220">
+<title>Сейчас — dreamwinwin</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="/sport-site/static/icon.svg?v=1795231068" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sport-site/static/style.css?v=1795231068">
+<script src="/sport-site/static/app.js?v=1795231068" defer></script>
+</head>
+
+<body data-built="2026-12-03T00:27:00+03:00">
+<a class="skip" href="#main">К содержимому</a>
+<aside class="side">
+  <a class="brand" href="/sport-site/" aria-label="dreamwinwin, на главную"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="word">dreamwinwin</span></a>
+  <nav aria-label="Разделы">
+    
+    <a href="/sport-site/" data-nav="1" aria-current="page"><i class="pill" aria-hidden="true"></i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Сейчас</span><kbd>1</kbd></a>
+    
+    <a href="/sport-site/bets" data-nav="2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M4 11h16M8 15h3"/></svg><span>Ставки</span><kbd>2</kbd></a>
+    
+    <a href="/sport-site/reports" data-nav="3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>Отчеты</span><kbd>3</kbd></a>
+    
+    <a href="/sport-site/tactics" data-nav="4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Тактики</span><kbd>4</kbd></a>
+    
+    <a href="/sport-site/status" data-nav="5"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Состояние</span><kbd>5</kbd></a>
+    
+  </nav>
+  <div class="side-foot">
+    <button type="button" data-act="palette"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Команды</span><kbd>⌘K</kbd></button>
+    <button type="button" data-act="theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Тема</span><kbd>T</kbd></button>
+    <button type="button" data-act="keys"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg><span>Клавиши</span><kbd>?</kbd></button>
+  </div>
+</aside>
+<div class="shell">
+  <header class="bar">
+    <div class="bar-left">
+      <div class="live live-night" title="Последняя проверка сервиса: 23:55">
+        <i></i><span>Ночь, снимки с 10:00</span>
+      </div>
+      <button type="button" class="ring" data-act="refresh" title="Данные обновляются сами раз в минуту. Нажми, чтобы обновить сейчас (R)" aria-label="Обновить данные">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" cx="18" cy="18" r="14"/><circle class="pr" cx="18" cy="18" r="14" pathLength="100"/><path class="ar" d="M18 11v7l4 3"/></svg>
+      </button>
+    </div>
+    <div class="bar-mid"><label class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Команда или рынок" autocomplete="off" aria-label="Поиск по матчам и рынкам"><kbd>/</kbd></label></div>
+    <div class="bar-right">
+      <a class="bank" href="/sport-site/bets" title="Способ 1 · От вероятности"><small>С1</small><b data-count="6200" data-count-key="bank-s1">6 200</b><em class="neg">-3 800</em></a><a class="bank" href="/sport-site/bets" title="Способ 2 · От прогноза"><small>С2</small><b data-count="12230" data-count-key="bank-s2">12 230</b><em class="pos">+2 230</em></a>
+      
+      <time class="clock" id="clock" aria-label="Время в Москве">00:27</time>
+      <button type="button" class="tbtn" data-act="theme" aria-label="Сменить тему" title="Сменить тему (T)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    </div>
+  </header>
+  <div class="stale" id="stale" role="status" hidden><i></i><p><b></b> <span></span></p><button type="button" class="btn-sm" data-act="refresh" title="Проверить, не прислал ли Mac свежие данные (R)">Обновить</button></div>
+  <main id="main">
+
+<div class="head" data-value-count="0">
+  <div>
+    <p class="over">воскресенье</p>
+    <h1>22 ноября</h1>
+  </div>
+  <div class="daynav">
+    <a class="btn icon" href="/sport-site/day/2026-11-21/" data-day="prev" title="Предыдущий день (←)" aria-label="Предыдущий день"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <a class="btn" href="/sport-site/">Сегодня</a>
+    <a class="btn icon" href="/sport-site/day/2026-11-23/" data-day="next" title="Следующий день (→)" aria-label="Следующий день"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</div>
+
+
+<dl class="strip">
+  <div><dt>Матчей</dt><dd data-count="14">14</dd></div>
+  <div><dt>Снимков</dt><dd><span data-count="42">42</span><small> из 42</small></dd></div>
+  <div><dt>Ставок за день</dt><dd data-count="5">5</dd></div>
+  <div><dt>Следующий снимок</dt><dd>—<small class="who">прошедший день</small></dd></div>
+</dl>
+
+<form class="filter" id="filter" method="get" data-min="0" data-grp="">
+  <input type="hidden" name="day" value="2026-11-22">
+  <div class="seg" role="group" aria-label="Перевес от">
+    <span class="seg-l">Перевес от</span>
+    <button type="submit" name="min" value="0" data-min="0" aria-pressed="true">0%</button><button type="submit" name="min" value="2" data-min="2">2%</button><button type="submit" name="min" value="4" data-min="4">4%</button><button type="submit" name="min" value="6" data-min="6">6%</button><button type="submit" name="min" value="10" data-min="10">10%</button>
+  </div>
+  <div class="chips" role="group" aria-label="Группа рынков">
+    <button type="submit" name="grp" value="" data-grp="" aria-pressed="true">Все рынки</button>
+    <button type="submit" name="grp" value="main" data-grp="main">Исходы</button><button type="submit" name="grp" value="line" data-grp="line">Тоталы и форы</button><button type="submit" name="grp" value="half" data-grp="half">Таймы</button><button type="submit" name="grp" value="exotic" data-grp="exotic">Экзотика</button>
+  </div>
+  <div class="chips"><button type="button" data-only aria-pressed="false" title="Показать только рынки, по которым поставлена виртуальная ставка (E)">Только ставки</button></div>
+  <button type="button" class="btn ghost" data-reset hidden title="Сбросить фильтры (0)">Сбросить</button>
+</form>
+
+
+
+
+
+<section class="top" aria-labelledby="top-h">
+  <div class="sec-h"><h2 id="top-h">Лучшее сейчас</h2><p>Самый большой перевес среди матчей, которые еще не начались</p></div>
+  <ol class="rows best">
+    
+<li class="row" data-ev="0.3" data-grp="half" data-key="ah:2h:away:2.5" data-odds="1.12" data-p="0.89566" data-fair="1.116" data-tact="" style="--i:0;--w:2%">
+  <span class="label"><a class="from" href="#m4"><time>17:00</time> Париж – Анже</a><b>2т Ф2 (+2.5)</b><small class="ex">Во втором тайме: Анже не проиграет больше чем в 2 мяча</small></span>
+  <span class="move"></span>
+  <span class="odds">1.12</span>
+  <span class="fair" title="Справедливая цена по модели">1.12</span>
+  <span class="edge"><i></i><b>+0.3%</b></span>
+</li>
+
+<li class="row" data-ev="0.1" data-grp="half" data-key="tot:2h:home:u:1.5" data-odds="1.6" data-p="0.62564" data-fair="1.598" data-prev="1.51" data-tact="" style="--i:1;--w:1%">
+  <span class="label"><a class="from" href="#m4"><time>17:00</time> Париж – Анже</a><b>2т ИТ1 М 1.5</b><small class="ex">Париж во втором тайме забьет меньше 1.5: не больше 1</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 1.51">▲ 1.51</i></span>
+  <span class="odds">1.60</span>
+  <span class="fair" title="Справедливая цена по модели">1.60</span>
+  <span class="edge"><i></i><b>+0.1%</b></span>
+</li>
+
+<li class="row" data-ev="5.7" data-grp="line" data-key="tot:ft:home:u:2.5" data-odds="1.83" data-p="0.57763" data-fair="1.731" data-prev="1.71" data-tact="В1" style="--i:2;--w:38%">
+  <span class="label"><a class="from" href="#m4"><time>17:00</time> Париж – Анже</a><b>ИТ1 М 2.5</b> <small class="tact">В1</small><small class="ex">Париж забьет меньше 2.5: не больше 2</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 1.71">▲ 1.71</i></span>
+  <span class="odds">1.83</span>
+  <span class="fair" title="Справедливая цена по модели">1.73</span>
+  <span class="edge"><i></i><b>+5.7%</b></span>
+</li>
+
+<li class="row" data-ev="0.4" data-grp="line" data-key="tot:ft:home:u:3.0" data-odds="1.38" data-p="0.57763" data-fair="1.372" data-tact="В1" style="--i:3;--w:3%">
+  <span class="label"><a class="from" href="#m4"><time>17:00</time> Париж – Анже</a><b>ИТ1 М 3.0</b> <small class="tact">В1</small><small class="ex">Париж забьет меньше 3: не больше 2; если будет ровно 3 гола, ставку вернут</small></span>
+  <span class="move"></span>
+  <span class="odds">1.38</span>
+  <span class="fair" title="Справедливая цена по модели">1.37</span>
+  <span class="edge"><i></i><b>+0.4%</b></span>
+</li>
+
+<li class="row" data-ev="0.3" data-grp="line" data-key="ah:ft:away:1.5" data-odds="1.96" data-p="0.51172" data-fair="1.954" data-prev="1.93" data-tact="В1" style="--i:4;--w:2%">
+  <span class="label"><a class="from" href="#m4"><time>17:00</time> Париж – Анже</a><b>Ф2 (+1.5)</b> <small class="tact">В1</small><small class="ex">Анже не проиграет больше чем в 1 мяч</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 1.93">▲ 1.93</i></span>
+  <span class="odds">1.96</span>
+  <span class="fair" title="Справедливая цена по модели">1.95</span>
+  <span class="edge"><i></i><b>+0.3%</b></span>
+</li>
+
+<li class="row" data-ev="1.1" data-grp="line" data-key="tot:ft:all:u:3.5" data-odds="1.98" data-p="0.51073" data-fair="1.958" data-prev="1.8" data-tact="В1" style="--i:5;--w:7%">
+  <span class="label"><a class="from" href="#m7"><time>18:15</time> Расинг Сантандер – Реал Сосьедад</a><b>ТМ 3.5</b> <small class="tact">В1</small><small class="ex">Голов в матче меньше 3.5: не больше 3</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 1.8">▲ 1.80</i></span>
+  <span class="odds">1.98</span>
+  <span class="fair" title="Справедливая цена по модели">1.96</span>
+  <span class="edge"><i></i><b>+1.1%</b></span>
+</li>
+
+  </ol>
+</section>
+
+
+<div class="sec-h"><h2>Матчи</h2><p>Коэффициент Winline, справедливая цена и перевес по последнему снимку. Щелчок по строке раскрывает расчет.</p></div>
+
+
+<article class="match started" id="m1" data-match="Ювентус – Венеция" data-url="https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17067667" tabindex="-1" style="--vt:m1;--n:0">
+  <header class="m-head">
+    <div class="kick"><time>14:30</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:264" aria-hidden="true"><b>ЮВ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/111.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Ювентус</h3>
+      <h3><span class="crest logo" style="--h:178" aria-hidden="true"><b>ВЕ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/17530.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Венеция</h3>
+      <p class="meta">Италия: Серия A, <span class="warn">пара под вопросом</span></p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17067667" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 14:20</span>
+    <span>ориентир внешний</span><span>маржа 5.4%</span><span>рынков 327</span></p>
+  
+  <p class="none">Рынков с таким перевесом нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m2" data-match="Барселона – Вильярреал" data-url="https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17076575" tabindex="-1" style="--vt:m2;--n:1">
+  <header class="m-head">
+    <div class="kick"><time>16:00</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:216" aria-hidden="true"><b>БА</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/83.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Барселона</h3>
+      <h3><span class="crest logo" style="--h:300" aria-hidden="true"><b>ВИ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/102.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Вильярреал</h3>
+      <p class="meta">Испания: Ла Лига</p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17076575" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 15:50</span>
+    <span>ориентир внешний</span><span>маржа 5.8%</span><span>рынков 267</span></p>
+  
+  <div class="cols" aria-hidden="true"><span>Рынок</span><span></span><span>Winline</span><span>Цена</span><span>Перевес</span></div>
+  <ul class="rows">
+    
+<li class="row" data-ev="3.1" data-grp="half" data-key="tot:1h:home:o:2.0" data-odds="3.5" data-p="0.22047" data-fair="3.357" data-tact="" style="--i:0;--w:21%">
+  <span class="label"><b>1т ИТ1 Б 2.0</b><small class="ex">Барселона в первом тайме забьет больше 2: нужно 3 и больше; если будет ровно 2 гола, ставку вернут</small></span>
+  <span class="move"></span>
+  <span class="odds">3.50</span>
+  <span class="fair" title="Справедливая цена по модели">3.36</span>
+  <span class="edge"><i></i><b>+3.1%</b></span>
+</li>
+
+  </ul>
+  <button type="button" class="more" hidden></button>
+  <p class="none" hidden>Под выбранный фильтр рынков нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m3" data-match="Халл Сити – Брайтон" data-url="https://winline.ru/stavki/sport/futbol/angliya/apl/17061360" tabindex="-1" style="--vt:m3;--n:2">
+  <header class="m-head">
+    <div class="kick"><time>17:00</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:76" aria-hidden="true"><b>ХС</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/306.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Халл Сити</h3>
+      <h3><span class="crest logo" style="--h:336" aria-hidden="true"><b>БР</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/331.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Брайтон</h3>
+      <p class="meta">Англия: АПЛ, <span class="warn">пара под вопросом</span></p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/angliya/apl/17061360" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 16:50</span>
+    <span>ориентир внешний</span><span>маржа 5.4%</span><span>рынков 332</span></p>
+  
+  <p class="none">Рынков с таким перевесом нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m4" data-match="Париж – Анже" data-url="https://winline.ru/stavki/sport/futbol/francziya/liga_1/17065738" tabindex="-1" style="--vt:m4;--n:3">
+  <header class="m-head">
+    <div class="kick"><time>17:00</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:171" aria-hidden="true"><b>ПА</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/6851.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Париж</h3>
+      <h3><span class="crest logo" style="--h:72" aria-hidden="true"><b>АН</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/7868.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Анже</h3>
+      <p class="meta">Франция: Лига 1, <span class="warn">пара под вопросом</span></p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/francziya/liga_1/17065738" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 16:50</span>
+    <span>ориентир внешний</span><span>маржа 4.5%</span><span>рынков 262</span></p>
+  
+  <div class="cols" aria-hidden="true"><span>Рынок</span><span></span><span>Winline</span><span>Цена</span><span>Перевес</span></div>
+  <ul class="rows">
+    
+<li class="row" data-ev="0.3" data-grp="half" data-key="ah:2h:away:2.5" data-odds="1.12" data-p="0.89566" data-fair="1.116" data-tact="" style="--i:0;--w:2%">
+  <span class="label"><b>2т Ф2 (+2.5)</b><small class="ex">Во втором тайме: Анже не проиграет больше чем в 2 мяча</small></span>
+  <span class="move"></span>
+  <span class="odds">1.12</span>
+  <span class="fair" title="Справедливая цена по модели">1.12</span>
+  <span class="edge"><i></i><b>+0.3%</b></span>
+</li>
+
+<li class="row" data-ev="0.1" data-grp="half" data-key="tot:2h:home:u:1.5" data-odds="1.6" data-p="0.62564" data-fair="1.598" data-prev="1.51" data-tact="" style="--i:1;--w:1%">
+  <span class="label"><b>2т ИТ1 М 1.5</b><small class="ex">Париж во втором тайме забьет меньше 1.5: не больше 1</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 1.51">▲ 1.51</i></span>
+  <span class="odds">1.60</span>
+  <span class="fair" title="Справедливая цена по модели">1.60</span>
+  <span class="edge"><i></i><b>+0.1%</b></span>
+</li>
+
+<li class="row" data-ev="5.7" data-grp="line" data-key="tot:ft:home:u:2.5" data-odds="1.83" data-p="0.57763" data-fair="1.731" data-prev="1.71" data-tact="В1" style="--i:2;--w:38%">
+  <span class="label"><b>ИТ1 М 2.5</b> <small class="tact">В1</small><small class="ex">Париж забьет меньше 2.5: не больше 2</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 1.71">▲ 1.71</i></span>
+  <span class="odds">1.83</span>
+  <span class="fair" title="Справедливая цена по модели">1.73</span>
+  <span class="edge"><i></i><b>+5.7%</b></span>
+</li>
+
+<li class="row" data-ev="0.4" data-grp="line" data-key="tot:ft:home:u:3.0" data-odds="1.38" data-p="0.57763" data-fair="1.372" data-tact="В1" style="--i:3;--w:3%">
+  <span class="label"><b>ИТ1 М 3.0</b> <small class="tact">В1</small><small class="ex">Париж забьет меньше 3: не больше 2; если будет ровно 3 гола, ставку вернут</small></span>
+  <span class="move"></span>
+  <span class="odds">1.38</span>
+  <span class="fair" title="Справедливая цена по модели">1.37</span>
+  <span class="edge"><i></i><b>+0.4%</b></span>
+</li>
+
+<li class="row" data-ev="0.3" data-grp="line" data-key="ah:ft:away:1.5" data-odds="1.96" data-p="0.51172" data-fair="1.954" data-prev="1.93" data-tact="В1" style="--i:4;--w:2%">
+  <span class="label"><b>Ф2 (+1.5)</b> <small class="tact">В1</small><small class="ex">Анже не проиграет больше чем в 1 мяч</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 1.93">▲ 1.93</i></span>
+  <span class="odds">1.96</span>
+  <span class="fair" title="Справедливая цена по модели">1.95</span>
+  <span class="edge"><i></i><b>+0.3%</b></span>
+</li>
+
+<li class="row" data-ev="0.9" data-grp="half" data-key="tot:2h:all:u:1.5" data-odds="2.13" data-p="0.4736" data-fair="2.111" data-prev="1.96" data-tact="" style="--i:5;--w:6%">
+  <span class="label"><b>2т ТМ 1.5</b><small class="ex">Голов во втором тайме меньше 1.5: не больше 1</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 1.96">▲ 1.96</i></span>
+  <span class="odds">2.13</span>
+  <span class="fair" title="Справедливая цена по модели">2.11</span>
+  <span class="edge"><i></i><b>+0.9%</b></span>
+</li>
+
+<li class="row" data-ev="0.4" data-grp="half" data-key="dc:2h:X2" data-odds="2.38" data-p="0.42167" data-fair="2.372" data-prev="2.18" data-tact="" style="--i:6;--w:2%">
+  <span class="label"><b>2т X2</b><small class="ex">Анже не проиграет второй тайм: считаются только его голы</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.18">▲ 2.18</i></span>
+  <span class="odds">2.38</span>
+  <span class="fair" title="Справедливая цена по модели">2.37</span>
+  <span class="edge"><i></i><b>+0.4%</b></span>
+</li>
+
+<li class="row" data-ev="5.7" data-grp="line" data-key="tot:ft:all:u:2.5" data-odds="2.78" data-p="0.38028" data-fair="2.63" data-prev="2.46" data-tact="" style="--i:7;--w:38%">
+  <span class="label"><b>ТМ 2.5</b><small class="ex">Голов в матче меньше 2.5: не больше 2</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.46">▲ 2.46</i></span>
+  <span class="odds">2.78</span>
+  <span class="fair" title="Справедливая цена по модели">2.63</span>
+  <span class="edge"><i></i><b>+5.7%</b></span>
+</li>
+
+<li class="row" data-ev="3.5" data-grp="line" data-key="tot:ft:home:u:2.0" data-odds="2.45" data-p="0.31508" data-fair="2.341" data-tact="" style="--i:8;--w:23%">
+  <span class="label"><b>ИТ1 М 2.0</b><small class="ex">Париж забьет меньше 2: не больше 1; если будет ровно 2 гола, ставку вернут</small></span>
+  <span class="move"></span>
+  <span class="odds">2.45</span>
+  <span class="fair" title="Справедливая цена по модели">2.34</span>
+  <span class="edge"><i></i><b>+3.5%</b></span>
+</li>
+
+<li class="row" data-ev="0.3" data-grp="exotic" data-key="bt:Нет:u:2.5" data-odds="3.4" data-p="0.29499" data-fair="3.39" data-prev="3.1" data-tact="" style="--i:9;--w:2%">
+  <span class="label"><b>Обе забьют нет и ТМ 2.5</b><small class="ex">Хотя бы одна команда не забьет, и голов будет меньше 2.5 (не больше 2)</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 3.1">▲ 3.10</i></span>
+  <span class="odds">3.40</span>
+  <span class="fair" title="Справедливая цена по модели">3.39</span>
+  <span class="edge"><i></i><b>+0.3%</b></span>
+</li>
+
+<li class="row" data-ev="1.6" data-grp="line" data-key="ah:ft:away:1.0" data-odds="2.75" data-p="0.28839" data-fair="2.693" data-prev="2.6" data-tact="" style="--i:10;--w:11%">
+  <span class="label"><b>Ф2 (+1.0)</b><small class="ex">Анже не проиграет: победа или ничья; если Анже проиграет ровно в 1 мяч, ставку вернут</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.6">▲ 2.60</i></span>
+  <span class="odds">2.75</span>
+  <span class="fair" title="Справедливая цена по модели">2.69</span>
+  <span class="edge"><i></i><b>+1.6%</b></span>
+</li>
+
+<li class="row" data-ev="1.4" data-grp="half" data-key="tot:2h:all:u:1.0" data-odds="4.11" data-p="0.17377" data-fair="4.029" data-prev="3.45" data-tact="" style="--i:11;--w:9%">
+  <span class="label"><b>2т ТМ 1.0</b><small class="ex">Голов во втором тайме меньше 1: нужно 0; если будет ровно 1 гол, ставку вернут</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 3.45">▲ 3.45</i></span>
+  <span class="odds">4.11</span>
+  <span class="fair" title="Справедливая цена по модели">4.03</span>
+  <span class="edge"><i></i><b>+1.4%</b></span>
+</li>
+
+<li class="row" data-ev="2.9" data-grp="line" data-key="tot:ft:all:u:2.0" data-odds="4.9" data-p="0.16631" data-fair="4.726" data-prev="4.2" data-tact="" style="--i:12;--w:19%">
+  <span class="label"><b>ТМ 2.0</b><small class="ex">Голов в матче меньше 2: не больше 1; если будет ровно 2 гола, ставку вернут</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 4.2">▲ 4.20</i></span>
+  <span class="odds">4.90</span>
+  <span class="fair" title="Справедливая цена по модели">4.73</span>
+  <span class="edge"><i></i><b>+2.9%</b></span>
+</li>
+
+<li class="row" data-ev="2.3" data-grp="half" data-key="x12:2h:П2" data-odds="8.0" data-p="0.12785" data-fair="7.821" data-prev="6.8" data-tact="" style="--i:13;--w:15%">
+  <span class="label"><b>2т П2</b><small class="ex">Анже выиграет второй тайм: считаются только его голы</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 6.8">▲ 6.80</i></span>
+  <span class="odds">8.00</span>
+  <span class="fair" title="Справедливая цена по модели">7.82</span>
+  <span class="edge"><i></i><b>+2.3%</b></span>
+</li>
+
+  </ul>
+  <button type="button" class="more" hidden></button>
+  <p class="none" hidden>Под выбранный фильтр рынков нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m5" data-match="Болонья – Удинезе" data-url="https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17067672" tabindex="-1" style="--vt:m5;--n:4">
+  <header class="m-head">
+    <div class="kick"><time>17:00</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:96" aria-hidden="true"><b>БО</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/107.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Болонья</h3>
+      <h3><span class="crest logo" style="--h:147" aria-hidden="true"><b>УД</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/118.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Удинезе</h3>
+      <p class="meta">Италия: Серия A</p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17067672" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 16:50</span>
+    <span>ориентир внешний</span><span>маржа 4.9%</span><span>рынков 320</span></p>
+  
+  <p class="none">Рынков с таким перевесом нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m6" data-match="Сассуоло – Дженоа" data-url="https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17067630" tabindex="-1" style="--vt:m6;--n:5">
+  <header class="m-head">
+    <div class="kick"><time>17:00</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:262" aria-hidden="true"><b>СА</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/3997.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Сассуоло</h3>
+      <h3><span class="crest logo" style="--h:85" aria-hidden="true"><b>ДЖ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/3263.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Дженоа</h3>
+      <p class="meta">Италия: Серия A, <span class="warn">пара под вопросом</span></p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17067630" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 16:50</span>
+    <span>ориентир внешний</span><span>маржа 4.5%</span><span>рынков 322</span></p>
+  
+  <p class="none">Рынков с таким перевесом нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m7" data-match="Расинг Сантандер – Реал Сосьедад" data-url="https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17076571" tabindex="-1" style="--vt:m7;--n:6">
+  <header class="m-head">
+    <div class="kick"><time>18:15</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:52" aria-hidden="true"><b>РС</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/87.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Расинг Сантандер</h3>
+      <h3><span class="crest logo" style="--h:10" aria-hidden="true"><b>РС</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/89.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Реал Сосьедад</h3>
+      <p class="meta">Испания: Ла Лига</p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17076571" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 18:05</span>
+    <span>ориентир внешний</span><span>маржа 5.8%</span><span>рынков 263</span></p>
+  
+  <div class="cols" aria-hidden="true"><span>Рынок</span><span></span><span>Winline</span><span>Цена</span><span>Перевес</span></div>
+  <ul class="rows">
+    
+<li class="row" data-ev="1.1" data-grp="line" data-key="tot:ft:all:u:3.5" data-odds="1.98" data-p="0.51073" data-fair="1.958" data-prev="1.8" data-tact="В1" style="--i:0;--w:7%">
+  <span class="label"><b>ТМ 3.5</b> <small class="tact">В1</small><small class="ex">Голов в матче меньше 3.5: не больше 3</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 1.8">▲ 1.80</i></span>
+  <span class="odds">1.98</span>
+  <span class="fair" title="Справедливая цена по модели">1.96</span>
+  <span class="edge"><i></i><b>+1.1%</b></span>
+</li>
+
+<li class="row" data-ev="4.6" data-grp="line" data-key="tot:ft:away:u:2.0" data-odds="1.9" data-p="0.40812" data-fair="1.787" data-tact="В1" style="--i:1;--w:31%">
+  <span class="label"><b>ИТ2 М 2.0</b> <small class="tact">В1</small><small class="ex">Реал Сосьедад забьет меньше 2: не больше 1; если будет ровно 2 гола, ставку вернут</small></span>
+  <span class="move"></span>
+  <span class="odds">1.90</span>
+  <span class="fair" title="Справедливая цена по модели">1.79</span>
+  <span class="edge"><i></i><b>+4.6%</b></span>
+</li>
+
+<li class="row" data-ev="2.0" data-grp="line" data-key="tot:ft:away:u:1.5" data-odds="2.5" data-p="0.40812" data-fair="2.45" data-prev="2.27" data-tact="В1" style="--i:2;--w:14%">
+  <span class="label"><b>ИТ2 М 1.5</b> <small class="tact">В1</small><small class="ex">Реал Сосьедад забьет меньше 1.5: не больше 1</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.27">▲ 2.27</i></span>
+  <span class="odds">2.50</span>
+  <span class="fair" title="Справедливая цена по модели">2.45</span>
+  <span class="edge"><i></i><b>+2.0%</b></span>
+</li>
+
+<li class="row" data-ev="4.3" data-grp="half" data-key="tot:2h:all:u:2.0" data-odds="1.9" data-p="0.40443" data-fair="1.794" data-prev="1.62" data-tact="" style="--i:3;--w:29%">
+  <span class="label"><b>2т ТМ 2.0</b><small class="ex">Голов во втором тайме меньше 2: не больше 1; если будет ровно 2 гола, ставку вернут</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 1.62">▲ 1.62</i></span>
+  <span class="odds">1.90</span>
+  <span class="fair" title="Справедливая цена по модели">1.79</span>
+  <span class="edge"><i></i><b>+4.3%</b></span>
+</li>
+
+<li class="row" data-ev="2.3" data-grp="half" data-key="tot:2h:all:u:1.5" data-odds="2.53" data-p="0.40443" data-fair="2.473" data-prev="2.16" data-tact="" style="--i:4;--w:15%">
+  <span class="label"><b>2т ТМ 1.5</b><small class="ex">Голов во втором тайме меньше 1.5: не больше 1</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.16">▲ 2.16</i></span>
+  <span class="odds">2.53</span>
+  <span class="fair" title="Справедливая цена по модели">2.47</span>
+  <span class="edge"><i></i><b>+2.3%</b></span>
+</li>
+
+<li class="row" data-ev="5.3" data-grp="half" data-key="tot:2h:away:u:0.5" data-odds="3.15" data-p="0.3343" data-fair="2.991" data-prev="2.55" data-tact="" style="--i:5;--w:35%">
+  <span class="label"><b>2т ИТ2 М 0.5</b><small class="ex">Реал Сосьедад во втором тайме забьет меньше 0.5: не больше 0</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.55">▲ 2.55</i></span>
+  <span class="odds">3.15</span>
+  <span class="fair" title="Справедливая цена по модели">2.99</span>
+  <span class="edge"><i></i><b>+5.3%</b></span>
+</li>
+
+<li class="row" data-ev="0.7" data-grp="half" data-key="x12:2h:X" data-odds="3.2" data-p="0.31482" data-fair="3.176" data-prev="2.95" data-tact="" style="--i:6;--w:5%">
+  <span class="label"><b>2т X</b><small class="ex">Второй тайм закончится вничью: считаются только его голы</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.95">▲ 2.95</i></span>
+  <span class="odds">3.20</span>
+  <span class="fair" title="Справедливая цена по модели">3.18</span>
+  <span class="edge"><i></i><b>+0.7%</b></span>
+</li>
+
+<li class="row" data-ev="4.9" data-grp="line" data-key="tot:ft:all:u:3.0" data-odds="2.8" data-p="0.29902" data-fair="2.636" data-prev="2.3" data-tact="" style="--i:7;--w:33%">
+  <span class="label"><b>ТМ 3.0</b><small class="ex">Голов в матче меньше 3: не больше 2; если будет ровно 3 гола, ставку вернут</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.3">▲ 2.30</i></span>
+  <span class="odds">2.80</span>
+  <span class="fair" title="Справедливая цена по модели">2.64</span>
+  <span class="edge"><i></i><b>+4.9%</b></span>
+</li>
+
+<li class="row" data-ev="4.7" data-grp="line" data-key="tot:ft:all:u:2.5" data-odds="3.5" data-p="0.29902" data-fair="3.344" data-prev="2.8" data-tact="" style="--i:8;--w:31%">
+  <span class="label"><b>ТМ 2.5</b><small class="ex">Голов в матче меньше 2.5: не больше 2</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.8">▲ 2.80</i></span>
+  <span class="odds">3.50</span>
+  <span class="fair" title="Справедливая цена по модели">3.34</span>
+  <span class="edge"><i></i><b>+4.7%</b></span>
+</li>
+
+<li class="row" data-ev="1.6" data-grp="exotic" data-key="bt:Нет:u:3.5" data-odds="4.0" data-p="0.25404" data-fair="3.936" data-tact="" style="--i:9;--w:11%">
+  <span class="label"><b>Обе забьют нет и ТМ 3.5</b><small class="ex">Хотя бы одна команда не забьет, и голов будет меньше 3.5 (не больше 3)</small></span>
+  <span class="move"></span>
+  <span class="odds">4.00</span>
+  <span class="fair" title="Справедливая цена по модели">3.94</span>
+  <span class="edge"><i></i><b>+1.6%</b></span>
+</li>
+
+<li class="row" data-ev="2.5" data-grp="exotic" data-key="cs:ft:0:0" data-odds="26.0" data-p="0.03944" data-fair="25.353" data-prev="21.0" data-tact="" style="--i:10;--w:17%">
+  <span class="label"><b>Точный счет 0:0</b><small class="ex">Матч закончится со счетом 0:0 (Расинг Сантандер – Реал Сосьедад)</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 21.0">▲ 21.00</i></span>
+  <span class="odds">26.0</span>
+  <span class="fair" title="Справедливая цена по модели">25.4</span>
+  <span class="edge"><i></i><b>+2.5%</b></span>
+</li>
+
+  </ul>
+  <button type="button" class="more" hidden></button>
+  <p class="none" hidden>Под выбранный фильтр рынков нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m8" data-match="Лорьян – Ренн" data-url="https://winline.ru/stavki/sport/futbol/francziya/liga_1/17065736" tabindex="-1" style="--vt:m8;--n:7">
+  <header class="m-head">
+    <div class="kick"><time>19:15</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:70" aria-hidden="true"><b>ЛО</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/273.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Лорьян</h3>
+      <h3><span class="crest logo" style="--h:263" aria-hidden="true"><b>РЕ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/169.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Ренн</h3>
+      <p class="meta">Франция: Лига 1, <span class="warn">пара под вопросом</span></p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/francziya/liga_1/17065736" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 19:05</span>
+    <span>ориентир внешний</span><span>маржа 4.4%</span><span>рынков 259</span></p>
+  
+  <div class="cols" aria-hidden="true"><span>Рынок</span><span></span><span>Winline</span><span>Цена</span><span>Перевес</span></div>
+  <ul class="rows">
+    
+<li class="row" data-ev="7.8" data-grp="half" data-key="tot:2h:all:u:0.5" data-odds="4.11" data-p="0.2623" data-fair="3.812" data-prev="3.3" data-tact="" style="--i:0;--w:52%">
+  <span class="label"><b>2т ТМ 0.5</b><small class="ex">Голов во втором тайме меньше 0.5: не больше 0</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 3.3">▲ 3.30</i></span>
+  <span class="odds">4.11</span>
+  <span class="fair" title="Справедливая цена по модели">3.81</span>
+  <span class="edge"><i></i><b>+7.8%</b></span>
+</li>
+
+  </ul>
+  <button type="button" class="more" hidden></button>
+  <p class="none" hidden>Под выбранный фильтр рынков нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m9" data-match="Вердер Бремен – Гамбург" data-url="https://winline.ru/stavki/sport/futbol/germaniya/bundesliga/17066955" tabindex="-1" style="--vt:m9;--n:8">
+  <header class="m-head">
+    <div class="kick"><time>19:30</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:216" aria-hidden="true"><b>ВБ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/137.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Вердер Бремен</h3>
+      <h3><span class="crest logo" style="--h:155" aria-hidden="true"><b>ГА</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/127.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Гамбург</h3>
+      <p class="meta">Германия: Бундеслига</p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/germaniya/bundesliga/17066955" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 19:20</span>
+    <span>ориентир внешний</span><span>маржа 5.2%</span><span>рынков 325</span></p>
+  
+  <p class="none">Рынков с таким перевесом нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m10" data-match="Ливерпуль – Манчестер Юнайтед" data-url="https://winline.ru/stavki/sport/futbol/angliya/apl/17061397" tabindex="-1" style="--vt:m10;--n:9">
+  <header class="m-head">
+    <div class="kick"><time>19:30</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:10" aria-hidden="true"><b>ЛИ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/364.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Ливерпуль</h3>
+      <h3><span class="crest logo" style="--h:210" aria-hidden="true"><b>МЮ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/360.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Манчестер Юнайтед</h3>
+      <p class="meta">Англия: АПЛ</p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/angliya/apl/17061397" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 19:20</span>
+    <span>ориентир внешний</span><span>маржа 5.6%</span><span>рынков 263</span></p>
+  
+  <p class="none">Рынков с таким перевесом нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m11" data-match="Милан – Фрозиноне" data-url="https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17067674" tabindex="-1" style="--vt:m11;--n:10">
+  <header class="m-head">
+    <div class="kick"><time>20:00</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:166" aria-hidden="true"><b>МИ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/103.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Милан</h3>
+      <h3><span class="crest logo" style="--h:131" aria-hidden="true"><b>ФР</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/4057.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Фрозиноне</h3>
+      <p class="meta">Италия: Серия A</p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17067674" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 19:50</span>
+    <span>ориентир внешний</span><span>маржа 4.8%</span><span>рынков 325</span></p>
+  
+  <p class="none">Рынков с таким перевесом нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m12" data-match="Осасуна – Малага" data-url="https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17076564" tabindex="-1" style="--vt:m12;--n:11">
+  <header class="m-head">
+    <div class="kick"><time>20:30</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:345" aria-hidden="true"><b>ОС</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/97.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Осасуна</h3>
+      <h3><span class="crest logo" style="--h:256" aria-hidden="true"><b>МА</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/99.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Малага</h3>
+      <p class="meta">Испания: Ла Лига</p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17076564" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 20:20</span>
+    <span>ориентир внешний</span><span>маржа 4.4%</span><span>рынков 254</span></p>
+  
+  <div class="cols" aria-hidden="true"><span>Рынок</span><span></span><span>Winline</span><span>Цена</span><span>Перевес</span></div>
+  <ul class="rows">
+    
+<li class="row" data-ev="12.9" data-grp="half" data-key="tot:2h:all:u:0.5" data-odds="4.7" data-p="0.24018" data-fair="4.163" data-prev="3.5" data-tact="" style="--i:0;--w:86%">
+  <span class="label"><b>2т ТМ 0.5</b><small class="ex">Голов во втором тайме меньше 0.5: не больше 0</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 3.5">▲ 3.50</i></span>
+  <span class="odds">4.70</span>
+  <span class="fair" title="Справедливая цена по модели">4.16</span>
+  <span class="edge"><i></i><b>+12.9%</b></span>
+</li>
+
+  </ul>
+  <button type="button" class="more" hidden></button>
+  <p class="none" hidden>Под выбранный фильтр рынков нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m13" data-match="Марсель – Ле Ман" data-url="https://winline.ru/stavki/sport/futbol/francziya/liga_1/17065735" tabindex="-1" style="--vt:m13;--n:12">
+  <header class="m-head">
+    <div class="kick"><time>22:45</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:165" aria-hidden="true"><b>МА</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/176.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Марсель</h3>
+      <h3><span class="crest logo" style="--h:113" aria-hidden="true"><b>ЛМ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/2697.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Ле Ман</h3>
+      <p class="meta">Франция: Лига 1</p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/francziya/liga_1/17065735" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 22:35</span>
+    <span>ориентир внешний</span><span>маржа 4.8%</span><span>рынков 261</span></p>
+  
+  <div class="cols" aria-hidden="true"><span>Рынок</span><span></span><span>Winline</span><span>Цена</span><span>Перевес</span></div>
+  <ul class="rows">
+    
+<li class="row" data-ev="2.8" data-grp="main" data-key="x12:ft:X" data-odds="5.0" data-p="0.20568" data-fair="4.862" data-prev="4.8" data-tact="" style="--i:0;--w:19%">
+  <span class="label"><b>X</b><small class="ex">Ничья</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 4.8">▲ 4.80</i></span>
+  <span class="odds">5.00</span>
+  <span class="fair" title="Справедливая цена по модели">4.86</span>
+  <span class="edge"><i></i><b>+2.8%</b></span>
+</li>
+
+<li class="row" data-ev="0.4" data-grp="main" data-key="x12:ft:П2" data-odds="6.5" data-p="0.15447" data-fair="6.474" data-prev="6.4" data-tact="" style="--i:1;--w:3%">
+  <span class="label"><b>П2</b><small class="ex">Победит Ле Ман</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 6.4">▲ 6.40</i></span>
+  <span class="odds">6.50</span>
+  <span class="fair" title="Справедливая цена по модели">6.47</span>
+  <span class="edge"><i></i><b>+0.4%</b></span>
+</li>
+
+  </ul>
+  <button type="button" class="more" hidden></button>
+  <p class="none" hidden>Под выбранный фильтр рынков нет.</p>
+  
+  
+</article>
+
+
+<article class="match started" id="m14" data-match="Хетафе – Атлетико М" data-url="https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17076569" tabindex="-1" style="--vt:m14;--n:13">
+  <header class="m-head">
+    <div class="kick"><time>23:00</time></div>
+    <div class="teams">
+      <h3><span class="crest logo" style="--h:309" aria-hidden="true"><b>ХЕ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/2922.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Хетафе</h3>
+      <h3><span class="crest logo" style="--h:49" aria-hidden="true"><b>АМ</b><img src="https://a.espncdn.com/i/teamlogos/soccer/500/1068.png" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()"></span>Атлетико М</h3>
+      <p class="meta">Испания: Ла Лига</p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        <li class="done" title="Снимок А: сделан"><i>А</i></li><li class="done" title="Снимок Б: сделан"><i>Б</i></li><li class="done" title="Снимок В: сделан"><i>В</i></li>
+      </ol>
+      <a class="btn ghost" href="https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17076569" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5"/></svg></a>
+    </div>
+  </header>
+  
+  <p class="m-info"><span class="when">снимок В в 22:50</span>
+    <span>ориентир внешний</span><span>маржа 5.9%</span><span>рынков 252</span></p>
+  
+  <div class="cols" aria-hidden="true"><span>Рынок</span><span></span><span>Winline</span><span>Цена</span><span>Перевес</span></div>
+  <ul class="rows">
+    
+<li class="row" data-ev="1.4" data-grp="half" data-key="dc:2h:1X" data-odds="2.0" data-p="0.50715" data-fair="1.972" data-prev="1.79" data-tact="" style="--i:0;--w:10%">
+  <span class="label"><b>2т 1X</b><small class="ex">Хетафе не проиграет второй тайм: считаются только его голы</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 1.79">▲ 1.79</i></span>
+  <span class="odds">2.00</span>
+  <span class="fair" title="Справедливая цена по модели">1.97</span>
+  <span class="edge"><i></i><b>+1.4%</b></span>
+</li>
+
+<li class="row" data-ev="2.5" data-grp="half" data-key="tot:2h:away:u:0.5" data-odds="2.72" data-p="0.37702" data-fair="2.652" data-prev="2.3" data-tact="" style="--i:1;--w:17%">
+  <span class="label"><b>2т ИТ2 М 0.5</b><small class="ex">Атлетико М во втором тайме забьет меньше 0.5: не больше 0</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.3">▲ 2.30</i></span>
+  <span class="odds">2.72</span>
+  <span class="fair" title="Справедливая цена по модели">2.65</span>
+  <span class="edge"><i></i><b>+2.5%</b></span>
+</li>
+
+<li class="row" data-ev="0.7" data-grp="half" data-key="x12:2h:X" data-odds="2.75" data-p="0.36603" data-fair="2.732" data-prev="2.55" data-tact="" style="--i:2;--w:4%">
+  <span class="label"><b>2т X</b><small class="ex">Второй тайм закончится вничью: считаются только его голы</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.55">▲ 2.55</i></span>
+  <span class="odds">2.75</span>
+  <span class="fair" title="Справедливая цена по модели">2.73</span>
+  <span class="edge"><i></i><b>+0.7%</b></span>
+</li>
+
+<li class="row" data-ev="21.4" data-grp="half" data-key="tot:2h:all:u:0.5" data-odds="4.7" data-p="0.25839" data-fair="3.87" data-prev="3.25" data-tact="" style="--i:3;--w:100%">
+  <span class="label"><b>2т ТМ 0.5</b><small class="ex">Голов во втором тайме меньше 0.5: не больше 0</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 3.25">▲ 3.25</i></span>
+  <span class="odds">4.70</span>
+  <span class="fair" title="Справедливая цена по модели">3.87</span>
+  <span class="edge"><i></i><b>+21.4%</b></span>
+</li>
+
+<li class="row" data-ev="4.0" data-grp="half" data-key="tot:2h:all:u:1.0" data-odds="2.69" data-p="0.25839" data-fair="2.534" data-prev="2.24" data-tact="" style="--i:4;--w:27%">
+  <span class="label"><b>2т ТМ 1.0</b><small class="ex">Голов во втором тайме меньше 1: нужно 0; если будет ровно 1 гол, ставку вернут</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 2.24">▲ 2.24</i></span>
+  <span class="odds">2.69</span>
+  <span class="fair" title="Справедливая цена по модели">2.53</span>
+  <span class="edge"><i></i><b>+4.0%</b></span>
+</li>
+
+<li class="row" data-ev="2.6" data-grp="half" data-key="tot:1h:away:o:1.0" data-odds="3.5" data-p="0.19053" data-fair="3.363" data-tact="" style="--i:5;--w:17%">
+  <span class="label"><b>1т ИТ2 Б 1.0</b><small class="ex">Атлетико М в первом тайме забьет больше 1: нужно 2 и больше; если будет ровно 1 гол, ставку вернут</small></span>
+  <span class="move"></span>
+  <span class="odds">3.50</span>
+  <span class="fair" title="Справедливая цена по модели">3.36</span>
+  <span class="edge"><i></i><b>+2.6%</b></span>
+</li>
+
+<li class="row" data-ev="1.5" data-grp="half" data-key="rt:1h:away:o:1.5" data-odds="5.5" data-p="0.18458" data-fair="5.418" data-prev="4.4" data-tact="" style="--i:6;--w:10%">
+  <span class="label"><b>1т П2 и ТБ 1.5</b><small class="ex">Атлетико М выиграет первый тайм, и голов в нем будет больше 1.5 (2 и больше)</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 4.4">▲ 4.40</i></span>
+  <span class="odds">5.50</span>
+  <span class="fair" title="Справедливая цена по модели">5.42</span>
+  <span class="edge"><i></i><b>+1.5%</b></span>
+</li>
+
+<li class="row" data-ev="0.1" data-grp="half" data-key="ah:2h:home:0.0" data-odds="4.5" data-p="0.14112" data-fair="4.492" data-prev="3.5" data-tact="" style="--i:7;--w:1%">
+  <span class="label"><b>2т Ф1 (+0.0)</b><small class="ex">Во втором тайме: победит Хетафе; если тайм закончится вничью, ставку вернут</small></span>
+  <span class="move"><i class="up" title="На прошлом снимке было 3.5">▲ 3.50</i></span>
+  <span class="odds">4.50</span>
+  <span class="fair" title="Справедливая цена по модели">4.49</span>
+  <span class="edge"><i></i><b>+0.1%</b></span>
+</li>
+
+  </ul>
+  <button type="button" class="more" hidden></button>
+  <p class="none" hidden>Под выбранный фильтр рынков нет.</p>
+  
+  
+</article>
+
+<div class="empty small" id="nomatch" hidden><p>По запросу ничего не нашлось. Попробуй название команды или рынка короче.</p></div>
+
+
+<nav class="days" aria-label="Другие дни">
+  <a href="/sport-site/day/2026-12-02/" data-day-link="2026-12-02">02.12</a><a href="/sport-site/day/2026-12-01/" data-day-link="2026-12-01">01.12</a><a href="/sport-site/day/2026-11-30/" data-day-link="2026-11-30">30.11</a><a href="/sport-site/day/2026-11-29/" data-day-link="2026-11-29">29.11</a><a href="/sport-site/day/2026-11-27/" data-day-link="2026-11-27">27.11</a><a href="/sport-site/day/2026-11-26/" data-day-link="2026-11-26">26.11</a><a href="/sport-site/day/2026-11-25/" data-day-link="2026-11-25">25.11</a>
+</nav>
+
+
+  </main>
+  <footer>Ставки виртуальные, это не финансовая консультация.</footer>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<dialog id="keys" aria-label="Горячие клавиши">
+  <form method="dialog"><h2>Горячие клавиши</h2><button class="x" aria-label="Закрыть">Esc</button></form>
+  <dl class="keys">
+    <div><dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Разделы</dd></div>
+    <div><dt><kbd>⌘K</kbd></dt><dd>Палитра команд</dd></div>
+    <div><dt><kbd>/</kbd></dt><dd>Поиск по матчам и рынкам</dd></div>
+    <div><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Следующий и предыдущий матч</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>Развернуть или свернуть матч</dd></div>
+    <div><dt><kbd>W</kbd></dt><dd>Открыть выбранный матч на Winline</dd></div>
+    <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Порог перевеса ниже и выше</dd></div>
+    <div><dt><kbd>G</kbd></dt><dd>Следующая группа рынков</dd></div>
+    <div><dt><kbd>E</kbd></dt><dd>Только рынки со ставками</dd></div>
+    <div><dt><kbd>0</kbd></dt><dd>Сбросить фильтры</dd></div>
+    <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Предыдущий и следующий день</dd></div>
+    <div><dt><kbd>R</kbd></dt><dd>Обновить данные</dd></div>
+    <div><dt><kbd>T</kbd></dt><dd>Светлая или темная тема</dd></div>
+    <div><dt><kbd>?</kbd></dt><dd>Эта справка</dd></div>
+  </dl>
+  <p class="hint">Клавиши работают и в русской раскладке. Щелчок по строке рынка раскрывает расчет.</p>
+</dialog>
+
+<dialog id="palette" aria-label="Палитра команд">
+  <div class="pal-in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="pal-q" type="text" placeholder="Раздел, матч, день или действие" autocomplete="off" spellcheck="false" aria-label="Команда"></div>
+  <ul id="pal-list" role="listbox"></ul>
+  <p class="hint"><kbd>↑</kbd> <kbd>↓</kbd> выбрать, <kbd>Enter</kbd> перейти, <kbd>Esc</kbd> закрыть</p>
+</dialog>
+</body>
+</html>
