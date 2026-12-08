@@ -38,6 +38,13 @@ jobs:
       - name: Install lightweight dependencies
         run: pip install --quiet fastapi jinja2 httpx
 
+      - name: One-time Telegram check
+        run: |
+          if [ ! -f "$SPORT_DATA/.gh_hello" ] && [ -n "${TG_TOKEN:-}" ] && [ -n "${TG_CHAT:-}" ]; then
+            python -m sport.run testmsg
+            date '+%Y-%m-%d %H:%M:%S' > "$SPORT_DATA/.gh_hello"
+          fi
+
       - name: Run sport cycle (MSK)
         run: |
           d=$(TZ=Europe/Moscow date +%Y-%m-%d)
