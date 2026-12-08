@@ -73,6 +73,9 @@ jobs:
       - name: Export static site for GitHub Pages
         run: python -W ignore -m sport.web.export . --base /sport-site
 
+      - name: Export Telegram bot screens JSON
+        run: python -W ignore -m sport.bot.export_screens _bot/screens.json
+
       - name: Commit and push updates
         run: |
           git config user.name "github-actions[bot]"
