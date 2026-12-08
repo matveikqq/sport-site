@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Ставки{% endblock %}
+{% macro bet(b) %}
+{% set kind = "open" if not b.result else ("win" if b.result == "выигрыш" else ("lose" if b.result == "проигрыш" else "push")) %}
+<li class="bet {{ kind }}" data-res="{{ kind }}">
+  <span class="label"><b>{{ b.label }}</b> <small class="tact">{% if b.book %}С{{ b.book[1:] }} · {% elif book_rows %}до 16.11 · {% endif %}{{ b.tactics|join(", ") }}</small>{% if b.ex %}<small class="ex">{{ b.ex }}</small>{% endif %}<small class="sub">{{ b.match }}, {{ b.day[8:] }}.{{ b.day[5:7] }} {{ b.kickoff }}{% if b.score %}, счет {{ b.score }}{% endif %}</small>{% if b.why %}<small class="why"><b>{{ b.why.verdict }}</b> {{ b.why.fact }} {{ b.why.why }}</small>{% endif %}</span>
+  <span class="odds">{{ "%.2f"|format(b.odds) if b.odds < 10 else b.odds }}</span>
+  <span class="clv {{ 'pos' if b.clv_fair is defined and b.clv_fair > 0 else ('neg' if b.clv_fair is defined and b.clv_fair < 0 else '') }}" title="Обгон закрытия">{{ b.clv_fair|pct if b.clv_fair is defined else "—" }}</span>
+  <span class="res">{% if b.result %}<b>{{ b.profit|money }}</b><small>{{ b.result }}</small>{% else %}<b>{{ b.ev|pct }}</b><small>ждет расчета</small>{% endif %}</span>
+</li>
+{% endmacro %}
+{% block body %}
+<div class="head"><div><p class="over">Виртуальный банк</p><h1>Ставки</h1></div></div>
+{% if book_rows %}
+<section class="bankroll">
+  {% for k in book_rows %}
+  <div class="sec-h"><h2>{{ k.name }}</h2><p>старт {{ k.bank.start|plain }}</p></div>
+  <div class="tiles">
+    <div class="tile big"><small>Банк {{ k.short }}</small><b data-count="{{ k.balance|int }}">{{ k.balance|plain }}</b><span class="{{ 'pos' if k.bank.settled_profit > 0 else ('neg' if k.bank.settled_profit < 0 else '') }}">{{ k.bank.settled_profit|money }} к старту</span></div>
+    <div class="tile"><small>Свободно</small><b data-count="{{ k.bank.available|int }}">{{ k.bank.available|plain }}</b><span>в игре {{ k.bank.open_stakes|plain }}</span></div>
+    <div class="tile"><small>ROI</small><b class="{{ 'pos' if k.roi and k.roi > 0 else ('neg' if k.roi and k.roi < 0 else '') }}">{{ k.roi|pct }}</b><span>рассчитано {{ k.n }}</span></div>
+    <div class="tile"><small>Выигрышей</small><b>{{ "%.0f"|format(k.w / k.n * 100) ~ "%" if k.n else "—" }}</b><span>обгон закрытия {{ k.clv|pct }}</span></div>
+  </div>
+  {% endfor %}
+  {% if old_bank %}<p class="meta">Старый банк до 16.11 (тактики T1–T4): {{ old_bank.balance|plain }}, {{ old_bank.settled_profit|money }} к старту.</p>{% endif %}
+</section>
+{% elif bank %}
+<section class="bankroll">
+  <div class="tiles">
+    <div class="tile big"><small>Банк</small><b data-count="{{ bank.balance|int }}">{{ bank.balance|plain }}</b><span class="{{ 'pos' if bank.settled_profit > 0 else ('neg' if bank.settled_profit < 0 else '') }}">{{ bank.settled_profit|money }} к старту</span></div>
+    <div class="tile"><small>Свободно</small><b data-count="{{ bank.available|int }}">{{ bank.available|plain }}</b><span>в игре {{ bank.open_stakes|plain }}</span></div>
+    <div class="tile"><small>ROI</small><b class="{{ 'pos' if stats.roi and stats.roi > 0 else ('neg' if stats.roi and stats.roi < 0 else '') }}">{{ stats.roi|pct }}</b><span>рассчитано {{ stats.n }}</span></div>
+    <div class="tile"><small>Обгон закрытия</small><b class="{{ 'pos' if stats.clv and stats.clv > 0 else ('neg' if stats.clv and stats.clv < 0 else '') }}">{{ stats.clv|pct }}</b><span>выигрышей {{ "%.0f"|format(stats.win * 100) ~ "%" if stats.win is not none else "—" }}</span></div>
+  </div>
+  {% if curve %}
+  <figure class="curve {{ 'up' if curve.up else 'down' }}" data-points="{{ curve.points }}">
+    <figcaption>Банк по рассчитанным ставкам <span>от {{ curve.lo|plain }} до {{ curve.hi|plain }}</span></figcaption>
+    <div class="plot">
+      <svg viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="Кривая банка: старт {{ curve.start|plain }}, сейчас {{ curve.last|plain }}">
+        <line class="base" x1="0" x2="600" y1="{{ curve.base_y }}" y2="{{ curve.base_y }}"/>
+        <path class="area" d="{{ curve.area }}"/>
+        <path class="line" d="{{ curve.line }}" pathLength="1"/>
+        <line class="cross" x1="0" x2="0" y1="0" y2="160"/>
+      </svg>
+      <i class="pin end" style="left:{{ curve.end[0] }}%;top:{{ curve.end[1] }}%"></i>
+      <i class="pin hover"></i>
+      <div class="tip" role="status"></div>
+    </div>
+  </figure>
+  {% endif %}
+</section>
+{% endif %}
+
+<div class="sec-h"><h2>Открытые</h2><p>Ждут окончания матча и утреннего расчета</p></div>
+{% if open %}<ul class="rows bets">{% for b in open %}{{ bet(b) }}{% endfor %}</ul>
+{% else %}<div class="empty small"><p>Открытых ставок нет. Новые появляются после снимка Б, за 8–40 минут до начала матча.</p></div>{% endif %}
+
+<div class="sec-h"><h2>Рассчитанные</h2>
+  {% if done %}<div class="chips" id="resfilter" role="group" aria-label="Исход">
+    <button type="button" data-res="" aria-pressed="true">Все</button><button type="button" data-res="win">Выигрыши</button><button type="button" data-res="lose">Проигрыши</button><button type="button" data-res="push">Возвраты</button>
+  </div>{% endif %}
+</div>
+{% if done %}
+<div class="cols bets" aria-hidden="true"><span>Рынок и матч</span><span>Коэф.</span><span>Обгон</span><span>Прибыль</span></div>
+<ul class="rows bets" id="done">{% for b in done %}{{ bet(b) }}{% endfor %}</ul>
+{% else %}<div class="empty small"><p>Рассчитанных ставок пока нет. Расчет идет каждое утро в 10:00 по счетам ESPN.</p></div>{% endif %}
+{% if paper %}<p class="meta">Бумажных ставок вне банка: {{ paper }}.</p>{% endif %}
+{% endblock %}

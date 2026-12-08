@@ -1,0 +1,333 @@
+{
+ "date": "20.11.2026",
+ "title": "20 ноября",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Бавария – Кёльн",
+   "league": "Германия: Бундеслига",
+   "time": "22:30",
+   "url": "https://winline.ru/stavki/sport/futbol/germaniya/bundesliga/17066837",
+   "espn": "all:401884736",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Bayern Munich – FC Cologne",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/122.png"
+   ]
+  },
+  {
+   "n": 2,
+   "match": "Труа – Гавр",
+   "league": "Франция: Лига 1",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/francziya/liga_1/17065698",
+   "espn": "all:401876395",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Troyes – Le Havre AC",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png"
+   ]
+  },
+  {
+   "n": 3,
+   "match": "Атлетик Бильбао – Эспаньол",
+   "league": "Испания: Ла Лига",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17076560",
+   "espn": "all:401882805",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Athletic Club – Espanyol",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/88.png"
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "match": "Kashima Antlers – Shimizu S-Pulse",
+   "time": "13:00",
+   "espn": "all:401877534",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Kashiwa Reysol – JEF United Ichihara-Chiba",
+   "time": "13:00",
+   "espn": "all:401877553",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Vissel Kobe – Mito Hollyhock",
+   "time": "13:00",
+   "espn": "all:401877548",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "East Bengal FC – Sporting Club Delhi",
+   "time": "14:30",
+   "espn": "all:401925412",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Bengaluru FC – Mumbai City FC",
+   "time": "17:00",
+   "espn": "all:401925411",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Independiente del Valle – Macará",
+   "time": "20:00",
+   "espn": "all:401921320",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Ahli – Al Nassr",
+   "time": "20:30",
+   "espn": "all:401900905",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Arminia Bielefeld – 1. FC Magdeburg",
+   "time": "20:30",
+   "espn": "all:401885049",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "SV Darmstadt 98 – 1. FC Heidenheim 1846",
+   "time": "20:30",
+   "espn": "all:401885053",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "AGF – Lyngby Boldklub",
+   "time": "21:00",
+   "espn": "all:401874492",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Molde – Bodo/Glimt",
+   "time": "21:00",
+   "espn": "all:401843486",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "FC Volendam – Jong Ajax",
+   "time": "22:00",
+   "espn": "all:401875843",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Heracles Almelo – Jong PSV",
+   "time": "22:00",
+   "espn": "all:401875841",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Jong FC Utrecht – FC Emmen",
+   "time": "22:00",
+   "espn": "all:401875840",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Vitesse – Jong AZ",
+   "time": "22:00",
+   "espn": "all:401875838",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Annecy – Clermont Foot",
+   "time": "22:00",
+   "espn": "all:401876691",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "AS Nancy Lorraine – Dijon FCO",
+   "time": "22:00",
+   "espn": "all:401876687",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Guingamp – Rodez Aveyron",
+   "time": "22:00",
+   "espn": "all:401876690",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Metz – Boulogne",
+   "time": "22:00",
+   "espn": "all:401876688",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Almere City – NAC Breda",
+   "time": "22:00",
+   "espn": "all:401875846",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "De Graafschap – MVV Maastricht",
+   "time": "22:00",
+   "espn": "all:401875845",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "FC Den Bosch – VVV-Venlo",
+   "time": "22:00",
+   "espn": "all:401875844",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Helmond Sport – FC Dordrecht",
+   "time": "22:00",
+   "espn": "all:401875842",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "TOP Oss – Roda JC Kerkrade",
+   "time": "22:00",
+   "espn": "all:401875839",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Cerro – Nacional",
+   "time": "22:30",
+   "espn": "all:401934702",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Liverpool – Montevideo Wanderers",
+   "time": "22:30",
+   "espn": "all:401934685",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "FC Andorra – Leganés",
+   "time": "22:30",
+   "espn": "all:401883112",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Hellas Verona – Cesena",
+   "time": "22:30",
+   "espn": "all:401899543",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Inverness Caledonian Thistle – Ayr United",
+   "time": "22:30",
+   "espn": "all:401878519",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Cercle Brugge KSV – KVC Westerlo",
+   "time": "22:45",
+   "espn": "all:401878937",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Southend United – Boreham Wood",
+   "time": "22:45",
+   "espn": "all:401889201",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Barnsley – Sheffield Wednesday",
+   "time": "23:00",
+   "espn": "all:401880742",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Sportivo Ameliano – Sportivo Luqueño",
+   "time": "23:30",
+   "espn": "all:401888560",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "FC Porto – Paredes",
+   "time": "23:45",
+   "espn": "all:401931821",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Rajasthan United FC – Chanmari FC",
+   "time": "12:30",
+   "espn": "all:401930691",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Belgium U17 – Vietnam U17",
+   "time": "16:00",
+   "espn": "all:401873519",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Cuba U17 – Tajikistan U17",
+   "time": "16:00",
+   "espn": "all:401873521",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Mohammedan SC – Gokulam Kerala FC",
+   "time": "16:00",
+   "espn": "all:401930690",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Mali U17 – New Zealand U17",
+   "time": "16:30",
+   "espn": "all:401873518",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Spain U17 – China U17",
+   "time": "17:00",
+   "espn": "all:401873520",
+   "odds": false,
+   "reason": "не найден на Winline"
+  }
+ ]
+}

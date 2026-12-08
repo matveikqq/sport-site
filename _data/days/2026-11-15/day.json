@@ -1,0 +1,438 @@
+{
+ "date": "15.11.2026",
+ "title": "15 ноября",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Мадрид (ж) – Логроньо (ж)",
+   "league": "Испания: Примера, Женщины",
+   "time": "14:00",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/primera__zhenshhiny/17157599",
+   "espn": "all:401882457",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Madrid CFF – Dux Logroño",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/21425.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/21175.png"
+   ]
+  },
+  {
+   "n": 2,
+   "match": "Тенерифе – Сеута",
+   "league": "Испания: Сегунда",
+   "time": "16:00",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/segunda/17119087",
+   "espn": "all:401883113",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Tenerife – Ceuta",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/5404.png"
+   ]
+  },
+  {
+   "n": 3,
+   "match": "Маастрихт – Витесс",
+   "league": "Нидерланды: 1-й Дивизион",
+   "time": "16:30",
+   "url": "https://winline.ru/stavki/sport/futbol/niderlandy/1-j_divizion/17120205",
+   "espn": "all:401875847",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "MVV Maastricht – Vitesse",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3730.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/154.png"
+   ]
+  },
+  {
+   "n": 4,
+   "match": "Кипр – Черногория",
+   "league": "Международные: Лига Наций УЕФА",
+   "time": "17:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_uefa/17158804",
+   "espn": "all:401861172",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Cyprus – Montenegro",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/cyp.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/mtg.png"
+   ]
+  },
+  {
+   "n": 5,
+   "match": "Астон Вилла (ж) – Бирмингем (ж)",
+   "league": "Англия: Суперлига, Женщины",
+   "time": "17:00",
+   "url": "https://winline.ru/stavki/sport/futbol/angliya/superliga__zhenshhiny/17119652",
+   "espn": "all:401902859",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Aston Villa – Birmingham City",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/20707.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/19968.png"
+   ]
+  },
+  {
+   "n": 6,
+   "match": "АЗ Алкмар (ж) – Аякс (ж)",
+   "league": "Нидерланды: Высшая Лига, Женщины",
+   "time": "18:45",
+   "url": "https://winline.ru/stavki/sport/futbol/niderlandy/vysshaya_liga__zhenshhiny/17150336",
+   "espn": "all:401882138",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "AZ Alkmaar – Ajax Amsterdam",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/21977.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/20796.png"
+   ]
+  },
+  {
+   "n": 7,
+   "match": "Леонес Негрос – Атлетико Морелиа",
+   "league": "Мексика: Лига Развития МХ",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/sport/futbol/meksika/liga_razvitiya_mx/17131056",
+   "espn": "all:401931918",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Leones Negros – Club Atlético Morelia",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/10129.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/221.png"
+   ]
+  },
+  {
+   "n": 8,
+   "match": "Депортиво Морон – Атлетико Колегиалес",
+   "league": "Аргентина: Примера Б, Насьональ",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/sport/futbol/argentina/primera_b__nasijonalij/17090218",
+   "espn": "all:401932764",
+   "ref": "DK",
+   "weak": true,
+   "espn_names": "Deportivo Morón – Colegiales",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/10154.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/10149.png"
+   ]
+  },
+  {
+   "n": 9,
+   "match": "Комерсиантес Унидос – Спорт Бойс",
+   "league": "Перу: Пример Дивизион",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/sport/futbol/peru/primer_divizion/17122127",
+   "espn": "all:401886113",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Comerciantes Unidos – Sport Boys",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/18153.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/5570.png"
+   ]
+  },
+  {
+   "n": 10,
+   "match": "Готэм (ж) – Канзас Сити (ж)",
+   "league": "США: NWSL, Женщины",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/ssha/nwsl__zhenshhiny/17127699",
+   "espn": "all:401933740",
+   "ref": "DK",
+   "weak": true,
+   "espn_names": "Gotham FC – Kansas City Current",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/15364.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/20907.png"
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "match": "Danubio – Liverpool",
+   "time": "22:30",
+   "espn": "all:401933255",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Kazakhstan U21 – Belarus U21",
+   "time": "12:00",
+   "espn": "all:401933960",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Chindia Targoviste – FCSB",
+   "time": "13:00",
+   "espn": "all:401934228",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Norwich City – Bournemouth",
+   "time": "15:00",
+   "espn": "all:401931840",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "FC Kolos Kovalivka – Polissya Zhitomir",
+   "time": "15:00",
+   "espn": "all:401933859",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Chatou – Les Ulis",
+   "time": "16:00",
+   "espn": "all:401932823",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "ESAP Metz – Reipertswiller",
+   "time": "16:00",
+   "espn": "all:401932773",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Massay – Montlouis",
+   "time": "16:00",
+   "espn": "all:401932755",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Montigny-Les-Metz – Pontarlier",
+   "time": "16:00",
+   "espn": "all:401932772",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Montreuil FC – Loon Plage FC",
+   "time": "16:00",
+   "espn": "all:401932767",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Neslois – Furiani-Agliani",
+   "time": "16:00",
+   "espn": "all:401932770",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Olympique Charleville Prix AM – Olympique Marcquois",
+   "time": "16:00",
+   "espn": "all:401932800",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Racing Chambery – Chamois Niortais FC",
+   "time": "16:00",
+   "espn": "all:401932759",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Riom – FC Limonest",
+   "time": "16:00",
+   "espn": "all:401932741",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Rives 82 – Trelissac FC",
+   "time": "16:00",
+   "espn": "all:401932819",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Rochefort FC – Juventus Papus",
+   "time": "16:00",
+   "espn": "all:401932805",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Saint-Die Kellermann – Metz",
+   "time": "16:00",
+   "espn": "all:401932859",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Saint-Pauloise FC – La Tamponnaise",
+   "time": "16:00",
+   "espn": "all:401933096",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Saint-Renan – Stade Laval",
+   "time": "16:00",
+   "espn": "all:401932860",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Sedan – Bourges Foot",
+   "time": "16:00",
+   "espn": "all:401932798",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Senlis – Saint-Pryvé Saint Hilaire",
+   "time": "16:00",
+   "espn": "all:401932807",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Seyssinet – Nimes",
+   "time": "16:00",
+   "espn": "all:401932821",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "St Martin Tatinghem – Racing Club de France",
+   "time": "16:00",
+   "espn": "all:401933040",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Stade Castelbourgeois – Nantes",
+   "time": "16:00",
+   "espn": "all:401932855",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Stade Pontivy – Plabennec",
+   "time": "16:00",
+   "espn": "all:401932795",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Talange – Baume-Les-Dames",
+   "time": "16:00",
+   "espn": "all:401932775",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Tremblay – Maisons-Alfort",
+   "time": "16:00",
+   "espn": "all:401932796",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "US Marseille Endoume – SC Toulon",
+   "time": "16:00",
+   "espn": "all:401932820",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Val Yerres Crosne – Union Cosnoise",
+   "time": "16:00",
+   "espn": "all:401932766",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Vandruvre – Epinal",
+   "time": "16:00",
+   "espn": "all:401932771",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Veauche – St Paul en Jarez",
+   "time": "16:00",
+   "espn": "all:401932739",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Verson – Calais",
+   "time": "16:00",
+   "espn": "all:401932769",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Violaines – Vermelles",
+   "time": "16:00",
+   "espn": "all:401932756",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Derby County – Bolton",
+   "time": "16:00",
+   "espn": "all:401931852",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Exeter City – Portsmouth",
+   "time": "16:00",
+   "espn": "all:401931844",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Loughborough – i2i International",
+   "time": "16:00",
+   "espn": "all:401931851",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Marine Academy Plymouth – Brentford",
+   "time": "16:00",
+   "espn": "all:401931885",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Milton Keynes Dons – Chatham Town",
+   "time": "16:00",
+   "espn": "all:401931843",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "SJR Workshop – Halifax FC",
+   "time": "16:00",
+   "espn": "all:401931887",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Thornaby – Crewe Alexandra",
+   "time": "16:00",
+   "espn": "all:401931891",
+   "odds": false,
+   "reason": "не найден на Winline"
+  }
+ ]
+}

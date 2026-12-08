@@ -1,0 +1,154 @@
+{
+ "date": "18.11.2026",
+ "title": "18 ноября",
+ "matches": [],
+ "unmatched": [
+  {
+   "match": "Real Madrid – Internazionale",
+   "time": "20:45",
+   "espn": "all:401916981",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "BK Häcken – Manchester City",
+   "time": "20:45",
+   "espn": "all:401916982",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Portugalete – Real Unión Irun",
+   "time": "21:00",
+   "espn": "all:401928518",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Utebo – CD Sabadell",
+   "time": "21:00",
+   "espn": "all:401928497",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Alcoyano – Mallorca",
+   "time": "22:00",
+   "espn": "all:401928505",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "CD Minera – FC Cartagena",
+   "time": "22:30",
+   "espn": "all:401928524",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Reus FC Reddis – Barakaldo",
+   "time": "22:30",
+   "espn": "all:401928500",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Chelsea – Paris Saint-Germain",
+   "time": "23:00",
+   "espn": "all:401916980",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Juventus – OH Leuven",
+   "time": "23:00",
+   "espn": "all:401916979",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Alianza Atlético – Melgar",
+   "time": "23:00",
+   "espn": "all:401886138",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Bengaluru United FC – Sreenidi Deccan FC",
+   "time": "16:00",
+   "espn": "all:401930694",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Levante – Eibar",
+   "time": "20:00",
+   "espn": "all:401928559",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "CP Cacereño – Alavés",
+   "time": "21:00",
+   "espn": "all:401928558",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Badajoz – Tenerife",
+   "time": "22:00",
+   "espn": "all:401928532",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "London City Lionesses – Brighton & Hove Albion",
+   "time": "22:00",
+   "espn": "all:401923287",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Manchester United – Everton",
+   "time": "22:00",
+   "espn": "all:401923284",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Nottingham Forest – Liverpool",
+   "time": "22:00",
+   "espn": "all:401923286",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Tottenham Hotspur – Leicester City",
+   "time": "22:00",
+   "espn": "all:401923285",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "West Ham United – Wolverhampton",
+   "time": "22:00",
+   "espn": "all:401923377",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "CD Samper – Valencia",
+   "time": "22:30",
+   "espn": "all:401928561",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Lye Town – Peterborough United",
+   "time": "22:45",
+   "espn": "all:401928690",
+   "odds": false,
+   "reason": "не найден на Winline"
+  }
+ ]
+}

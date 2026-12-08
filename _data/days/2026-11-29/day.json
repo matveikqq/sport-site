@@ -1,0 +1,158 @@
+{
+ "date": "29.11.2026",
+ "title": "29 ноября",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Комо – Ювентус",
+   "league": "Италия: Серия A",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17119300",
+   "espn": "all:401874994",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Como – Juventus",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/111.png"
+   ]
+  },
+  {
+   "n": 2,
+   "match": "Лион – Монако",
+   "league": "Франция: Лига 1",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/francziya/liga_1/17119883",
+   "espn": "all:401876389",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Lyon – AS Monaco",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/174.png"
+   ]
+  },
+  {
+   "n": 3,
+   "match": "Реал Сосьедад – Севилья",
+   "league": "Испания: Ла Лига",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17122301",
+   "espn": "all:401882788",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Real Sociedad – Sevilla",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/243.png"
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "match": "Malta – Kosovo",
+   "time": "21:00",
+   "espn": "all:401936479",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Vitória – Santos",
+   "time": "22:00",
+   "espn": "all:401841332",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Aurora – The Strongest",
+   "time": "22:00",
+   "espn": "all:401930014",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "NEC Nijmegen – FC Twente",
+   "time": "22:00",
+   "espn": "all:401875533",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "AEK Athens – PAOK",
+   "time": "22:00",
+   "espn": "all:401896721",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Coritiba – Flamengo",
+   "time": "22:00",
+   "espn": "all:401841333",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "USM Alger – Réal Bamako",
+   "time": "22:00",
+   "espn": "all:401932107",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Sport Huancayo – Universitario",
+   "time": "23:00",
+   "espn": "all:401936435",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Almería – Sporting Gijón",
+   "time": "23:00",
+   "espn": "all:401883106",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Rosario Central – Barracas Central",
+   "time": "23:00",
+   "espn": "all:401936373",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Cerro Porteño – Guaraní",
+   "time": "23:30",
+   "espn": "all:401888644",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "FC Porto – Sporting CP",
+   "time": "23:30",
+   "espn": "all:401885387",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Hilal Omdurman – Horoya",
+   "time": "22:00",
+   "espn": "all:401932160",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Camioneros – Talleres de Remedios",
+   "time": "23:00",
+   "espn": "all:401936477",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Deportivo Armenio – Arsenal Sarandi",
+   "time": "23:00",
+   "espn": "all:401936476",
+   "odds": false,
+   "reason": "турнир вне списка"
+  }
+ ]
+}

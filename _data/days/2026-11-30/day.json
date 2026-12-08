@@ -1,0 +1,206 @@
+{
+ "date": "30.11.2026",
+ "title": "30 ноября",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Кальяри – Милан",
+   "league": "Италия: Серия A",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17119351",
+   "espn": "all:401875019",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Cagliari – AC Milan",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/103.png"
+   ]
+  },
+  {
+   "n": 2,
+   "match": "Эспаньол – Хетафе",
+   "league": "Испания: Ла Лига",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17122293",
+   "espn": "all:401882792",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Espanyol – Getafe",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png"
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "match": "Cyprus – Luxembourg",
+   "time": "12:00",
+   "espn": "all:401936395",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "NorthEast United FC – Punjab FC",
+   "time": "17:00",
+   "espn": "all:401925402",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Algeria – Nigeria",
+   "time": "20:00",
+   "espn": "all:401934137",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Lecce – Atalanta",
+   "time": "20:30",
+   "espn": "all:401875095",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Lillestrom – Hamarkameratene",
+   "time": "21:00",
+   "espn": "all:401843496",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Besiktas – Galatasaray",
+   "time": "21:00",
+   "espn": "all:401888237",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Odense Boldklub – FC Nordsjælland",
+   "time": "21:00",
+   "espn": "all:401874578",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Catanzaro – US Avellino",
+   "time": "22:30",
+   "espn": "all:401899526",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Benfica – FC Famalicao",
+   "time": "23:15",
+   "espn": "all:401885386",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Casa Pia – Braga",
+   "time": "23:15",
+   "espn": "all:401885391",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Mushuc Runa – Técnico Universitario",
+   "time": "23:30",
+   "espn": "all:401921362",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Croatia U17 – Uruguay U17",
+   "time": "15:30",
+   "espn": "all:401937028",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Italy U17 – Tajikistan U17",
+   "time": "15:30",
+   "espn": "all:401937003",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Brazil U17 – Mozambique U17",
+   "time": "16:00",
+   "espn": "all:401937027",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Nagaland United SC – Dempo Sports Club",
+   "time": "16:00",
+   "espn": "all:401930682",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Belgium U17 – Saudi Arabia U17",
+   "time": "16:30",
+   "espn": "all:401937001",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Tunisia – Russia ",
+   "time": "17:00",
+   "espn": "all:401936537",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Republic of Ireland U17 – Ivory Coast U17",
+   "time": "17:30",
+   "espn": "all:401937002",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Mexico U17 – Argentina U17",
+   "time": "18:00",
+   "espn": "all:401937026",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Chile U17 – Morocco U17",
+   "time": "18:30",
+   "espn": "all:401937025",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Spain U17 – Uzbekistan U17",
+   "time": "18:30",
+   "espn": "all:401937000",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Goztepe – Trabzonspor",
+   "time": "19:00",
+   "espn": "all:401888239",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Fakel Voronezh – Spartak Moscow",
+   "time": "19:30",
+   "espn": "all:401879792",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Real Oviedo – RC Celta Fortuna",
+   "time": "22:30",
+   "espn": "all:401883303",
+   "odds": false,
+   "reason": "не найден на Winline"
+  }
+ ]
+}

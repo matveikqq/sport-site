@@ -1,0 +1,130 @@
+{
+ "date": "23.11.2026",
+ "title": "23 ноября",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Монца – Фиорентина",
+   "league": "Италия: Серия A",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17067677",
+   "espn": "all:401875009",
+   "ref": "DK",
+   "weak": true,
+   "espn_names": "Monza – Fiorentina",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/109.png"
+   ]
+  },
+  {
+   "n": 2,
+   "match": "Брентфорд – Эвертон",
+   "league": "Англия: АПЛ",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/angliya/apl/17061363",
+   "espn": "all:401879237",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Brentford – Everton",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+   ]
+  },
+  {
+   "n": 3,
+   "match": "Леванте – Эльче",
+   "league": "Испания: Ла Лига",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17076572",
+   "espn": "all:401882802",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Levante – Elche",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png"
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "match": "Jong Ajax – Jong AZ",
+   "time": "22:00",
+   "espn": "all:401875836",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Jong PSV – Jong FC Utrecht",
+   "time": "22:00",
+   "espn": "all:401875835",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Real Oruro – Guabirá",
+   "time": "22:00",
+   "espn": "all:401930027",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Espanyol – Valencia",
+   "time": "22:00",
+   "espn": "all:401882449",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Vitesse – De Graafschap",
+   "time": "22:00",
+   "espn": "all:401875856",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Ceuta – Almería",
+   "time": "22:30",
+   "espn": "all:401883110",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Juventud – Defensor Sporting",
+   "time": "22:30",
+   "espn": "all:401934684",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Sochaux – Dunkerque",
+   "time": "22:45",
+   "espn": "all:401876683",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Nantes – Grenoble",
+   "time": "22:45",
+   "espn": "all:401876686",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Gimnasia La Plata – Newell's Old Boys",
+   "time": "23:00",
+   "espn": "all:401933756",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Douanes – CR Belouizdad",
+   "time": "20:00",
+   "espn": "all:401912247",
+   "odds": false,
+   "reason": "не найден на Winline"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Состояние{% endblock %}
+{% block body %}
+<div class="head"><div><p class="over">Работа сервиса</p><h1>Состояние</h1></div></div>
+<section class="health health-{{ hb_state }}">
+  <i></i>
+  {% if not hb %}<div><h2>Сервис еще не запускался</h2><p>Первый запуск по расписанию будет в ближайшие 5 минут между 10:00 и 23:55 по Москве.</p></div>
+  {% elif hb_state == "morning" %}<div><h2>Доброе утро!</h2><p>Сайт обновлен в {{ hb[11:16] }}. План на сегодня составится в 10:00, после него начнутся снимки.</p></div>
+  {% elif hb_state == "night" %}<div><h2>Ночь, сервис отдыхает</h2><p>Последняя проверка была {{ hb[8:10] }}.{{ hb[5:7] }} в {{ hb[11:16] }}. С 00:00 до 10:00 снимки не делаются, и это нормально. В 9:00 обновится сайт, в 10:00 составится план.</p></div>
+  {% elif stale %}<div><h2>Сервис не выходил на связь с {{ hb[11:16] }}</h2><p>Последняя проверка была {{ hb[8:10] }}.{{ hb[5:7] }}. Днем это значит, что Mac уснул или у него нет интернета.</p></div>
+  {% else %}<div><h2>Сервис на связи</h2><p>Последняя проверка в {{ hb[11:16] }}. Снимки проверяются каждые 5 минут, план составляется в 10:00.</p></div>{% endif %}
+</section>
+
+{% if weak %}
+<div class="sec-h"><h2>Пары под вопросом</h2><p>Названия команд совпали не полностью, проверь глазами</p></div>
+<ul class="plain">{% for m in weak %}<li><time>{{ m.time }}</time><span><b>{{ m.match }}</b><small>у ESPN: {{ m.espn_names }}</small></span></li>{% endfor %}</ul>
+{% endif %}
+
+<div class="sec-h"><h2>Не попали в план</h2><p>Матчи ESPN, которым не нашлась пара на Winline</p></div>
+{% if unmatched %}<ul class="plain">{% for u in unmatched %}<li><time>{{ u.time }}</time><span><b>{{ u.match }}</b><small>{{ u.reason }}{% if u.odds %}, есть цены DraftKings{% endif %}</small></span></li>{% endfor %}</ul>
+{% else %}<div class="empty small"><p>Таких матчей сегодня нет.</p></div>{% endif %}
+
+<div class="sec-h"><h2>Последние запуски</h2><p>Снимки, утренние расчеты и сбои</p></div>
+{% if runs %}
+<ol class="runs">
+{% for r in runs %}
+<li class="{{ 'bad' if r.error or r.kind == 'alert' else r.kind }}"><time>{{ r.ts[8:10] }}.{{ r.ts[5:7] }} {{ r.ts[11:16] }}</time>
+<span>{% if r.kind == "tick" %}<b>Снимки</b>{% for x in r.results %}{{ ": " if loop.first else "; " }}{{ mode_ru[x.mode] }}{{ x.n }} {{ "готов" if x.status == "ok" else x.note or x.status }}{% if x.bets %}, ставок {{ x.bets }}{% endif %}{% endfor %}
+{% elif r.kind == "morning" %}<b>Утро</b>: рассчитано ставок {{ r.settled|default(0) }}, в плане матчей {{ r.planned|default(0) }}, не сопоставлено {{ r.unmatched|default(0) }}
+{% elif r.kind == "alert" %}<b>Сбой</b>: {{ r.text }}{% else %}{{ r.kind }}{% endif %}{% if r.error %}<small>{{ r.error[-300:] }}</small>{% endif %}</span></li>
+{% endfor %}
+</ol>
+{% else %}<div class="empty small"><p>Запусков со снимками пока не было.</p></div>{% endif %}
+{% endblock %}

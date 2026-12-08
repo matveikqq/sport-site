@@ -1,0 +1,154 @@
+{
+ "date": "19.11.2026",
+ "title": "19 ноября",
+ "matches": [],
+ "unmatched": [
+  {
+   "match": "Austria Vienna – Bayern Munich",
+   "time": "20:45",
+   "espn": "all:401916978",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Paris FC – HB Køge",
+   "time": "20:45",
+   "espn": "all:401916977",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Boston River – Deportivo Maldonado",
+   "time": "22:30",
+   "espn": "all:401934704",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Peñarol – Cerro Largo",
+   "time": "22:30",
+   "espn": "all:401934686",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Progreso – Montevideo City Torque",
+   "time": "22:30",
+   "espn": "all:401934703",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Arsenal – OL Lyonnes",
+   "time": "23:00",
+   "espn": "all:401916976",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Barcelona – Servette",
+   "time": "23:00",
+   "espn": "all:401916975",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Dempo Sports Club – Shillong Lajong FC",
+   "time": "13:30",
+   "espn": "all:401930693",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "IFK Norrköping – KuPS Kuopio",
+   "time": "16:00",
+   "espn": "all:401933395",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "France U17 – Haiti U17",
+   "time": "16:00",
+   "espn": "all:401873513",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "New Caledonia U17 – Ecuador U17",
+   "time": "16:00",
+   "espn": "all:401873510",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Samaleswari SC – Nagaland United SC",
+   "time": "16:00",
+   "espn": "all:401930692",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "South Korea U17 – Uganda U17",
+   "time": "16:30",
+   "espn": "all:401873517",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Saudi Arabia U17 – Uruguay U17",
+   "time": "17:00",
+   "espn": "all:401873514",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Mozambique U17 – Denmark U17",
+   "time": "18:00",
+   "espn": "all:401873512",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Qatar U17 – Panama U17",
+   "time": "18:30",
+   "espn": "all:401873515",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Argentina U17 – Australia U17",
+   "time": "19:00",
+   "espn": "all:401873511",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Egypt U17 – Greece U17",
+   "time": "19:00",
+   "espn": "all:401873516",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "CD Argual – Madrid CFF",
+   "time": "21:00",
+   "espn": "all:401928541",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Celta Vigo – Espanyol",
+   "time": "21:00",
+   "espn": "all:401928542",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Benfica – Roma",
+   "time": "23:00",
+   "espn": "all:401916974",
+   "odds": false,
+   "reason": "турнир вне списка"
+  }
+ ]
+}

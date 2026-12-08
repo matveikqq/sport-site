@@ -1,0 +1,124 @@
+"""Отчеты: день, период, статистика по тактикам и группам рынков."""
+from .. import store
+from .bank import bank_state, all_books
+from .why import why_lost
+
+TACTICS = {"T1": "T1 Основа", "T2": "T2 Мягкий порог", "T3": "T3 Длинные коэф.", "T4": "T4 Движение рынка", "T5": "T5 Контроль (вне банка)",
+           "В1": "В1 Вероятный исход", "В2": "В2 Надежная", "В3": "В3 Движение рынка", "С2": "С2 От прогноза"}
+GROUPS = {"main": "1X2 и двойной шанс", "line": "тоталы, форы, обе забьют", "half": "рынки таймов", "exotic": "экзотика"}
+NOTE = "Ставки виртуальные, это не финансовая консультация."
+
+def fmt_money(x): return f"{x:+,.0f}".replace(",", " ")
+def pct(x, nd=1): return "—" if x is None else f"{x*100:+.{nd}f}%"
+
+def _stats(ident, name, xs):
+    n = len(xs)
+    if not n: return dict(id=ident, name=name, n=0, w=0, p=0, l=0, profit=0, roi=None, ev=None, clv=None, clv_n=0)
+    pr = sum(b.get("paper_profit", 0) for b in xs); w = sum(b["result"] == "выигрыш" for b in xs); p = sum(b["result"] == "возврат" for b in xs)
+    clv = [b["clv_fair"] for b in xs if b.get("clv_fair") is not None]
+    return dict(id=ident, name=name, n=n, w=w, p=p, l=n - w - p, profit=pr, roi=pr / (1000 * n), ev=sum(b["ev"] for b in xs) / n,
+                clv=(sum(clv) / len(clv)) if clv else None, clv_n=len(clv))
+
+def tactic_stats(bets):
+    has = lambda b, t: any(x == t or x.startswith(t + ":") for x in b["tactics"])   # «С2:П1» считается за С2
+    return [_stats(t, nm, [b for b in bets if has(b, t) and b.get("result")]) for t, nm in TACTICS.items()]
+
+def book_stats(bets, cfg):
+    """Сравнение способов: итоги всех рассчитанных ставок способа (на 1000) плюс состояние его банка."""
+    return [dict(_stats(bk["id"], bk["name"], [b for b in bets if b.get("book") == bk["id"] and b.get("result")]), short=bk["short"],
+                 bank=bk, balance=bk["balance"]) for bk in all_books(bets, cfg)]
+
+def books_line(bets, cfg, day_key=None):
+    """«С1: день +1 100, банк 11 100; С2: …» — для отчетов и утреннего сообщения. Пусто, если способов нет."""
+    out = []
+    for bk in all_books(bets, cfg):
+        day = sum(b.get("profit", 0) for b in bets if b.get("book") == bk["id"] and b.get("bank") and b.get("result") and b["day"] == day_key)
+        out.append((f"{bk['short']}: день {fmt_money(day)}, " if day_key else f"{bk['short']}: ") + f"банк {bk['balance']:,.0f}".replace(",", " "))
+    return "; ".join(out)
+
+def group_stats(bets):
+    return [_stats(g, nm, [b for b in bets if b["grp"] == g and b.get("result") and not b.get("control")]) for g, nm in GROUPS.items()]
+
+def _tactic_table(bets):
+    out = ["| Тактика | Ставок | Выигр./возвр./проигр. | Прибыль на 1000 | ROI | Ср. перевес | Ср. обгон закрытия |", "|---|---|---|---|---|---|---|"]
+    for s in tactic_stats(bets):
+        if not s["n"]: out.append(f"| {s['name']} | 0 | — | — | — | — | — |"); continue
+        out.append(f"| {s['name']} | {s['n']} | {s['w']}/{s['p']}/{s['l']} | {fmt_money(s['profit'])} | {pct(s['roi'])} | {pct(s['ev'])} | {pct(s['clv'])} ({s['clv_n']}) |")
+    return out
+
+def _group_table(bets):
+    out = ["| Группа рынков | Ставок | Прибыль на 1000 | Ср. обгон закрытия |", "|---|---|---|---|"]
+    for s in group_stats(bets):
+        if s["n"]: out.append(f"| {s['name']} | {s['n']} | {fmt_money(s['profit'])} | {pct(s['clv'])} ({s['clv_n']}) |")
+    return out
+
+def _write(name, lines):
+    md = "\n".join(lines) + "\n"
+    p = store.root() / "reports" / f"{name}.md"; p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = str(p) + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f: f.write(md)
+    import os; os.replace(tmp, p)
+    return md
+
+def day_summary(day_key, bets=None, cfg=None):
+    bets = store.load_bets() if bets is None else bets; cfg = cfg or store.load_cfg()
+    real = [b for b in bets if b["day"] == day_key and b.get("bank")]
+    return dict(profit=sum(b.get("profit", 0) for b in real if b.get("result")), n=len(real),
+                open=len([b for b in real if not b.get("result")]), bank=bank_state(bets, cfg))
+
+def day_report(day_key):
+    day, st = store.load_day(day_key); bets = store.load_bets(); cfg = store.load_cfg()
+    day = day or {"title": day_key, "matches": []}
+    bs = [b for b in bets if b["day"] == day_key]
+    real = [b for b in bs if b.get("bank")]; paper = [b for b in bs if not b.get("bank") and not b.get("control")]
+    sm = day_summary(day_key, bets, cfg); bank = sm["bank"]
+    L = [f"# Отчет за {day['title']}", "",
+         f"Матчей в плане: {len(day['matches'])}; снимков Б: {len(st['B'])}; закрытий В: {len(st['V'])}.",
+         f"**Итог дня по банку: {fmt_money(sm['profit'])}** (ставок из банка {len(real)}, по {cfg['stake']}). Банк: {bank['balance']:.0f} "
+         f"(старт {bank['start']}" + (f", пополнения {bank['topups']}" if bank["topups"] else "") + f"), в игре {bank['open_stakes']}.", ""]
+    score = {}
+    for b in bs:
+        if b.get("score"): score[b["n"]] = b["score"]
+    L += ["## Матчи", "", "| # | Матч | Начало | Счет (1т / итог) | Ставок |", "|---|---|---|---|---|"]
+    for m in day["matches"]:
+        L.append(f"| {m['n']} | {m['match']} ({m['league']}) | {m['time']} | {score.get(m['n'], '—')} | {len([b for b in real if b['n'] == m['n']])} |")
+    L += ["", "## Ставки из банка", "", "| Матч | Рынок | Коэф. | Перевес | Тактики | Закрытие Winline | Обгон закрытия | Исход | Прибыль |", "|---|---|---|---|---|---|---|---|---|"]
+    for b in real:
+        L.append(f"| {b['match']} | {b['label']} | {b['odds']} | {pct(b['ev'])} | {', '.join(b['tactics'])} | {b.get('close_odds', '—')} | "
+                 f"{pct(b.get('clv_fair'))} | {b.get('result') or 'не рассчитана'} | {fmt_money(b.get('profit', 0)) if b.get('result') else '—'} |")
+    if not real: L.append("| — | ставок не было | | | | | | | |")
+    lost = [(b, why_lost(b)) for b in real if b.get("result") == "проигрыш"]
+    if lost:
+        L += ["", "## Почему не зашли", "",
+              "Обгон закрытия: насколько наш коэффициент лучше того, что дал Winline перед самым началом матча. "
+              "Плюс значит, что рынок к старту согласился с нами, минус значит, что рынок оценил исход ниже нас."]
+        for b, w in lost:
+            book = f"С{b['book'][1:]}, " if b.get("book") else ""
+            L += ["", f"**{b['match']}: {b['label']} за {b['odds']}** ({book}{fmt_money(b.get('profit', 0))})"]
+            if w:
+                if w["need"]: L.append(f"Что нужно было: {w['need']}.")
+                L += [f"Что случилось: {w['fact']}"] + ([f"Почему: {w['why']}"] if w["why"] else []) + [f"**Вывод: {w['verdict']}**"]
+    if cfg.get("books"):   # с двумя способами итог старого банка ничего не говорит о дне
+        L[3] = f"**Итог дня: {fmt_money(sm['profit'])}** (ставок из банков {len(real)}, по {cfg['stake']}). По способам: {books_line(bets, cfg, day_key)}."
+    if paper:
+        L += ["", f"Бумажные (банк закончился или лимит дня): {len(paper)}, результат на 1000: {fmt_money(sum(b.get('paper_profit', 0) for b in paper if b.get('result')))}."]
+    L += ["", "## Тактики (за день, на 1000 за ставку)", ""] + _tactic_table(bs) + ["", "## Группы рынков", ""] + _group_table(bs)
+    if sm["open"]: L += ["", f"Не рассчитано: {sm['open']} ставок (нет счета). Будут рассчитаны в следующем отчете."]
+    L += ["", NOTE]
+    return _write(day_key, L)
+
+def period_report(start, end, title, name):
+    """Итог за дни от start до end включительно (ключи ГГГГ-ММ-ДД)."""
+    all_bets = store.load_bets(); cfg = store.load_cfg()
+    bets = [b for b in all_bets if start <= b["day"] <= end]
+    real = [b for b in bets if b.get("bank") and b.get("result")]
+    total = sum(b["profit"] for b in real); bank = bank_state(all_bets, cfg)
+    L = [f"# {title}", "", f"**Прибыль за период: {fmt_money(total)}** (ставок из банка {len(real)}). Банк сейчас: {bank['balance']:.0f} "
+         f"(старт {bank['start']}, пополнения {bank['topups']})." + (f" По способам: {books_line(all_bets, cfg)}." if cfg.get("books") else ""), "", "## По дням", "", "| День | Ставок из банка | Выигрышей | Прибыль |", "|---|---|---|---|"]
+    for d in sorted({b["day"] for b in bets}):
+        xs = [b for b in real if b["day"] == d]
+        t = (store.load_day(d)[0] or {}).get("title", d)
+        L.append(f"| {t} | {len(xs)} | {sum(b['result'] == 'выигрыш' for b in xs)} | {fmt_money(sum(b['profit'] for b in xs))} |")
+    L += ["", "## Тактики", ""] + _tactic_table(bets) + ["", "## Группы рынков", ""] + _group_table(bets)
+    L += ["", "Небольшая выборка: прибыль за неделю во многом случайна, надежнее смотреть на обгон закрытия.", "", NOTE]
+    return _write(name, L)

@@ -1,0 +1,40 @@
+{
+ "date": "09.12.2026",
+ "title": "9 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Атланта – Бостон",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/sport/basketbol/ssha/nba/17339109",
+   "espn": "nba:401937079",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Atlanta Hawks – Boston Celtics",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 2,
+   "match": "Мемфис – Сан-Антонио",
+   "league": "США: NBA",
+   "time": "05:30",
+   "url": "https://winline.ru/stavki/sport/basketbol/ssha/nba/17339575",
+   "espn": "nba:401937080",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Memphis Grizzlies – San Antonio Spurs",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
+   ],
+   "sport": "nba"
+  }
+ ],
+ "unmatched": [],
+ "nba_only": true
+}

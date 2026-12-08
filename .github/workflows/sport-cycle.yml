@@ -1,0 +1,78 @@
+name: Sport Auto Cycle
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sport-cycle.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sport-cycle
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: ${{ github.workspace }}/_platform
+      SPORT_DATA: ${{ github.workspace }}/_data
+      SPORT_WINLINE_MODE: ws
+      TG_TOKEN: ${{ secrets.TG_TOKEN }}
+      TG_CHAT: ${{ secrets.TG_CHAT }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install lightweight dependencies
+        run: pip install --quiet fastapi jinja2 httpx
+
+      - name: Run sport cycle (MSK)
+        run: |
+          d=$(TZ=Europe/Moscow date +%Y-%m-%d)
+          hh=$((10#$(TZ=Europe/Moscow date +%H)))
+          echo "MSK now: $(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M:%S') (hour=$hh)"
+
+          if [ "$hh" -eq 9 ] && [ "$(cat "$SPORT_DATA/.link_hello" 2>/dev/null || true)" != "$d" ]; then
+            python -m sport.run wake
+            echo "$d" > "$SPORT_DATA/.link_hello"
+          elif [ "$hh" -ge 10 ]; then
+            if [ ! -f "$SPORT_DATA/days/$d/day.json" ] || grep -q '"nba_only": true' "$SPORT_DATA/days/$d/day.json" 2>/dev/null; then
+              python -m sport.run morning || true
+            fi
+            python -m sport.run tick || true
+            python -m sport.run settle || true
+          elif [ "$hh" -lt 8 ]; then
+            if [ ! -f "$SPORT_DATA/days/$d/day.json" ]; then
+              python -m sport.run night_nba || true
+            fi
+            python -m sport.run tick || true
+            python -m sport.run settle || true
+          fi
+
+      - name: Export static site for GitHub Pages
+        run: python -W ignore -m sport.web.export . --base /sport-site
+
+      - name: Commit and push updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -m "auto: $(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M MSK')"
+            git pull --rebase origin main || true
+            git push origin main
+          else
+            echo "No changes to commit"
+          fi

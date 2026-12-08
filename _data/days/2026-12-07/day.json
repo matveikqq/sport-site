@@ -1,0 +1,284 @@
+{
+ "date": "07.12.2026",
+ "title": "7 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Миннесота – Л-А Клипперс",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/sport/basketbol/ssha/nba/17332843",
+   "espn": "nba:401937100",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Minnesota Timberwolves – LA Clippers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 2,
+   "match": "Оклахома – Л-А Лейкерс",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/sport/basketbol/ssha/nba/17330723",
+   "espn": "nba:401937101",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Oklahoma City Thunder – Los Angeles Lakers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 3,
+   "match": "Денвер – Сакраменто",
+   "league": "США: NBA",
+   "time": "05:00",
+   "url": "https://winline.ru/stavki/sport/basketbol/ssha/nba/17332844",
+   "espn": "nba:401937102",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Denver Nuggets – Sacramento Kings",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 4,
+   "match": "Венеция – Сассуоло",
+   "league": "Италия: Серия A",
+   "time": "20:30",
+   "url": "https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17236009",
+   "espn": "all:401875011",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Venezia – Sassuolo",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png"
+   ]
+  },
+  {
+   "n": 5,
+   "match": "Фиорентина – Кальяри",
+   "league": "Италия: Серия A",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/italiya/seriya_a/17236015",
+   "espn": "all:401875107",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Fiorentina – Cagliari",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png"
+   ]
+  },
+  {
+   "n": 6,
+   "match": "Севилья – Малага",
+   "league": "Испания: Ла Лига",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17236161",
+   "espn": "all:401882778",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Sevilla – Málaga",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/99.png"
+   ]
+  },
+  {
+   "n": 7,
+   "match": "Алверка – Морейренсе",
+   "league": "Португалия: Премьер Лига",
+   "time": "23:15",
+   "url": "https://winline.ru/stavki/sport/futbol/portugaliya/premijer_liga/17294028",
+   "espn": "all:401885384",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Alverca – Moreirense",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png"
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "match": "Abha – Al Kholood",
+   "time": "16:40",
+   "espn": "all:401900898",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Pakhtakor – Tractor",
+   "time": "16:45",
+   "espn": "all:401912580",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Burgos – Cádiz",
+   "time": "18:15",
+   "espn": "all:401882293",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Qadsiah – Al-Shamal",
+   "time": "19:00",
+   "espn": "all:401912589",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Wasl – Al Ittihad",
+   "time": "19:00",
+   "espn": "all:401912579",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Panetolikos – Atromitos",
+   "time": "20:00",
+   "espn": "all:401896715",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Córdoba – Las Palmas",
+   "time": "20:30",
+   "espn": "all:401883098",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Viborg FF – Sønderjyske Fodbold",
+   "time": "21:00",
+   "espn": "all:401874729",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Hilal – Al Ain",
+   "time": "21:15",
+   "espn": "all:401912578",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Al Sadd – Al-Quwa Al-Jawiya",
+   "time": "21:15",
+   "espn": "all:401912568",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Esteghlal FC – Neftchi Fergana",
+   "time": "21:15",
+   "espn": "all:401912590",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Jong AZ – TOP Oss",
+   "time": "22:00",
+   "espn": "all:401875832",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Jong FC Utrecht – Almere City",
+   "time": "22:00",
+   "espn": "all:401875831",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Jong PSV – De Graafschap",
+   "time": "22:00",
+   "espn": "all:401876068",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "FC Dordrecht – Vitesse",
+   "time": "22:00",
+   "espn": "all:401875834",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Guiseley – Notts County",
+   "time": "22:30",
+   "espn": "all:401933801",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Rodez Aveyron – Stade de Reims",
+   "time": "22:45",
+   "espn": "all:401876675",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Hibernian – Rangers",
+   "time": "23:00",
+   "espn": "all:401878317",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Japan U17 – France U17",
+   "time": "16:00",
+   "espn": "all:401937036",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Nagaland United SC – Chanmari FC",
+   "time": "16:00",
+   "espn": "all:401930679",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Italy U17 – Brazil U17",
+   "time": "17:00",
+   "espn": "all:401937010",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Mali U17 – Senegal U17",
+   "time": "18:00",
+   "espn": "all:401937035",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Spain U17 – Argentina U17",
+   "time": "19:00",
+   "espn": "all:401937011",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Kasimpasa – Goztepe",
+   "time": "20:00",
+   "espn": "all:401888235",
+   "odds": false,
+   "reason": "турнир вне списка"
+  }
+ ]
+}

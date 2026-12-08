@@ -1,0 +1,324 @@
+{
+ "date": "16.11.2026",
+ "title": "16 ноября",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Намибия – Камерун",
+   "league": "Международные: Кубок Африканских Наций, Квалификация",
+   "time": "16:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/kubok_afrikanskix_naczij__kvalifikacziya/17125606",
+   "espn": "all:401927170",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Namibia – Cameroon",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/nam.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/crm.png"
+   ]
+  },
+  {
+   "n": 2,
+   "match": "Судан – Сенегал",
+   "league": "Международные: Кубок Африканских Наций, Квалификация",
+   "time": "16:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/kubok_afrikanskix_naczij__kvalifikacziya/17125607",
+   "espn": "all:401927135",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Sudan – Senegal",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/sud.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/sen.png"
+   ]
+  },
+  {
+   "n": 3,
+   "match": "Зимбабве – Экваториальная Гвинея",
+   "league": "Международные: Кубок Африканских Наций, Квалификация",
+   "time": "16:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/kubok_afrikanskix_naczij__kvalifikacziya/17148245",
+   "espn": "all:401927173",
+   "ref": "DK",
+   "weak": true,
+   "espn_names": "Zimbabwe – Equatorial Guinea",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/4214.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/eqg.png"
+   ]
+  },
+  {
+   "n": 4,
+   "match": "Фарерские Острова – Молдова",
+   "league": "Международные: Лига Наций УЕФА",
+   "time": "18:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_uefa/17165441",
+   "espn": "all:401861180",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Faroe Islands – Moldova",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/fro.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/mda.png"
+   ]
+  },
+  {
+   "n": 5,
+   "match": "Казахстан – Словакия",
+   "league": "Международные: Лига Наций УЕФА",
+   "time": "18:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_uefa/17165456",
+   "espn": "all:401861181",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Kazakhstan – Slovakia",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/kaz.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/svk.png"
+   ]
+  },
+  {
+   "n": 6,
+   "match": "Сомали – Гана",
+   "league": "Международные: Кубок Африканских Наций, Квалификация",
+   "time": "18:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/kubok_afrikanskix_naczij__kvalifikacziya/17125423",
+   "espn": "all:401927177",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Somalia – Ghana",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/som.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/gha.png"
+   ]
+  },
+  {
+   "n": 7,
+   "match": "Эстония – Болгария",
+   "league": "Международные: Лига Наций УЕФА",
+   "time": "20:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_uefa/17165448",
+   "espn": "all:401861183",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Estonia – Bulgaria",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/est.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/bul.png"
+   ]
+  },
+  {
+   "n": 8,
+   "match": "Исландия – Люксембург",
+   "league": "Международные: Лига Наций УЕФА",
+   "time": "20:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_uefa/17165457",
+   "espn": "all:401861182",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Iceland – Luxembourg",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/isl.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/lux.png"
+   ]
+  },
+  {
+   "n": 9,
+   "match": "Литва – Лихтенштейн",
+   "league": "Международные: Лига Наций УЕФА",
+   "time": "20:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_uefa/17166525",
+   "espn": "all:401861184",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Lithuania – Liechtenstein",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/ltu.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/lie.png"
+   ]
+  },
+  {
+   "n": 10,
+   "match": "Андорра – Азербайджан",
+   "league": "Международные: Товарищеские Матчи, Сборные",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/tovarishheskie_matchi__sbornye/17165770",
+   "espn": "all:401914292",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Andorra – Azerbaijan",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/and.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/aze.png"
+   ]
+  },
+  {
+   "n": 11,
+   "match": "Куба – Гренада",
+   "league": "Международные: Лига Наций КОНКАКАФ",
+   "time": "22:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_konkakaf/17170032",
+   "espn": "all:401929707",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Cuba – Grenada",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/cub.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/grn.png"
+   ]
+  },
+  {
+   "n": 12,
+   "match": "Гайана – Пуэрто-Рико",
+   "league": "Международные: Лига Наций КОНКАКАФ",
+   "time": "22:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_konkakaf/17169794",
+   "espn": "all:401929708",
+   "ref": "DK",
+   "weak": true,
+   "espn_names": "Guyana – Puerto Rico",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/guy.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/11766.png"
+   ]
+  },
+  {
+   "n": 13,
+   "match": "Германия – Нидерланды",
+   "league": "Международные: Лига Наций УЕФА",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_uefa/17132343",
+   "espn": "all:401861185",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Germany – Netherlands",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/ned.png"
+   ]
+  },
+  {
+   "n": 14,
+   "match": "Гибралтар – Мальта",
+   "league": "Международные: Лига Наций УЕФА",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_uefa/17166527",
+   "espn": "all:401861179",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Gibraltar – Malta",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/gib.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/mlt.png"
+   ]
+  },
+  {
+   "n": 15,
+   "match": "Греция – Сербия",
+   "league": "Международные: Лига Наций УЕФА",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_uefa/17132344",
+   "espn": "all:401861188",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Greece – Serbia",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/gre.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/sba.png"
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "match": "Central African Republic – Benin",
+   "time": "19:00",
+   "espn": "all:401927172",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Eritrea – Guinea",
+   "time": "20:00",
+   "espn": "all:401927176",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Greece U21 – Iceland U21",
+   "time": "20:00",
+   "espn": "all:401929697",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Guadeloupe – Bermuda",
+   "time": "22:00",
+   "espn": "all:401929771",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Cusco FC – ADT",
+   "time": "23:15",
+   "espn": "all:401886121",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Deportivo Moquegua – Atlético Grau",
+   "time": "23:15",
+   "espn": "all:401886119",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Bosnia-Herzegovina U21 – Montenegro U21",
+   "time": "14:00",
+   "espn": "all:401934216",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Kosovo U21 – Luxembourg U21",
+   "time": "18:00",
+   "espn": "all:401934235",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Italy U21 – Belgium U21",
+   "time": "20:15",
+   "espn": "all:401934135",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "UTC – Los Chankas",
+   "time": "21:00",
+   "espn": "all:401886134",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Hungary U21 – Cyprus U21",
+   "time": "21:00",
+   "espn": "all:401933456",
+   "odds": false,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Albacete – RC Celta Fortuna",
+   "time": "22:30",
+   "espn": "all:401883305",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "England U21 – France U21",
+   "time": "22:30",
+   "espn": "all:401930175",
+   "odds": false,
+   "reason": "турнир вне списка"
+  }
+ ]
+}

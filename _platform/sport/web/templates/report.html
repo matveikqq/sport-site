@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Отчет{% endblock %}
+{% block body %}
+<p class="back"><a class="btn ghost" href="/reports">{{ icon("left") }} Все отчеты</a></p>
+<article class="report">{{ body|safe }}</article>
+{% endblock %}

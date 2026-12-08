@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Отчеты{% endblock %}
+{% block body %}
+<div class="head"><div><p class="over">Каждое утро в 10:00</p><h1>Отчеты</h1></div></div>
+{% if totals %}
+<div class="sec-h"><h2>Итоги</h2></div>
+<ul class="rlist">{% for n, t in totals %}<li><a href="/reports/{{ n }}"><b>{{ t }}</b><span>итог периода</span></a></li>{% endfor %}</ul>
+{% endif %}
+<div class="sec-h"><h2>По дням</h2></div>
+{% if days %}
+<ul class="rlist">{% for d in days %}<li><a href="/reports/{{ d.name }}"><b>{{ d.title }}</b><span>{{ d.weekday }}, ставок {{ d.n }}</span><em class="{{ 'pos' if d.profit > 0 else ('neg' if d.profit < 0 else '') }}">{{ d.profit|money }}</em></a></li>{% endfor %}</ul>
+{% else %}<div class="empty small"><p>Отчетов пока нет. Первый появится в 10:00 на следующий день после первых снимков.</p></div>{% endif %}
+{% endblock %}

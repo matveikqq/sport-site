@@ -1,0 +1,303 @@
+{
+ "date": "02.12.2026",
+ "title": "2 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Реал Сосьедад – Реал М",
+   "league": "Испания: Ла Лига",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17236111",
+   "espn": "all:401882698",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Real Sociedad – Real Madrid",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "match": "Jeonbuk Hyundai Motors – Gamba Osaka",
+   "time": "13:00",
+   "espn": "all:401912592",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "FC Seoul – Melbourne Victory",
+   "time": "13:00",
+   "espn": "all:401912738",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "The Cong-Viettel FC – Persib Bandung",
+   "time": "13:00",
+   "espn": "all:401912739",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Port FC – Kashima Antlers",
+   "time": "15:15",
+   "espn": "all:401912591",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Bayer Leverkusen – RB Leipzig",
+   "time": "20:00",
+   "espn": "all:401932936",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Kaiserslautern – SC Freiburg",
+   "time": "20:00",
+   "espn": "all:401932917",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Ceuta – Cádiz",
+   "time": "20:30",
+   "espn": "all:401936412",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Heerenveen – De Treffers",
+   "time": "20:45",
+   "espn": "all:401932563",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "El Salvador – Costa Rica",
+   "time": "21:00",
+   "espn": "all:401917875",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Sant Andreu – Eibar",
+   "time": "21:00",
+   "espn": "all:401936423",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "FC Eindhoven – Quick Boys",
+   "time": "22:00",
+   "espn": "all:401932562",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Always Ready – Blooming",
+   "time": "22:00",
+   "espn": "all:401930033",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Almería – Granada",
+   "time": "22:00",
+   "espn": "all:401936425",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "CD Sabadell – Sporting Gijón",
+   "time": "22:00",
+   "espn": "all:401936402",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Cultural Leonesa – Castellón",
+   "time": "22:00",
+   "espn": "all:401936405",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Eldense – Tenerife",
+   "time": "22:00",
+   "espn": "all:401936433",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Mirandés – Leganés",
+   "time": "22:00",
+   "espn": "all:401936403",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Zamora CF – Real Valladolid",
+   "time": "22:00",
+   "espn": "all:401936404",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Chelsea – Crystal Palace",
+   "time": "22:30",
+   "espn": "all:401879222",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Hull City – Nottingham Forest",
+   "time": "22:30",
+   "espn": "all:401879220",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Liverpool – Sunderland",
+   "time": "22:30",
+   "espn": "all:401879219",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Manchester City – Leeds United",
+   "time": "22:30",
+   "espn": "all:401879218",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Rangers – Dundee United",
+   "time": "22:45",
+   "espn": "all:401878322",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Eintracht Frankfurt – Borussia Dortmund",
+   "time": "22:45",
+   "espn": "all:401932916",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "VfL Bochum – FC Augsburg",
+   "time": "22:45",
+   "espn": "all:401932918",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Dundee – Celtic",
+   "time": "22:45",
+   "espn": "all:401878326",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Falkirk – Motherwell",
+   "time": "22:45",
+   "espn": "all:401878325",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Heart of Midlothian – Aberdeen",
+   "time": "22:45",
+   "espn": "all:401878324",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Kilmarnock – Hibernian",
+   "time": "22:45",
+   "espn": "all:401878323",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "St Johnstone – St Mirren",
+   "time": "22:45",
+   "espn": "all:401878321",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Como – Cremonese",
+   "time": "23:00",
+   "espn": "all:401912495",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Fortuna Sittard – FC Twente",
+   "time": "23:00",
+   "espn": "all:401932559",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Arosa – Celta Vigo",
+   "time": "23:00",
+   "espn": "all:401936416",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Rayo Majadahonda – Mallorca",
+   "time": "23:00",
+   "espn": "all:401936421",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "AFC Bournemouth – Brighton & Hove Albion",
+   "time": "23:15",
+   "espn": "all:401879223",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Aston Villa – Everton",
+   "time": "23:15",
+   "espn": "all:401878751",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Brentford – Arsenal",
+   "time": "23:15",
+   "espn": "all:401878750",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Newcastle United – Manchester United",
+   "time": "23:15",
+   "espn": "all:401879217",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Barcelona – Atlético Madrid",
+   "time": "23:30",
+   "espn": "all:401882700",
+   "odds": true,
+   "reason": "не получен адрес страницы Winline"
+  },
+  {
+   "match": "Azerbaijan – Saudi Arabia",
+   "time": "14:00",
+   "espn": "all:401936414",
+   "odds": false,
+   "reason": "не найден на Winline"
+  }
+ ]
+}

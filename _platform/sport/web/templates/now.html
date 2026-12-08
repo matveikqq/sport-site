@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Сейчас{% endblock %}
+{% macro row(r, i, src=false) %}
+<li class="row{% if r.picked %} picked{% endif %}" data-ev="{{ "%.1f"|format(r.ev * 100) }}" data-grp="{{ r.grp }}" data-key="{{ r.key }}" data-odds="{{ r.odds }}" data-p="{{ r.p }}" data-fair="{{ r.fair }}"{% if r.prev %} data-prev="{{ r.prev }}"{% endif %} data-tact="{{ r.tactics|join(",") }}"{% if src and day == today %} data-ko="{{ day }}T{{ r.time }}:00+03:00"{% endif %} style="--i:{{ i }};--w:{{ r.bar }}%">
+  <span class="label">{% if src %}<a class="from" href="#m{{ r.n }}"><time>{{ r.time }}</time> {{ r.match }}</a>{% endif %}<b>{{ r.label }}</b>{% if r.picked %} <em>ставка</em>{% endif %}{% if r.tactics %} <small class="tact">{{ r.tactics|join(", ") }}</small>{% endif %}{% if r.ex %}<small class="ex">{{ r.ex }}</small>{% endif %}</span>
+  <span class="move">{% if r.move is not none %}<i class="{{ 'up' if r.move > 0 else 'down' }}" title="На прошлом снимке было {{ r.prev }}">{{ "▲" if r.move > 0 else "▼" }} {{ "%.2f"|format(r.prev) }}</i>{% endif %}</span>
+  <span class="odds">{{ "%.2f"|format(r.odds) if r.odds < 10 else r.odds }}</span>
+  <span class="fair" title="Справедливая цена по модели">{{ "%.2f"|format(r.fair) if r.fair < 10 else "%.1f"|format(r.fair) }}</span>
+  <span class="edge"><i></i><b>{{ r.ev|pct }}</b></span>
+</li>
+{% endmacro %}
+{% macro crest(b, logo) %}<span class="crest{% if logo %} logo{% endif %}" style="--h:{{ b.hue }}" aria-hidden="true"><b>{{ b.ini }}</b>{% if logo %}<img src="{{ logo }}" alt="" width="26" height="26" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('logo');this.remove()">{% endif %}</span>{% endmacro %}
+{% block barmid %}{% if plan and matches %}<label class="search">{{ icon("search") }}<input id="q" type="search" placeholder="Команда или рынок" autocomplete="off" aria-label="Поиск по матчам и рынкам"><kbd>/</kbd></label>{% endif %}{% endblock %}
+{% block body %}
+<div class="head" data-value-count="{{ value_count }}">
+  <div>
+    <p class="over">{{ weekday }}{% if day == today %}, сегодня{% endif %}</p>
+    <h1>{{ plan.title if plan else day }}</h1>
+  </div>
+  <div class="daynav">
+    {% if prev_day %}<a class="btn icon" href="/?day={{ prev_day }}" data-day="prev" title="Предыдущий день (←)" aria-label="Предыдущий день">{{ icon("left") }}</a>{% endif %}
+    {% if day != today %}<a class="btn" href="/">Сегодня</a>{% endif %}
+    {% if next_day %}<a class="btn icon" href="{% if next_day == today %}/{% else %}/?day={{ next_day }}{% endif %}" data-day="next" title="Следующий день (→)" aria-label="Следующий день">{{ icon("right") }}</a>{% endif %}
+  </div>
+</div>
+
+{% if plan and matches %}
+<dl class="strip">
+  <div><dt>Матчей</dt><dd data-count="{{ matches|length }}">{{ matches|length }}</dd></div>
+  <div><dt>Снимков</dt><dd><span data-count="{{ snaps_done }}">{{ snaps_done }}</span><small> из {{ matches|length * 3 }}</small></dd></div>
+  <div><dt>Ставок за день</dt><dd data-count="{{ bets_today }}">{{ bets_today }}</dd></div>
+  <div><dt>Следующий снимок</dt><dd>{% if nxt %}<span data-until="{{ nxt.until }}" data-prefix="{{ nxt.mode_ru }} ">{{ nxt.mode_ru }} {{ nxt.text }}</span><small class="who">{{ nxt.match }}</small>{% else %}—<small class="who">{{ "на сегодня все" if day == today else "прошедший день" }}</small>{% endif %}</dd></div>
+</dl>
+
+<form class="filter" id="filter" method="get" data-min="{{ min }}" data-grp="{{ grp }}">
+  {% if day != today %}<input type="hidden" name="day" value="{{ day }}">{% endif %}
+  <div class="seg" role="group" aria-label="Перевес от">
+    <span class="seg-l">Перевес от</span>
+    {% for v in [0, 2, 4, 6, 10] %}<button type="submit" name="min" value="{{ v }}" data-min="{{ v }}"{% if v == min %} aria-pressed="true"{% endif %}>{{ v }}%</button>{% endfor %}
+  </div>
+  <div class="chips" role="group" aria-label="Группа рынков">
+    <button type="submit" name="grp" value="" data-grp=""{% if not grp %} aria-pressed="true"{% endif %}>Все рынки</button>
+    {% for k, v in groups.items() %}<button type="submit" name="grp" value="{{ k }}" data-grp="{{ k }}"{% if k == grp %} aria-pressed="true"{% endif %}>{{ v }}</button>{% endfor %}
+  </div>
+  <div class="chips"><button type="button" data-only aria-pressed="false" title="Показать только рынки, по которым поставлена виртуальная ставка (E)">Только ставки</button></div>
+  <button type="button" class="btn ghost" data-reset hidden title="Сбросить фильтры (0)">Сбросить</button>
+</form>
+{% endif %}
+
+{% if not plan and hb_state == "morning" %}
+<div class="empty"><h2>Доброе утро!</h2><p>Сайт обновлен в {{ hb[11:16] }}. План на сегодня появится в 10:00: сервис выберет до 10 матчей и найдет их на Winline.</p><a class="btn" href="/bets">Открыть ставки</a></div>
+{% elif not plan %}
+<div class="empty"><h2>Плана на сегодня пока нет</h2><p>Сервис составляет его в 10:00 по Москве: выбирает до 10 матчей и находит их на Winline. Если время уже прошло, причина будет в разделе «Состояние».</p><a class="btn" href="/status">Открыть состояние</a></div>
+{% elif not matches %}
+<div class="empty"><h2>На этот день матчей не нашлось</h2><p>У ESPN и Winline не совпало ни одной пары. Причина по каждому матчу записана в разделе «Состояние».</p><a class="btn" href="/status">Открыть состояние</a></div>
+{% endif %}
+
+{% if top %}
+<section class="top" aria-labelledby="top-h">
+  <div class="sec-h"><h2 id="top-h">Лучшее сейчас</h2><p>Самый большой перевес среди матчей, которые еще не начались</p></div>
+  <ol class="rows best">
+    {% for r in top %}{{ row(r, loop.index0, true) }}{% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+{% if matches %}<div class="sec-h"><h2>Матчи</h2><p>Коэффициент Winline, справедливая цена и перевес по последнему снимку. Щелчок по строке раскрывает расчет.</p></div>{% endif %}
+{% for it in matches %}
+{% set hb = it.home|badge %}{% set ab = it.away|badge %}
+<article class="match{% if it.started %} started{% endif %}" id="m{{ it.m.n }}" data-match="{{ it.m.match }}" data-url="{{ it.m.url }}" tabindex="-1" style="--vt:m{{ it.m.n }};--n:{{ loop.index0 }}">
+  <header class="m-head">
+    <div class="kick"><time>{{ it.m.time }}</time>{% if it.kick_text %}<span data-kick="{{ it.kick }}">{{ it.kick_text }}</span>{% endif %}</div>
+    <div class="teams">
+      <h3>{{ crest(hb, it.logos[0]) }}{{ it.home }}</h3>
+      <h3>{{ crest(ab, it.logos[1]) }}{{ it.away }}</h3>
+      <p class="meta">{{ it.m.league }}{% if it.m.weak %}, <span class="warn">пара под вопросом</span>{% endif %}</p>
+    </div>
+    <div class="m-side">
+      <ol class="track" aria-label="Снимки">
+        {% for name, done, next in it.snaps %}<li class="{{ 'done' if done else ('next' if next else '') }}" title="Снимок {{ name }}: {{ 'сделан' if done else ('следующий' if next else 'еще не сделан') }}"><i>{{ name }}</i></li>{% endfor %}
+      </ol>
+      <a class="btn ghost" href="{{ it.m.url }}" target="_blank" rel="noopener noreferrer" title="Открыть матч на Winline (W)">Winline {{ icon("out") }}</a>
+    </div>
+  </header>
+  {% if it.ev %}
+  <p class="m-info"><span class="when">снимок {{ it.mode }} в {{ it.ev.time }}</span>{% if it.age %} <span class="age" data-snap="{{ it.snap_at }}">{{ it.age }}</span>{% endif %}
+    <span>ориентир {{ it.ev.ref_kind }}</span>{% if it.ev.wl_margin is not none %}<span>маржа {{ "%.1f"|format(it.ev.wl_margin * 100) }}%</span>{% endif %}<span>рынков {{ it.ev.n_markets }}</span>{% if it.ev.model_low %}<span class="warn">модель подогнана грубо</span>{% endif %}</p>
+  {% if it.rows %}
+  <div class="cols" aria-hidden="true"><span>Рынок</span><span></span><span>Winline</span><span>Цена</span><span>Перевес</span></div>
+  <ul class="rows">
+    {% for r in it.rows %}{{ row(r, loop.index0) }}{% endfor %}
+  </ul>
+  <button type="button" class="more" hidden></button>
+  <p class="none" hidden>Под выбранный фильтр рынков нет.</p>
+  {% else %}
+  <p class="none">Рынков с таким перевесом нет.</p>
+  {% endif %}
+  {% else %}
+  <p class="m-info"><span class="when">снимков пока нет</span><span>первый делается за 1–5 часов до начала</span></p>
+  {% endif %}
+</article>
+{% endfor %}
+{% if matches %}<div class="empty small" id="nomatch" hidden><p>По запросу ничего не нашлось. Попробуй название команды или рынка короче.</p></div>{% endif %}
+
+{% if days|length > 1 %}
+<nav class="days" aria-label="Другие дни">
+  {% for d in days %}<a href="{% if d == today %}/{% else %}/?day={{ d }}{% endif %}"{% if d == day %} aria-current="page"{% endif %} data-day-link="{{ d }}">{{ d[8:] }}.{{ d[5:7] }}</a>{% endfor %}
+</nav>
+{% endif %}
+{% endblock %}

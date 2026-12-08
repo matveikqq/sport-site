@@ -1,0 +1,870 @@
+{
+ "ганновер": [
+  "Hannover 96"
+ ],
+ "хафельзе": [
+  "TSV Havelse"
+ ],
+ "исландия": [
+  "Iceland"
+ ],
+ "греция": [
+  "Greece"
+ ],
+ "гана": [
+  "Ghana"
+ ],
+ "сомали": [
+  "Somalia"
+ ],
+ "др конго": [
+  "Congo DR"
+ ],
+ "сьерра-леоне": [
+  "Sierra Leone"
+ ],
+ "армения": [
+  "Armenia"
+ ],
+ "кипр": [
+  "Cyprus"
+ ],
+ "литва": [
+  "Lithuania"
+ ],
+ "суринам": [
+  "Suriname"
+ ],
+ "торренсе": [
+  "Torreense"
+ ],
+ "спарта прага": [
+  "Sparta Prague"
+ ],
+ "турция": [
+  "Türkiye"
+ ],
+ "бельгия": [
+  "Belgium"
+ ],
+ "кальво сотело пуэртольяно": [
+  "CS Puertollano"
+ ],
+ "альбасете": [
+  "Albacete"
+ ],
+ "мальта": [
+  "Malta"
+ ],
+ "эсватини": [
+  "Eswatini"
+ ],
+ "сингапур": [
+  "Singapore"
+ ],
+ "парагвай": [
+  "Paraguay"
+ ],
+ "коморские острова": [
+  "Comoros"
+ ],
+ "конго": [
+  "Congo"
+ ],
+ "мозамбик": [
+  "Mozambique"
+ ],
+ "эфиопия": [
+  "Ethiopia"
+ ],
+ "оаэ": [
+  "United Arab Emirates"
+ ],
+ "гондурас": [
+  "Honduras"
+ ],
+ "чехия": [
+  "Czechia"
+ ],
+ "финляндия": [
+  "Finland"
+ ],
+ "ирландия": [
+  "Republic of Ireland"
+ ],
+ "молдова": [
+  "Moldova"
+ ],
+ "казахстан": [
+  "Kazakhstan"
+ ],
+ "дижон": [
+  "Dijon FCO"
+ ],
+ "орлеан": [
+  "Orléans"
+ ],
+ "леганес": [
+  "Leganés"
+ ],
+ "бургос": [
+  "Burgos"
+ ],
+ "саламанка": [
+  "Salamanca UDS"
+ ],
+ "сельта": [
+  "Celta Vigo"
+ ],
+ "китайский тайбэй": [
+  "Chinese Taipei"
+ ],
+ "кыргызстан": [
+  "Kyrgyz Republic"
+ ],
+ "эксетер сити": [
+  "Exeter City"
+ ],
+ "челтенхем таун": [
+  "Cheltenham Town"
+ ],
+ "манчестер юнайтед": [
+  "Manchester United"
+ ],
+ "кристал пэлас": [
+  "Crystal Palace"
+ ],
+ "версаль": [
+  "Versailles 78"
+ ],
+ "родез авейрон": [
+  "Rodez Aveyron"
+ ],
+ "косово": [
+  "Kosovo"
+ ],
+ "израиль": [
+  "Israel"
+ ],
+ "эйр юнайтед": [
+  "Ayr United"
+ ],
+ "райт роверс": [
+  "Raith Rovers"
+ ],
+ "нак бреда": [
+  "NAC Breda"
+ ],
+ "эммен": [
+  "FC Emmen"
+ ],
+ "уганда": [
+  "Uganda"
+ ],
+ "ботсвана": [
+  "Botswana"
+ ],
+ "вашингтон спирит": [
+  "Washington Spirit"
+ ],
+ "юта роялс": [
+  "Utah Royals"
+ ],
+ "темперлей": [
+  "Temperley"
+ ],
+ "сьюдад де боливар": [
+  "Ciudad de Bolívar"
+ ],
+ "мадрид": [
+  "Madrid CFF"
+ ],
+ "логроньо": [
+  "Dux Logroño"
+ ],
+ "тенерифе": [
+  "Tenerife"
+ ],
+ "сеута": [
+  "Ceuta"
+ ],
+ "маастрихт": [
+  "MVV Maastricht"
+ ],
+ "витесс": [
+  "Vitesse"
+ ],
+ "черногория": [
+  "Montenegro"
+ ],
+ "астон вилла": [
+  "Aston Villa"
+ ],
+ "бирмингем": [
+  "Birmingham City"
+ ],
+ "аз алкмар": [
+  "AZ Alkmaar"
+ ],
+ "аякс": [
+  "Ajax Amsterdam"
+ ],
+ "леонес негрос": [
+  "Leones Negros"
+ ],
+ "атлетико морелиа": [
+  "Club Atlético Morelia"
+ ],
+ "депортиво морон": [
+  "Deportivo Morón"
+ ],
+ "атлетико колегиалес": [
+  "Colegiales"
+ ],
+ "комерсиантес унидос": [
+  "Comerciantes Unidos"
+ ],
+ "спорт бойс": [
+  "Sport Boys"
+ ],
+ "готэм": [
+  "Gotham FC"
+ ],
+ "канзас сити": [
+  "Kansas City Current"
+ ],
+ "намибия": [
+  "Namibia"
+ ],
+ "камерун": [
+  "Cameroon"
+ ],
+ "судан": [
+  "Sudan"
+ ],
+ "сенегал": [
+  "Senegal"
+ ],
+ "зимбабве": [
+  "Zimbabwe"
+ ],
+ "экваториальная гвинея": [
+  "Equatorial Guinea"
+ ],
+ "фарерские острова": [
+  "Faroe Islands"
+ ],
+ "словакия": [
+  "Slovakia"
+ ],
+ "эстония": [
+  "Estonia"
+ ],
+ "болгария": [
+  "Bulgaria"
+ ],
+ "люксембург": [
+  "Luxembourg"
+ ],
+ "лихтенштейн": [
+  "Liechtenstein"
+ ],
+ "андорра": [
+  "Andorra",
+  "FC Andorra"
+ ],
+ "азербайджан": [
+  "Azerbaijan"
+ ],
+ "куба": [
+  "Cuba"
+ ],
+ "гренада": [
+  "Grenada"
+ ],
+ "гайана": [
+  "Guyana"
+ ],
+ "пуэрто-рико": [
+  "Puerto Rico"
+ ],
+ "германия": [
+  "Germany"
+ ],
+ "нидерланды": [
+  "Netherlands"
+ ],
+ "гибралтар": [
+  "Gibraltar"
+ ],
+ "сербия": [
+  "Serbia"
+ ],
+ "бразилия": [
+  "Brazil"
+ ],
+ "китай": [
+  "China"
+ ],
+ "бахрейн": [
+  "Bahrain"
+ ],
+ "бурунди": [
+  "Burundi"
+ ],
+ "замбия": [
+  "Zambia"
+ ],
+ "лесото": [
+  "Lesotho"
+ ],
+ "габон": [
+  "Gabon"
+ ],
+ "малави": [
+  "Malawi"
+ ],
+ "египет": [
+  "Egypt"
+ ],
+ "япония": [
+  "Japan"
+ ],
+ "индия": [
+  "India"
+ ],
+ "пакистан": [
+  "Pakistan"
+ ],
+ "катар": [
+  "Qatar"
+ ],
+ "южная корея": [
+  "South Korea"
+ ],
+ "сирия": [
+  "Syria"
+ ],
+ "гамбия": [
+  "Gambia"
+ ],
+ "кот-д'ивуар": [
+  "Ivory Coast"
+ ],
+ "босния и герцеговина": [
+  "Bosnia-Herzegovina"
+ ],
+ "румыния": [
+  "Romania"
+ ],
+ "дания": [
+  "Denmark"
+ ],
+ "норвегия": [
+  "Norway"
+ ],
+ "венгрия": [
+  "Hungary"
+ ],
+ "северная ирландия": [
+  "Northern Ireland"
+ ],
+ "австрия": [
+  "Austria"
+ ],
+ "португалете": [
+  "Portugalete"
+ ],
+ "реал юнион": [
+  "Real Unión Irun"
+ ],
+ "утебо": [
+  "Utebo"
+ ],
+ "сабадель": [
+  "CD Sabadell"
+ ],
+ "алькояно": [
+  "Alcoyano"
+ ],
+ "мальорка": [
+  "Mallorca"
+ ],
+ "бадахос": [
+  "Badajoz"
+ ],
+ "реддис": [
+  "Reus FC Reddis"
+ ],
+ "баракальдо": [
+  "Barakaldo"
+ ],
+ "атлетик бильбао": [
+  "Athletic Club"
+ ],
+ "эспаньол": [
+  "Espanyol"
+ ],
+ "кельн": [
+  "FC Cologne"
+ ],
+ "труа": [
+  "Troyes"
+ ],
+ "гавр": [
+  "Le Havre AC"
+ ],
+ "бавария": [
+  "Bayern Munich"
+ ],
+ "манчестер сити": [
+  "Manchester City"
+ ],
+ "фулхэм": [
+  "Fulham"
+ ],
+ "алавес": [
+  "Alavés"
+ ],
+ "депортиво ла-корунья": [
+  "Deportivo"
+ ],
+ "комо": [
+  "Como"
+ ],
+ "кальяри": [
+  "Cagliari"
+ ],
+ "унион берлин": [
+  "1. FC Union Berlin"
+ ],
+ "рб лейпциг": [
+  "RB Leipzig"
+ ],
+ "байер л": [
+  "Bayer Leverkusen"
+ ],
+ "падерборн": [
+  "SC Paderborn 07"
+ ],
+ "боруссия м": [
+  "Borussia Mönchengladbach"
+ ],
+ "боруссия д": [
+  "Borussia Dortmund"
+ ],
+ "борнмут": [
+  "AFC Bournemouth"
+ ],
+ "ноттингем форест": [
+  "Nottingham Forest"
+ ],
+ "сандерленд": [
+  "Sunderland"
+ ],
+ "райо вальекано": [
+  "Rayo Vallecano"
+ ],
+ "валенсия": [
+  "Valencia"
+ ],
+ "ницца": [
+  "Nice"
+ ],
+ "псж": [
+  "Paris Saint-Germain"
+ ],
+ "парма": [
+  "Parma"
+ ],
+ "рома": [
+  "AS Roma"
+ ],
+ "севилья": [
+  "Sevilla"
+ ],
+ "бетис": [
+  "Real Betis"
+ ],
+ "ланс": [
+  "Lens"
+ ],
+ "тулуза": [
+  "Toulouse"
+ ],
+ "лилль": [
+  "Lille"
+ ],
+ "лион": [
+  "Lyon"
+ ],
+ "наполи": [
+  "Napoli"
+ ],
+ "торино": [
+  "Torino"
+ ],
+ "ювентус": [
+  "Juventus"
+ ],
+ "венеция": [
+  "Venezia"
+ ],
+ "барселона": [
+  "Barcelona"
+ ],
+ "вильярреал": [
+  "Villarreal"
+ ],
+ "халл сити": [
+  "Hull City"
+ ],
+ "брайтон": [
+  "Brighton & Hove Albion"
+ ],
+ "париж": [
+  "Paris FC"
+ ],
+ "анже": [
+  "Angers"
+ ],
+ "болонья": [
+  "Bologna"
+ ],
+ "удинезе": [
+  "Udinese"
+ ],
+ "сассуоло": [
+  "Sassuolo"
+ ],
+ "дженоа": [
+  "Genoa"
+ ],
+ "расинг сантандер": [
+  "Racing Santander"
+ ],
+ "реал сосьедад": [
+  "Real Sociedad"
+ ],
+ "лорьян": [
+  "Lorient"
+ ],
+ "ренн": [
+  "Stade Rennais"
+ ],
+ "вердер бремен": [
+  "Werder Bremen"
+ ],
+ "гамбург": [
+  "Hamburg SV"
+ ],
+ "ливерпуль": [
+  "Liverpool"
+ ],
+ "милан": [
+  "AC Milan"
+ ],
+ "фрозиноне": [
+  "Frosinone"
+ ],
+ "осасуна": [
+  "Osasuna"
+ ],
+ "малага": [
+  "Málaga"
+ ],
+ "марсель": [
+  "Marseille"
+ ],
+ "ле ман": [
+  "Le Mans"
+ ],
+ "хетафе": [
+  "Getafe"
+ ],
+ "атлетико м": [
+  "Atlético Madrid"
+ ],
+ "монца": [
+  "Monza"
+ ],
+ "фиорентина": [
+  "Fiorentina"
+ ],
+ "брентфорд": [
+  "Brentford"
+ ],
+ "эвертон": [
+  "Everton"
+ ],
+ "леванте": [
+  "Levante"
+ ],
+ "эльче": [
+  "Elche"
+ ],
+ "буде-глимт": [
+  "Bodo/Glimt"
+ ],
+ "ласк": [
+  "LASK Linz"
+ ],
+ "галатасарай": [
+  "Galatasaray"
+ ],
+ "арсенал": [
+  "Arsenal"
+ ],
+ "аек афины": [
+  "AEK Athens"
+ ],
+ "фейеноорд": [
+  "Feyenoord Rotterdam"
+ ],
+ "порту": [
+  "FC Porto"
+ ],
+ "сабах": [
+  "Sabah FK"
+ ],
+ "славия прага": [
+  "Slavia Prague"
+ ],
+ "викинг": [
+  "Viking FK"
+ ],
+ "брюгге": [
+  "Club Brugge"
+ ],
+ "шахтер д": [
+  "Shakhtar Donetsk"
+ ],
+ "фенербахче": [
+  "Fenerbahce"
+ ],
+ "брест": [
+  "Brest"
+ ],
+ "челси": [
+  "Chelsea"
+ ],
+ "монако": [
+  "AS Monaco"
+ ],
+ "антекера": [
+  "Antequera CF"
+ ],
+ "уэска": [
+  "Huesca"
+ ],
+ "жирона": [
+  "Girona"
+ ],
+ "лас пальмас": [
+  "Las Palmas"
+ ],
+ "понферрадина": [
+  "Ponferradina"
+ ],
+ "ковентри сити": [
+  "Coventry City"
+ ],
+ "ипсвич таун": [
+  "Ipswich Town"
+ ],
+ "эстремадура": [
+  "CD Extremadura"
+ ],
+ "картахена": [
+  "FC Cartagena"
+ ],
+ "химнастика торрелавега": [
+  "Gimnástica Torrelavega"
+ ],
+ "нумансия": [
+  "Numancia"
+ ],
+ "реал м": [
+  "Real Madrid"
+ ],
+ "даллас": [
+  "Dallas Mavericks"
+ ],
+ "орландо": [
+  "Orlando Magic"
+ ],
+ "нью-орлеан": [
+  "New Orleans Pelicans"
+ ],
+ "л-а лейкерс": [
+  "Los Angeles Lakers"
+ ],
+ "оклахома": [
+  "Oklahoma City Thunder"
+ ],
+ "бруклин": [
+  "Brooklyn Nets"
+ ],
+ "атланта": [
+  "Atlanta Hawks"
+ ],
+ "индиана": [
+  "Indiana Pacers"
+ ],
+ "сан-антонио": [
+  "San Antonio Spurs"
+ ],
+ "торонто": [
+  "Toronto Raptors"
+ ],
+ "финикс": [
+  "Phoenix Suns"
+ ],
+ "сакраменто": [
+  "Sacramento Kings"
+ ],
+ "л-а клипперс": [
+  "LA Clippers"
+ ],
+ "миннесота": [
+  "Minnesota Timberwolves"
+ ],
+ "реал авила": [
+  "Real Ávila"
+ ],
+ "атлетико пасо": [
+  "Atlético Paso"
+ ],
+ "тоттенхэм": [
+  "Tottenham Hotspur"
+ ],
+ "аморебьета": [
+  "Amorebieta"
+ ],
+ "кориа": [
+  "Coria"
+ ],
+ "реал хаен": [
+  "Real Jaen CF"
+ ],
+ "телстар": [
+  "Telstar"
+ ],
+ "гронинген": [
+  "FC Groningen"
+ ],
+ "уимборн таун": [
+  "Wimborne Town"
+ ],
+ "бредфорд сити": [
+  "Bradford City"
+ ],
+ "шеффилд юнайтед": [
+  "Sheffield United"
+ ],
+ "вест хэм": [
+  "West Ham United"
+ ],
+ "спортинг л": [
+  "Sporting CP"
+ ],
+ "маритиму": [
+  "Maritimo"
+ ],
+ "айнтрахт ф": [
+  "Eintracht Frankfurt"
+ ],
+ "спарта роттердам": [
+  "Sparta Rotterdam"
+ ],
+ "нек неймеген": [
+  "NEC Nijmegen"
+ ],
+ "санта-клара": [
+  "Santa Clara"
+ ],
+ "псв эйндховен": [
+  "PSV Eindhoven"
+ ],
+ "страсбур": [
+  "Strasbourg"
+ ],
+ "барроу": [
+  "Barrow"
+ ],
+ "киддерминстер харриерс": [
+  "Kidderminster Harriers"
+ ],
+ "фортуна ситтард": [
+  "Fortuna Sittard"
+ ],
+ "зволле": [
+  "PEC Zwolle"
+ ],
+ "брага": [
+  "Braga"
+ ],
+ "арока": [
+  "Arouca"
+ ],
+ "бернли": [
+  "Burnley"
+ ],
+ "престон": [
+  "Preston North End"
+ ],
+ "утрехт": [
+  "FC Utrecht"
+ ],
+ "ньюкасл": [
+  "Newcastle United"
+ ],
+ "лацио": [
+  "Lazio"
+ ],
+ "аталанта": [
+  "Atalanta"
+ ],
+ "шальке": [
+  "Schalke 04"
+ ],
+ "фильде": [
+  "AFC Fylde"
+ ],
+ "лутон таун": [
+  "Luton Town"
+ ],
+ "кру александра": [
+  "Crewe Alexandra"
+ ],
+ "плимут аргайл": [
+  "Plymouth Argyle"
+ ],
+ "эштрела": [
+  "Estrela"
+ ],
+ "жил висенте": [
+  "Gil Vicente"
+ ],
+ "риу аве": [
+  "Rio Ave"
+ ],
+ "каса пиа": [
+  "Casa Pia"
+ ],
+ "денвер": [
+  "Denver Nuggets"
+ ],
+ "алверка": [
+  "Alverca"
+ ],
+ "морейренсе": [
+  "Moreirense"
+ ],
+ "бостон": [
+  "Boston Celtics"
+ ],
+ "мемфис": [
+  "Memphis Grizzlies"
+ ]
+}

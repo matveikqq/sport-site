@@ -1,0 +1,319 @@
+{
+ "date": "13.11.2026",
+ "title": "13 ноября",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Сингапур – Парагвай",
+   "league": "Международные: Товарищеские Матчи, Сборные",
+   "time": "15:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/tovarishheskie_matchi__sbornye/17129112",
+   "espn": "all:401916338",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Singapore – Paraguay",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/sin.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/par.png"
+   ]
+  },
+  {
+   "n": 2,
+   "match": "Коморские Острова – Конго",
+   "league": "Международные: Кубок Африканских Наций, Квалификация",
+   "time": "16:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/kubok_afrikanskix_naczij__kvalifikacziya/17126776",
+   "espn": "all:401927206",
+   "ref": "DK",
+   "weak": true,
+   "espn_names": "Comoros – Congo",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/com.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/cgo.png"
+   ]
+  },
+  {
+   "n": 3,
+   "match": "Мозамбик – Эфиопия",
+   "league": "Международные: Кубок Африканских Наций, Квалификация",
+   "time": "16:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/kubok_afrikanskix_naczij__kvalifikacziya/17125305",
+   "espn": "all:401927187",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Mozambique – Ethiopia",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/moz.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/eth.png"
+   ]
+  },
+  {
+   "n": 4,
+   "match": "ОАЭ – Гондурас",
+   "league": "Международные: Товарищеские Матчи, Сборные",
+   "time": "17:15",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/tovarishheskie_matchi__sbornye/17132379",
+   "espn": "all:401931957",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "United Arab Emirates – Honduras",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/uae.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/hon.png"
+   ]
+  },
+  {
+   "n": 5,
+   "match": "Турция (до21) – Чехия (до21)",
+   "league": "Международные: Чемпионат Европы (до21), Квалификация",
+   "time": "19:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/chempionat_evropy__do21___kvalifikacziya/17134124",
+   "espn": "all:401929699",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Türkiye U21 – Czechia U21",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/tur.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/cze.png"
+   ]
+  },
+  {
+   "n": 6,
+   "match": "Финляндия (до21) – Ирландия (до21)",
+   "league": "Международные: Чемпионат Европы (до21), Квалификация",
+   "time": "19:15",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/chempionat_evropy__do21___kvalifikacziya/17134125",
+   "espn": "all:401929700",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Finland U21 – Republic of Ireland U21",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/fin.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/irl.png"
+   ]
+  },
+  {
+   "n": 7,
+   "match": "Молдова – Казахстан",
+   "league": "Международные: Лига Наций УЕФА",
+   "time": "20:00",
+   "url": "https://winline.ru/stavki/sport/futbol/mezhdunarodnye/liga_naczij_uefa/16956837",
+   "espn": "all:401861162",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Moldova – Kazakhstan",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/countries/500/mda.png",
+    "https://a.espncdn.com/i/teamlogos/countries/500/kaz.png"
+   ]
+  },
+  {
+   "n": 8,
+   "match": "Дижон – Орлеан",
+   "league": "Франция: Кубок",
+   "time": "22:00",
+   "url": "https://winline.ru/stavki/sport/futbol/francziya/kubok/17146680",
+   "espn": "all:401932838",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Dijon FCO – Orléans",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3170.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/17483.png"
+   ]
+  },
+  {
+   "n": 9,
+   "match": "Леганес – Бургос",
+   "league": "Испания: Сегунда",
+   "time": "22:30",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/segunda/17106279",
+   "espn": "all:401883136",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Leganés – Burgos",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/12597.png"
+   ]
+  },
+  {
+   "n": 10,
+   "match": "Саламанка – Сельта",
+   "league": "Испания: Кубок",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/kubok/17083531",
+   "espn": "all:401928487",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Salamanca UDS – Celta Vigo",
+   "logos": [
+    null,
+    "https://a.espncdn.com/i/teamlogos/soccer/500/85.png"
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "match": "Kuwait – Syria",
+   "time": "19:30",
+   "espn": "all:401931978",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Bermuda – St. Lucia",
+   "time": "22:00",
+   "espn": "all:401929714",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Montevideo City Torque – Racing (Montevideo)",
+   "time": "22:30",
+   "espn": "all:401933237",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Grenada – St. Kitts and Nevis",
+   "time": "23:00",
+   "espn": "all:401929713",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "FC Sellier & Bellot Vla'im – Kladno",
+   "time": "13:00",
+   "espn": "all:401934215",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Schwarz-Weiß Bregenz – SC Rheindorf Altach",
+   "time": "13:00",
+   "espn": "all:401933780",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Västerås SK – IF Brommapojkarna",
+   "time": "14:00",
+   "espn": "all:401928130",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "TSV Hartberg – Floridsdorfer AC",
+   "time": "14:30",
+   "espn": "all:401933779",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Dynamo Dresden – Dukla Prague",
+   "time": "15:00",
+   "espn": "all:401933125",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "NK Istra 1961 Pula – NK Radomlje",
+   "time": "15:00",
+   "espn": "all:401934146",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "SV Kapfenberg – NK Uljanik",
+   "time": "15:00",
+   "espn": "all:401933767",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "NK Varazdin – NK Maribor",
+   "time": "16:00",
+   "espn": "all:401934163",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Bosnia-Herzegovina U21 – Montenegro U21",
+   "time": "16:00",
+   "espn": "all:401934052",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Raków Czestochowa – Lechia Gdansk",
+   "time": "16:30",
+   "espn": "all:401933865",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Iraq – Lebanon",
+   "time": "18:00",
+   "espn": "all:401933636",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Austria Vienna II – SR Donaufeld",
+   "time": "19:30",
+   "espn": "all:401933777",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Poland U21 – Norway U21",
+   "time": "19:30",
+   "espn": "all:401933437",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Rapid Vienna II – SV Donau",
+   "time": "20:00",
+   "espn": "all:401933776",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Liberty – Western Kentucky",
+   "time": "20:00",
+   "espn": "all:401929932",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Northern Colorado – Northern Arizona",
+   "time": "20:30",
+   "espn": "all:401929901",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Neuvillette-Jamin – Valenciennes",
+   "time": "22:00",
+   "espn": "all:401932841",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "US Saint-Philbert-de-Grand-Lieu – La Roche-sur-Yon",
+   "time": "22:00",
+   "espn": "all:401932845",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Weber State – Idaho",
+   "time": "23:30",
+   "espn": "all:401929902",
+   "odds": false,
+   "reason": "не найден на Winline"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+"""Какие снимки пора делать. left = минут до начала матча."""
+
+STEP_MIN = 5                                          # сборщик проверяет снимки раз в 5 минут
+WIN = {"A": (60, 300), "B": (8, 40), "V": (-5, 12)}   # окно снимка: lo < left <= hi
+
+def mins(t):
+    h, m = map(int, t.split(":")); return h * 60 + m
+
+def _in(mode, left):
+    lo, hi = WIN[mode]; return lo < left <= hi
+
+def due(day, st, now_min):
+    out = {"A": [], "B": [], "V": []}
+    if not day: return out
+    for m in day["matches"]:
+        if m.get("skip"): continue
+        n, left = str(m["n"]), mins(m["time"]) - now_min
+        if n not in st["A"] and n not in st["B"] and _in("A", left): out["A"].append(m["n"])
+        if n not in st["B"] and _in("B", left): out["B"].append(m["n"])
+        if n in st["B"] and n not in st["V"] and _in("V", left): out["V"].append(m["n"])
+    return out
+
+def last_try(mode, kickoff, now_min, step=STEP_MIN):
+    """Следующая проверка через step минут уже вне окна снимка: эта попытка последняя."""
+    return mins(kickoff) - now_min - step <= WIN[mode][0]

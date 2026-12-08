@@ -1,0 +1,401 @@
+{
+ "date": "05.12.2026",
+ "title": "5 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Ноттингем Форест – Брайтон",
+   "league": "Англия: АПЛ",
+   "time": "20:30",
+   "url": "https://winline.ru/stavki/sport/futbol/angliya/apl/17281533",
+   "espn": "all:401878747",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Nottingham Forest – Brighton & Hove Albion",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/331.png"
+   ]
+  },
+  {
+   "n": 2,
+   "match": "Вильярреал – Реал Сосьедад",
+   "league": "Испания: Ла Лига",
+   "time": "20:30",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17236129",
+   "espn": "all:401882777",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Villarreal – Real Sociedad",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/89.png"
+   ]
+  },
+  {
+   "n": 3,
+   "match": "Айнтрахт Ф – Вердер Бремен",
+   "league": "Германия: Бундеслига",
+   "time": "20:30",
+   "url": "https://winline.ru/stavki/sport/futbol/germaniya/bundesliga/17236517",
+   "espn": "all:401884714",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Eintracht Frankfurt – Werder Bremen",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/137.png"
+   ]
+  },
+  {
+   "n": 4,
+   "match": "Спарта Роттердам – НЕК Неймеген",
+   "league": "Нидерланды: Высшая Лига",
+   "time": "20:45",
+   "url": "https://winline.ru/stavki/sport/futbol/niderlandy/vysshaya_liga/17236545",
+   "espn": "all:401875523",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Sparta Rotterdam – NEC Nijmegen",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/147.png"
+   ]
+  },
+  {
+   "n": 5,
+   "match": "Санта-Клара – Порту",
+   "league": "Португалия: Премьер Лига",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/sport/futbol/portugaliya/premijer_liga/17281908",
+   "espn": "all:401885377",
+   "ref": "DK",
+   "weak": true,
+   "espn_names": "Santa Clara – FC Porto",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/437.png"
+   ]
+  },
+  {
+   "n": 6,
+   "match": "АЗ Алкмар – ПСВ Эйндховен",
+   "league": "Нидерланды: Высшая Лига",
+   "time": "22:00",
+   "url": "https://winline.ru/stavki/sport/futbol/niderlandy/vysshaya_liga/17236551",
+   "espn": "all:401875527",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "AZ Alkmaar – PSV Eindhoven",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/148.png"
+   ]
+  },
+  {
+   "n": 7,
+   "match": "Монако – Анже",
+   "league": "Франция: Лига 1",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/francziya/liga_1/17234295",
+   "espn": "all:401876382",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "AS Monaco – Angers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png"
+   ]
+  },
+  {
+   "n": 8,
+   "match": "Ланс – Гавр",
+   "league": "Франция: Лига 1",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/francziya/liga_1/17234300",
+   "espn": "all:401876385",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Lens – Le Havre AC",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png"
+   ]
+  },
+  {
+   "n": 9,
+   "match": "Париж – Ле Ман",
+   "league": "Франция: Лига 1",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/francziya/liga_1/17234297",
+   "espn": "all:401876381",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Paris FC – Le Mans",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png"
+   ]
+  },
+  {
+   "n": 10,
+   "match": "Страсбур – Лорьян",
+   "league": "Франция: Лига 1",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/sport/futbol/francziya/liga_1/17234308",
+   "espn": "all:401876379",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Strasbourg – Lorient",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/180.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/273.png"
+   ]
+  },
+  {
+   "n": 11,
+   "match": "Барроу – Киддерминстер Харриерс",
+   "league": "Англия: Кубок ФА",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/angliya/kubok_fa/17258970",
+   "espn": "all:401933791",
+   "ref": "DK",
+   "weak": true,
+   "espn_names": "Barrow – Kidderminster Harriers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/642.png",
+    null
+   ]
+  },
+  {
+   "n": 12,
+   "match": "Барселона – Сельта",
+   "league": "Испания: Ла Лига",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/ispaniya/la_liga/17236135",
+   "espn": "all:401882783",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Barcelona – Celta Vigo",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/85.png"
+   ]
+  },
+  {
+   "n": 13,
+   "match": "Брентфорд – Манчестер Сити",
+   "league": "Англия: АПЛ",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/angliya/apl/17281520",
+   "espn": "all:401879214",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Brentford – Manchester City",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+   ]
+  },
+  {
+   "n": 14,
+   "match": "Фортуна Ситтард – Зволле",
+   "league": "Нидерланды: Высшая Лига",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/sport/futbol/niderlandy/vysshaya_liga/17236550",
+   "espn": "all:401875526",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Fortuna Sittard – PEC Zwolle",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2565.png"
+   ]
+  },
+  {
+   "n": 15,
+   "match": "Брага – Арока",
+   "league": "Португалия: Премьер Лига",
+   "time": "23:30",
+   "url": "https://winline.ru/stavki/sport/futbol/portugaliya/premijer_liga/17282676",
+   "espn": "all:401885382",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Braga – Arouca",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png"
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "match": "Dover Athletic – Leicester City",
+   "time": "20:15",
+   "espn": "all:401933789",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "England – Ukraine",
+   "time": "20:30",
+   "espn": "all:401916355",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "St Mirren – Heart of Midlothian",
+   "time": "20:30",
+   "espn": "all:401878315",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "FC Andorra – Real Oviedo",
+   "time": "20:30",
+   "espn": "all:401882294",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Juve Stabia – Benevento",
+   "time": "21:30",
+   "espn": "all:401899515",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Rapid Vienna – LASK Linz",
+   "time": "21:30",
+   "espn": "all:401881736",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Maghreb As De Fès – Al Hilal Omdurman",
+   "time": "22:00",
+   "espn": "all:401932175",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Al Ahli Tripoli – AS FAR",
+   "time": "22:00",
+   "espn": "all:401932104",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Manta F.C. – Mushuc Runa",
+   "time": "22:00",
+   "espn": "all:401921360",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Real Oruro – Real Tomayapo",
+   "time": "22:30",
+   "espn": "all:401936946",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Hannover 96 – Hertha Berlin",
+   "time": "22:30",
+   "espn": "all:401885036",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Universitario de Vinto – Oriente Petrolero",
+   "time": "22:30",
+   "espn": "all:401936945",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Napoli – Lecce",
+   "time": "22:45",
+   "espn": "all:401874788",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Saint-Étienne – AS Nancy Lorraine",
+   "time": "22:45",
+   "espn": "all:401876674",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "United States – Mexico",
+   "time": "23:00",
+   "espn": "all:401917923",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Tenerife – Eldense",
+   "time": "23:00",
+   "espn": "all:401883095",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Talleres de Remedios – Camioneros",
+   "time": "23:00",
+   "espn": "all:401936475",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "France – Morocco",
+   "time": "23:10",
+   "espn": "all:401930475",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Italy – Finland",
+   "time": "23:15",
+   "espn": "all:401916364",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "FC Haka – Vantaan Jalkapalloseura",
+   "time": "17:30",
+   "espn": "all:401936393",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "San Marino – Gibraltar",
+   "time": "19:30",
+   "espn": "all:401917367",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Malta – Israel",
+   "time": "21:00",
+   "espn": "all:401936608",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "DC Power FC – Sporting Jax",
+   "time": "21:00",
+   "espn": "all:401937456",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Duke – Stanford",
+   "time": "22:00",
+   "espn": "all:401932687",
+   "odds": false,
+   "reason": "не найден на Winline"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Тактики{% endblock %}
+{% macro clvbar(s) %}
+<div class="div" title="Средний обгон закрытия">{% if s.clv_bar is not none %}<i class="{{ 'pos' if s.clv_bar >= 0 else 'neg' }}" style="--v:{{ (s.clv_bar|abs * 50)|round(1) }}%"></i>{% endif %}</div>
+{% endmacro %}
+{% block body %}
+<div class="head"><div><p class="over">Что работает</p><h1>Тактики</h1></div></div>
+<p class="lead">Главный показатель здесь обгон закрытия: насколько цена ставки была лучше справедливой цены перед началом матча. Если он в среднем выше нуля, тактика берет цены лучше рынка. Прибыль на малой выборке во многом случайна.</p>
+
+{% if books %}
+<div class="sec-h"><h2>Способы</h2><p>Два способа отбора идут параллельно, у каждого свой банк</p></div>
+<div class="tgrid">
+{% for s in books %}
+<section class="tcard">
+  <header><h2>{{ s.name }}</h2><span class="state">банк {{ s.balance|plain }}</span></header>
+  <p class="meta">{% if s.id == "s1" %}Любой вероятный рынок: {{ rule }}{% else %}Сначала прогноз исхода, потом рынки, которые выигрывают при нем: {{ rule }}{% endif %}</p>
+  <dl>
+    <div><dt>Ставок</dt><dd>{{ s.n }}{% if s.n %}<small> {{ s.w }}/{{ s.p }}/{{ s.l }}</small>{% endif %}</dd></div>
+    <div><dt>Прибыль на 1000</dt><dd class="{{ 'pos' if s.profit > 0 else ('neg' if s.profit < 0 else '') }}">{{ s.profit|money if s.n else "—" }}</dd></div>
+    <div><dt>ROI</dt><dd>{{ s.roi|pct }}</dd></div>
+    <div><dt>Обгон закрытия</dt><dd class="{{ 'pos' if s.clv and s.clv > 0 else ('neg' if s.clv and s.clv < 0 else '') }}">{{ s.clv|pct }}{% if s.clv_n %}<small> по {{ s.clv_n }}</small>{% endif %}</dd></div>
+  </dl>
+  {{ clvbar(s) }}
+</section>
+{% endfor %}
+</div>
+<div class="sec-h"><h2>Метки</h2><p>Какие правила внутри способов работают лучше</p></div>
+{% endif %}
+<div class="tgrid">
+{% for s in tactics %}
+<section class="tcard{% if not s.on %} off{% endif %}">
+  <header><h2>{{ s.name }}</h2><span class="state">{{ "включена" if s.on else "выключена" }}</span></header>
+  <p class="meta">{% if s.odds %}Коэффициенты {{ s.odds[0] }}–{{ s.odds[1] }}{% endif %}{% if s.thr %}, пороги: исходы {{ "%.1f"|format(s.thr.main * 100) }}%, линии {{ "%.0f"|format(s.thr.line * 100) }}%, таймы {{ "%.0f"|format(s.thr.half * 100) }}%, экзотика {{ "%.0f"|format(s.thr.exotic * 100) }}%{% elif s.move %}, движение рынка от {{ "%.0f"|format(s.move * 100) }}%{% elif s.id == "T5" %}Лучший рынок матча без порога, только для сравнения{% elif s.id == "В1" %}Способ 1: {{ rule }}{% elif s.id == "В2" %}Способ 1: вероятность от 60%, цена не хуже честной{% elif s.id == "В3" %}Способ 1: цена у букмекеров сдвинулась от 4%, вероятность от 40%{% elif s.id == "С2" %}Способ 2: рынки, которые выигрывают при прогнозе исхода; {{ rule }}{% endif %}</p>
+  <dl>
+    <div><dt>Ставок</dt><dd>{{ s.n }}{% if s.n %}<small> {{ s.w }}/{{ s.p }}/{{ s.l }}</small>{% endif %}</dd></div>
+    <div><dt>Прибыль на 1000</dt><dd class="{{ 'pos' if s.profit > 0 else ('neg' if s.profit < 0 else '') }}">{{ s.profit|money if s.n else "—" }}</dd></div>
+    <div><dt>ROI</dt><dd>{{ s.roi|pct }}</dd></div>
+    <div><dt>Обгон закрытия</dt><dd class="{{ 'pos' if s.clv and s.clv > 0 else ('neg' if s.clv and s.clv < 0 else '') }}">{{ s.clv|pct }}{% if s.clv_n %}<small> по {{ s.clv_n }}</small>{% endif %}</dd></div>
+  </dl>
+  {{ clvbar(s) }}
+</section>
+{% endfor %}
+</div>
+
+<div class="sec-h"><h2>Группы рынков</h2><p>Без контрольных ставок</p></div>
+<div class="scroll"><table class="data">
+<thead><tr><th>Группа</th><th>Ставок</th><th>Прибыль на 1000</th><th>ROI</th><th>Обгон закрытия</th></tr></thead>
+<tbody>
+{% for s in groups %}
+<tr><td>{{ s.name }}</td><td>{{ s.n }}{% if s.n %} <small>{{ s.w }}/{{ s.p }}/{{ s.l }}</small>{% endif %}</td>
+<td class="{{ 'pos' if s.profit > 0 else ('neg' if s.profit < 0 else '') }}">{{ s.profit|money if s.n else "—" }}</td><td>{{ s.roi|pct }}</td>
+<td class="{{ 'pos' if s.clv and s.clv > 0 else ('neg' if s.clv and s.clv < 0 else '') }}">{{ s.clv|pct }}{% if s.clv_n %} <small>по {{ s.clv_n }}</small>{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></div>
+
+{% if changelog %}
+<div class="sec-h"><h2>Журнал изменений</h2><p>Пороги меняются вручную в настройках на сервере</p></div>
+<ul class="log">{% for c in changelog %}<li>{{ c }}</li>{% endfor %}</ul>
+{% endif %}
+<p class="meta">Рядом с числом ставок: выигрыши, возвраты, проигрыши.</p>
+{% endblock %}
