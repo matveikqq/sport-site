@@ -25,6 +25,8 @@ jobs:
       SPORT_WINLINE_MODE: ws
       TG_TOKEN: ${{ secrets.TG_TOKEN }}
       TG_CHAT: ${{ secrets.TG_CHAT }}
+      SITE_URL: https://matveikqq.github.io/sport-site
+      PYTHONDONTWRITEBYTECODE: "1"
       PYTHONUNBUFFERED: "1"
     steps:
       - name: Checkout repository
