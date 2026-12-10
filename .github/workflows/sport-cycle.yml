@@ -2,11 +2,13 @@ name: Sport Auto Cycle
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    # Каждые 2 часа ставит в очередь следующую 5-часовую смену (без троттлинга */10)
+    - cron: '0 */2 * * *'
   workflow_dispatch:
   push:
     paths:
       - '.github/workflows/sport-cycle.yml'
+      - '_data/.trigger'
 
 permissions:
   contents: write
@@ -18,7 +20,8 @@ concurrency:
 jobs:
   cycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # 5 часов работы (30 итераций по 10 минут) + запас на завершение
+    timeout-minutes: 340
     env:
       PYTHONPATH: ${{ github.workspace }}/_platform
       SPORT_DATA: ${{ github.workspace }}/_data
@@ -40,51 +43,66 @@ jobs:
       - name: Install lightweight dependencies
         run: pip install --quiet fastapi jinja2 httpx
 
-      - name: One-time Telegram check
-        run: |
-          if [ ! -f "$SPORT_DATA/.gh_hello" ] && [ -n "${TG_TOKEN:-}" ] && [ -n "${TG_CHAT:-}" ]; then
-            python -m sport.run testmsg
-            date '+%Y-%m-%d %H:%M:%S' > "$SPORT_DATA/.gh_hello"
-          fi
-
-      - name: Run sport cycle (MSK)
-        run: |
-          d=$(TZ=Europe/Moscow date +%Y-%m-%d)
-          hh=$((10#$(TZ=Europe/Moscow date +%H)))
-          echo "MSK now: $(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M:%S') (hour=$hh)"
-
-          if [ "$hh" -eq 9 ] && [ "$(cat "$SPORT_DATA/.link_hello" 2>/dev/null || true)" != "$d" ]; then
-            python -m sport.run wake
-            echo "$d" > "$SPORT_DATA/.link_hello"
-          elif [ "$hh" -ge 10 ]; then
-            if [ ! -f "$SPORT_DATA/days/$d/day.json" ] || grep -q '"nba_only": true' "$SPORT_DATA/days/$d/day.json" 2>/dev/null; then
-              python -m sport.run morning || true
-            fi
-            python -m sport.run tick || true
-            python -m sport.run settle || true
-          elif [ "$hh" -lt 8 ]; then
-            if [ ! -f "$SPORT_DATA/days/$d/day.json" ]; then
-              python -m sport.run night_nba || true
-            fi
-            python -m sport.run tick || true
-            python -m sport.run settle || true
-          fi
-
-      - name: Export static site for GitHub Pages
-        run: python -W ignore -m sport.web.export . --base /sport-site
-
-      - name: Export Telegram bot screens JSON
-        run: python -W ignore -m sport.bot.export_screens _bot/screens.json
-
-      - name: Commit and push updates
+      - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if [ -n "$(git status --porcelain)" ]; then
-            git commit -m "auto: $(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M MSK')"
+
+      - name: Run 5-hour loop (10-minute ticks, MSK)
+        run: |
+          for i in $(seq 1 30); do
+            t0=$(date +%s)
+            d=$(TZ=Europe/Moscow date +%Y-%m-%d)
+            hh=$((10#$(TZ=Europe/Moscow date +%H)))
+            now_msk=$(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M:%S')
+            echo "=== Tick $i/30 | MSK: $now_msk (hour=$hh) ==="
+
+            # Подтягиваем свежую ветку перед циклом на случай ручных пушей
             git pull --rebase origin main || true
-            git push origin main
-          else
-            echo "No changes to commit"
-          fi
+
+            did_work=0
+            if [ "$hh" -eq 9 ] && [ "$(cat "$SPORT_DATA/.link_hello" 2>/dev/null || true)" != "$d" ]; then
+              python -m sport.run wake || true
+              echo "$d" > "$SPORT_DATA/.link_hello"
+              did_work=1
+            elif [ "$hh" -ge 10 ]; then
+              if [ ! -f "$SPORT_DATA/days/$d/day.json" ] || grep -q '"nba_only": true' "$SPORT_DATA/days/$d/day.json" 2>/dev/null; then
+                python -m sport.run morning || true
+              fi
+              python -m sport.run tick || true
+              python -m sport.run settle || true
+              did_work=1
+            elif [ "$hh" -lt 8 ]; then
+              if [ ! -f "$SPORT_DATA/days/$d/day.json" ]; then
+                python -m sport.run night_nba || true
+              fi
+              python -m sport.run tick || true
+              python -m sport.run settle || true
+              did_work=1
+            fi
+
+            if [ "$did_work" -eq 1 ]; then
+              python -W ignore -m sport.web.export . --base /sport-site || true
+              python -W ignore -m sport.bot.export_screens _bot/screens.json || true
+
+              git add -A
+              if [ -n "$(git status --porcelain)" ]; then
+                git commit -m "auto: $(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M MSK')" || true
+                git pull --rebase origin main || true
+                git push origin main || true
+              else
+                echo "No changes to commit"
+              fi
+            else
+              echo "Quiet hour ($hh MSK), skipping export/push"
+            fi
+
+            if [ "$i" -lt 30 ]; then
+              elapsed=$(( $(date +%s) - t0 ))
+              wait_sec=$(( 600 - elapsed ))
+              if [ "$wait_sec" -gt 0 ]; then
+                echo "Sleeping ${wait_sec}s until next tick..."
+                sleep "$wait_sec"
+              fi
+            fi
+          done
