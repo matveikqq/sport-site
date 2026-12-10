@@ -2,7 +2,7 @@ name: Sport Auto Cycle
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
   push:
     paths:
