@@ -1,0 +1,287 @@
+{
+ "date": "10.12.2026",
+ "title": "10 декабря",
+ "matches": [],
+ "unmatched": [
+  {
+   "match": "Kerala Blasters FC – Sporting Club Delhi",
+   "time": "14:30",
+   "espn": "all:401925393",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Abha – Al Riyadh",
+   "time": "15:30",
+   "espn": "all:401900862",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Chennaiyin FC – Churchill Brothers",
+   "time": "17:00",
+   "espn": "all:401925392",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Faisaly – Al Khaleej",
+   "time": "17:45",
+   "espn": "all:401900439",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Kairat Almaty – Universitatea Craiova",
+   "time": "18:30",
+   "espn": "all:401915737",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Diriyah – Al Fayha",
+   "time": "20:30",
+   "espn": "all:401900856",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "F.C. København – FC Lugano",
+   "time": "20:45",
+   "espn": "all:401915800",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Iberia 1999 – Red Star Belgrade",
+   "time": "20:45",
+   "espn": "all:401915799",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Anderlecht – TSG Hoffenheim",
+   "time": "20:45",
+   "espn": "all:401915511",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Ararat-Armenia – NEC Nijmegen",
+   "time": "20:45",
+   "espn": "all:401915500",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "AZ Alkmaar – SK Sturm Graz",
+   "time": "20:45",
+   "espn": "all:401915494",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Hapoel Be'er – Juventus",
+   "time": "20:45",
+   "espn": "all:401915499",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Jagiellonia Bialystok – Crystal Palace",
+   "time": "20:45",
+   "espn": "all:401915496",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Marseille – Celta Vigo",
+   "time": "20:45",
+   "espn": "all:401915495",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "NK Celje – Olympiacos",
+   "time": "20:45",
+   "espn": "all:401915487",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Omonia Nicosia – Celtic",
+   "time": "20:45",
+   "espn": "all:401915498",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Stade Rennais – Dinamo Zagreb",
+   "time": "20:45",
+   "espn": "all:401915497",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Getafe – Inter D'Escaldes",
+   "time": "20:45",
+   "espn": "all:401915736",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "KuPS Kuopio – CSKA Sofia",
+   "time": "20:45",
+   "espn": "all:401915735",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Riga FC – Atalanta",
+   "time": "20:45",
+   "espn": "all:401915734",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "SC Freiburg – Panathinaikos",
+   "time": "20:45",
+   "espn": "all:401915733",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "SK Brann – Braga",
+   "time": "20:45",
+   "espn": "all:401915797",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Trabzonspor – Jablonec",
+   "time": "20:45",
+   "espn": "all:401915796",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "AGF – FC Twente",
+   "time": "23:00",
+   "espn": "all:401915795",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Egnatia – Kauno Zalgiris",
+   "time": "23:00",
+   "espn": "all:401915629",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "AC Milan – Sunderland",
+   "time": "23:00",
+   "espn": "all:401915493",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "AFC Bournemouth – Viktoria Plzen",
+   "time": "23:00",
+   "espn": "all:401915488",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Bayer Leverkusen – Besiktas",
+   "time": "23:00",
+   "espn": "all:401915492",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Benfica – OFI Crete",
+   "time": "23:00",
+   "espn": "all:401915491",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Lech Poznan – Ferencvaros",
+   "time": "23:00",
+   "espn": "all:401915486",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Levski Sofia – Lillestrom",
+   "time": "23:00",
+   "espn": "all:401915510",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Lyon – Union St.-Gilloise",
+   "time": "23:00",
+   "espn": "all:401915485",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "RB Salzburg – Sparta Prague",
+   "time": "23:00",
+   "espn": "all:401915489",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Real Sociedad – Torreense",
+   "time": "23:00",
+   "espn": "all:401915490",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Brighton & Hove Albion – AS Monaco",
+   "time": "23:00",
+   "espn": "all:401915732",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "FC Thun – KAA Gent",
+   "time": "23:00",
+   "espn": "all:401915794",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Hajduk Split – FC Nordsjælland",
+   "time": "23:00",
+   "espn": "all:401915792",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Heart of Midlothian – Borac Banja Luka",
+   "time": "23:00",
+   "espn": "all:401915793",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Mjällby AIF – Pafos",
+   "time": "23:00",
+   "espn": "all:401915628",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Sint-Truidense – Ajax Amsterdam",
+   "time": "23:00",
+   "espn": "all:401915630",
+   "odds": true,
+   "reason": "турнир вне списка"
+  }
+ ]
+}
