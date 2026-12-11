@@ -1,0 +1,15 @@
+{
+ "date": "12.12.2026",
+ "title": "12 декабря",
+ "matches": [],
+ "unmatched": [
+  {
+   "match": "Boston Celtics – San Antonio Spurs",
+   "time": "04:00",
+   "espn": "nba:401909456",
+   "odds": true,
+   "reason": "турнир вне списка"
+  }
+ ],
+ "nba_only": true
+}
