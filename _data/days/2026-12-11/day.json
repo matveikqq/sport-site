@@ -4,96 +4,284 @@
  "matches": [],
  "unmatched": [
   {
-   "match": "Charlotte Hornets – New York Knicks",
-   "time": "03:00",
-   "espn": "nba:401937107",
-   "odds": true,
-   "reason": "турнир вне списка"
-  },
-  {
-   "match": "Orlando Magic – Chicago Bulls",
-   "time": "03:00",
-   "espn": "nba:401937108",
-   "odds": true,
-   "reason": "турнир вне списка"
-  },
-  {
-   "match": "Washington Wizards – Indiana Pacers",
-   "time": "03:00",
-   "espn": "nba:401937109",
-   "odds": true,
-   "reason": "турнир вне списка"
-  },
-  {
-   "match": "Philadelphia 76ers – Detroit Pistons",
-   "time": "03:00",
-   "espn": "nba:401938680",
-   "odds": true,
-   "reason": "турнир вне списка"
-  },
-  {
-   "match": "Miami Heat – Cleveland Cavaliers",
-   "time": "03:30",
-   "espn": "nba:401937111",
+   "match": "FC Sellier & Bellot Vla'im – Dukla Prague",
+   "time": "13:00",
+   "espn": "all:401937733",
    "odds": true,
    "reason": "не найден на Winline"
   },
   {
-   "match": "Brooklyn Nets – New Orleans Pelicans",
-   "time": "03:30",
-   "espn": "nba:401937110",
+   "match": "Perth Glory FC – Melbourne City FC",
+   "time": "13:45",
+   "espn": "all:401892127",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "Milwaukee Bucks – Toronto Raptors",
-   "time": "04:00",
-   "espn": "nba:401937112",
+   "match": "Al Qadsiah – Al Fateh",
+   "time": "14:40",
+   "espn": "all:401900857",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "Dallas Mavericks – Portland Trail Blazers",
-   "time": "04:00",
-   "espn": "nba:401938765",
+   "match": "Al Kholood – Al Hilal",
+   "time": "17:50",
+   "espn": "all:401900859",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "Phoenix Suns – Oklahoma City Thunder",
-   "time": "05:00",
-   "espn": "nba:401937113",
+   "match": "Çorum FK – Amed SFK",
+   "time": "20:00",
+   "espn": "all:401888364",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Al Ittihad – Al Ahli",
+   "time": "20:30",
+   "espn": "all:401900860",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "1. FC Magdeburg – 1. FC Nürnberg",
+   "time": "20:30",
+   "espn": "all:401885024",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "Golden State Warriors – Denver Nuggets",
-   "time": "06:00",
-   "espn": "nba:401937114",
+   "match": "Arminia Bielefeld – Kaiserslautern",
+   "time": "20:30",
+   "espn": "all:401885025",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "Los Angeles Lakers – Utah Jazz",
-   "time": "06:00",
-   "espn": "nba:401937115",
+   "match": "Austria Lustenau – TSV Hartberg",
+   "time": "21:30",
+   "espn": "all:401881726",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "Sacramento Kings – Minnesota Timberwolves",
-   "time": "06:00",
-   "espn": "nba:401937116",
+   "match": "FC Emmen – Jong PSV",
+   "time": "22:00",
+   "espn": "all:401875486",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Jong Ajax – MVV Maastricht",
+   "time": "22:00",
+   "espn": "all:401875483",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Jong AZ – NAC Breda",
+   "time": "22:00",
+   "espn": "all:401875482",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Jong FC Utrecht – RKC Waalwijk",
+   "time": "22:00",
+   "espn": "all:401876069",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Everton – Arsenal",
+   "time": "22:00",
+   "espn": "all:401902851",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "LA Clippers – Houston Rockets",
-   "time": "06:30",
-   "espn": "nba:401937117",
+   "match": "Tottenham Hotspur – Charlton Athletic",
+   "time": "22:00",
+   "espn": "all:401902846",
    "odds": true,
    "reason": "турнир вне списка"
+  },
+  {
+   "match": "AS Nancy Lorraine – Clermont Foot",
+   "time": "22:00",
+   "espn": "all:401876669",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Boulogne – Rodez Aveyron",
+   "time": "22:00",
+   "espn": "all:401876673",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Guingamp – Dijon FCO",
+   "time": "22:00",
+   "espn": "all:401876672",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Nantes – Annecy",
+   "time": "22:00",
+   "espn": "all:401876668",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Stade Laval – Dunkerque",
+   "time": "22:00",
+   "espn": "all:401876671",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Almere City – VVV-Venlo",
+   "time": "22:00",
+   "espn": "all:401875487",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "De Graafschap – FC Dordrecht",
+   "time": "22:00",
+   "espn": "all:401875485",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Heracles Almelo – FC Volendam",
+   "time": "22:00",
+   "espn": "all:401875484",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Roda JC Kerkrade – FC Den Bosch",
+   "time": "22:00",
+   "espn": "all:401876070",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "TOP Oss – FC Eindhoven",
+   "time": "22:00",
+   "espn": "all:401876071",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Vitesse – Helmond Sport",
+   "time": "22:00",
+   "espn": "all:401876072",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Hamburg SV – Schalke 04",
+   "time": "22:30",
+   "espn": "all:401884704",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Almería – Albacete",
+   "time": "22:30",
+   "espn": "all:401883094",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Arbroath – Partick Thistle",
+   "time": "22:30",
+   "espn": "all:401878511",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "AJ Auxerre – Toulouse",
+   "time": "22:45",
+   "espn": "all:401876375",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Racing Genk – OH Leuven",
+   "time": "22:45",
+   "espn": "all:401878924",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Udinese – Frosinone",
+   "time": "22:45",
+   "espn": "all:401874775",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Elche – Sevilla",
+   "time": "23:00",
+   "espn": "all:401882773",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Bolton Wanderers – Wrexham",
+   "time": "23:00",
+   "espn": "all:401880099",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Paris FC – Marseille",
+   "time": "23:00",
+   "espn": "all:401885597",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Académico de Viseu – Arouca",
+   "time": "23:15",
+   "espn": "all:401885375",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Mushuc Runa – Deportivo Cuenca",
+   "time": "23:30",
+   "espn": "all:401921357",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "BSC YOUNG BOYS BERN II – LAUSANNE SPORTS II",
+   "time": "20:30",
+   "espn": "all:401940856",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "ASA – Falcon",
+   "time": "21:00",
+   "espn": "all:401939214",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Excelsior – HERA United",
+   "time": "21:00",
+   "espn": "all:401930902",
+   "odds": false,
+   "reason": "не найден на Winline"
   }
- ],
- "nba_only": true
+ ]
 }
