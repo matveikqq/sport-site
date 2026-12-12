@@ -11,7 +11,7 @@
   const MINS = [0, 2, 4, 6, 10], GROUPS = ["", "main", "line", "half", "exotic"], SHOWN = 8;
   const state = { min: 0, grp: "", q: "", only: false };
   const baseTitle = document.title;
-  let sel = -1, vtCount = 0, lastOk = Date.now();
+  let vtCount = 0, lastOk = Date.now();
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const dur = m => m < 60 ? m + " мин" : Math.floor(m / 60) + " ч " + (m % 60) + " мин";
@@ -168,7 +168,8 @@
       if (more) { more.hidden = n <= SHOWN; more.textContent = m.classList.contains("open") ? "Свернуть" : "Показать еще " + (n - SHOWN); }
       if (none && rows.length) none.hidden = n > 0;
       m.hidden = !!q && n === 0 && !title.toLowerCase().includes(q);
-      if (!m.hidden) anyMatch = true;
+      if (m.hidden) m.classList.remove("sel");
+      else anyMatch = true;
       if (!m.classList.contains("started")) valueN += n;
     });
     const nm = $("#nomatch"); if (nm) nm.hidden = anyMatch || !q;
@@ -213,7 +214,7 @@
   function matches() { return $$(".match").filter(m => !m.hidden); }
   function select(i, quiet) {
     const ms = matches(); if (!ms.length) return;
-    sel = Math.max(0, Math.min(ms.length - 1, i));
+    const sel = Math.max(0, Math.min(ms.length - 1, i));
     $$(".match.sel").forEach(m => m.classList.remove("sel"));
     ms[sel].classList.add("sel");
     if (!quiet) ms[sel].scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
@@ -382,7 +383,7 @@
     }
     $$(".match").forEach(m => {
       const more = $(".more", m); if (more) more.onclick = () => toggleMatch(m);
-      m.onpointerdown = () => { $$(".match.sel").forEach(x => x.classList.remove("sel")); m.classList.add("sel"); sel = matches().indexOf(m); };
+      m.onpointerdown = () => { $$(".match.sel").forEach(x => x.classList.remove("sel")); m.classList.add("sel"); };
     });
     const rf = $("#resfilter");
     if (rf) $$("button", rf).forEach(b => { b.onclick = () => smooth(() => {
@@ -424,10 +425,11 @@
     if (digit && digit[2] !== "0") { const nav = $('[data-nav="' + digit[2] + '"]'); if (nav) { location.href = nav.href; return; } }
     const step = (arr, cur, d) => arr[Math.max(0, Math.min(arr.length - 1, arr.indexOf(cur) + d))];
     const hasFilter = !!$("#filter");
+    if ((code === "Enter" || code === "NumpadEnter") && e.target.closest?.("a[href], button, summary")) return;
     switch (code) {
       case "Slash": if (shift) $("#keys").showModal(); else if ($("#q")) $("#q").focus(); e.preventDefault(); break;
-      case "KeyJ": case "ArrowDown": if ($(".match")) { select(sel + 1); e.preventDefault(); } break;
-      case "KeyK": case "ArrowUp": if ($(".match")) { select(sel - 1); e.preventDefault(); } break;
+      case "KeyJ": case "ArrowDown": if ($(".match")) { select(matches().indexOf(selected()) + 1); e.preventDefault(); } break;
+      case "KeyK": case "ArrowUp": if ($(".match")) { select(matches().indexOf(selected()) - 1); e.preventDefault(); } break;
       case "Enter": case "KeyO": if (selected()) { toggleMatch(selected()); e.preventDefault(); } break;
       case "KeyW": if (selected() && selected().dataset.url) window.open(selected().dataset.url, "_blank", "noopener"); break;
       case "BracketLeft": if (hasFilter) setFilter({ min: step(MINS, state.min, -1) }); break;
