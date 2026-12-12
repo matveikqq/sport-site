@@ -4,12 +4,284 @@
  "matches": [],
  "unmatched": [
   {
-   "match": "Boston Celtics – San Antonio Spurs",
-   "time": "04:00",
-   "espn": "nba:401909456",
+   "match": "Perth Glory – Melbourne City",
+   "time": "12:00",
+   "espn": "all:401913222",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Erzurum BB – Kasimpasa",
+   "time": "13:30",
+   "espn": "all:401888221",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Hertha Berlin – SV Darmstadt 98",
+   "time": "15:00",
+   "espn": "all:401885029",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Holstein Kiel – Hannover 96",
+   "time": "15:00",
+   "espn": "all:401885026",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "TSV Eintracht Braunschweig – Karlsruher SC",
+   "time": "15:00",
+   "espn": "all:401885023",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Nottingham Forest – Sunderland",
+   "time": "15:15",
+   "espn": "all:401934671",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Queens Park Rangers – Watford",
+   "time": "15:30",
+   "espn": "all:401880093",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Preston North End – Middlesbrough",
+   "time": "15:30",
+   "espn": "all:401880094",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Stoke City – West Bromwich Albion",
+   "time": "15:30",
+   "espn": "all:401880091",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Burton Albion – Reading",
+   "time": "15:30",
+   "espn": "all:401880705",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Stevenage – Stockport County",
+   "time": "15:30",
+   "espn": "all:401880062",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Chesterfield – Grimsby Town",
+   "time": "15:30",
+   "espn": "all:401881225",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Tranmere Rovers – York City",
+   "time": "15:30",
+   "espn": "all:401881217",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Neom SC – Al Taawoun",
+   "time": "15:40",
+   "espn": "all:401900855",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Chelsea – London City Lionesses",
+   "time": "15:45",
+   "espn": "all:401902848",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Pau – Saint-Étienne",
+   "time": "16:00",
+   "espn": "all:401876667",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Levante – Alavés",
+   "time": "16:00",
+   "espn": "all:401882771",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Leganés – Ceuta",
+   "time": "16:00",
+   "espn": "all:401883089",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Red Star FC 93 – Grenoble",
+   "time": "16:00",
+   "espn": "all:401876666",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Cagliari – Venezia",
+   "time": "17:00",
+   "espn": "all:401874820",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Juve Stabia – Padova",
+   "time": "17:00",
+   "espn": "all:401899496",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Mantova – Benevento",
+   "time": "17:00",
+   "espn": "all:401899495",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Pisa – Ascoli",
+   "time": "17:00",
+   "espn": "all:401899493",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Inter Kashi – NorthEast United FC",
+   "time": "17:00",
+   "espn": "all:401925391",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Ettifaq – Al Hazem",
+   "time": "17:25",
+   "espn": "all:401900861",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Borussia Dortmund – FC Augsburg",
+   "time": "17:30",
+   "espn": "all:401884709",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "FC Cologne – RB Leipzig",
+   "time": "17:30",
+   "espn": "all:401884703",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "SC Paderborn 07 – SV Elversberg",
+   "time": "17:30",
+   "espn": "all:401884701",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "VfB Stuttgart – 1. FC Union Berlin",
+   "time": "17:30",
+   "espn": "all:401884708",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Madrid CFF – FC Badalona",
+   "time": "17:30",
+   "espn": "all:401882431",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "KV Kortrijk – Lommel SK",
+   "time": "18:00",
+   "espn": "all:401878923",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Milton Keynes Dons – Cambridge United",
+   "time": "18:00",
+   "espn": "all:401880066",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Crawley Town – Newport County",
+   "time": "18:00",
+   "espn": "all:401881224",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Fleetwood Town – Swindon Town",
+   "time": "18:00",
+   "espn": "all:401881222",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Shrewsbury Town – Port Vale",
+   "time": "18:00",
+   "espn": "all:401881218",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Fulham – Brentford",
+   "time": "18:00",
+   "espn": "all:401879206",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Ipswich Town – Newcastle United",
+   "time": "18:00",
+   "espn": "all:401878744",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Liverpool – Leeds United",
+   "time": "18:00",
+   "espn": "all:401878743",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Blackburn Rovers – Derby County",
+   "time": "18:00",
+   "espn": "all:401880100",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Cardiff City – Southampton",
+   "time": "18:00",
+   "espn": "all:401880098",
    "odds": true,
    "reason": "турнир вне списка"
   }
- ],
- "nba_only": true
+ ]
 }
