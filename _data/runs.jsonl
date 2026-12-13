@@ -40,3 +40,5 @@
 {"ts": "2026-12-13 17:31:51", "kind": "tick", "idle": true}
 {"ts": "2026-12-13 17:41:54", "kind": "tick", "results": [{"n": 8, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-13 17:51:55", "kind": "tick", "results": [{"n": 9, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
+{"ts": "2026-12-13 18:01:53", "kind": "tick", "results": [{"n": 15, "mode": "A", "status": "ok", "note": ""}]}
+{"ts": "2026-12-13 18:01:53", "kind": "settle", "settled": 2, "missing": []}
