@@ -1,0 +1,86 @@
+{
+ "date": "14.12.2026",
+ "title": "14 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Индиана – Детройт",
+   "league": "США: NBA",
+   "time": "01:00",
+   "url": "https://winline.ru/stavki/event/17391015",
+   "espn": "nba:401910100",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Indiana Pacers – Detroit Pistons",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 2,
+   "match": "Чикаго – Хьюстон",
+   "league": "США: NBA",
+   "time": "02:00",
+   "url": "https://winline.ru/stavki/event/17391222",
+   "espn": "nba:401910101",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Chicago Bulls – Houston Rockets",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 3,
+   "match": "Сан-Антонио – Л-А Клипперс",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/event/17391226",
+   "espn": "nba:401910102",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "San Antonio Spurs – LA Clippers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 4,
+   "match": "Сакраменто – Нью-Орлеан",
+   "league": "США: NBA",
+   "time": "05:00",
+   "url": "https://winline.ru/stavki/event/17391277",
+   "espn": "nba:401910103",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Sacramento Kings – New Orleans Pelicans",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png"
+   ],
+   "sport": "nba"
+  }
+ ],
+ "unmatched": [],
+ "funnel": {
+  "football": {
+   "espn": 0,
+   "matched": 0,
+   "allowed": 0,
+   "planned": 0
+  },
+  "nba": {
+   "espn": 4,
+   "matched": 4,
+   "allowed": 4,
+   "planned": 4
+  }
+ },
+ "nba_only": true
+}
