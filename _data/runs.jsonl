@@ -12,3 +12,4 @@
 {"ts": "2026-12-13 13:31:44", "kind": "tick", "results": [{"n": 3, "mode": "A", "status": "ok", "note": ""}, {"n": 4, "mode": "A", "status": "ok", "note": ""}, {"n": 5, "mode": "A", "status": "ok", "note": ""}, {"n": 6, "mode": "A", "status": "ok", "note": ""}, {"n": 7, "mode": "A", "status": "ok", "note": ""}, {"n": 8, "mode": "A", "status": "ok", "note": ""}, {"n": 9, "mode": "A", "status": "ok", "note": ""}]}
 {"ts": "2026-12-13 13:41:30", "kind": "tick", "results": [{"n": 1, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-13 13:51:31", "kind": "tick", "results": [{"n": 2, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
+{"ts": "2026-12-13 14:01:28", "kind": "tick", "idle": true}
