@@ -25,7 +25,7 @@ def export(out_dir, base=""):
     fix = lambda t: _rewrite_base(re.sub(r'href="/\?day=(\d{4}-\d\d-\d\d)"', r'href="/day/\1/"', t), base)
     pages = {"/": "index.html", "/bets": "bets/index.html", "/tactics": "tactics/index.html", "/status": "status/index.html",
              "/reports": "reports/index.html"}
-    for d in store.list_days()[-14:]: pages[f"/?day={d}"] = f"day/{d}/index.html"
+    for d in store.list_days(): pages[f"/?day={d}"] = f"day/{d}/index.html"
     rd = store.root() / "reports"
     for p in (sorted(rd.glob("*.md")) if rd.exists() else []): pages[f"/reports/{p.stem}"] = f"reports/{p.stem}/index.html"
     for url, rel in pages.items():

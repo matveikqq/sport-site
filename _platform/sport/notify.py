@@ -147,8 +147,13 @@ def clear_alerts():
         f.write(json.dumps({"clear": ["alert"]}, ensure_ascii=False) + "\n")
     return True
 
+def _who(b, cfg=None):
+    from .core.bank import book_short
+    sh = book_short(b.get("book"), cfg)
+    return f"{sh} · " if sh else ""
+
 def bet_line(b):
-    head = f"С{b['book'][1:]} · " if b.get("book") else ""      # s1 -> С1
+    head = _who(b, store.load_cfg())
     return f"{head}{b['match']}: {b['label']} за {b['odds']} ({b['ev']*100:+.1f}%, {', '.join(b['tactics'])})"
 
 # ---------- сообщения о расчете ставок ----------
@@ -163,8 +168,6 @@ def _full(score):
     h1, ft = (score or " / ").split(" / ")
     return ft, h1
 
-def _who(b): return f"С{b['book'][1:]} · " if b.get("book") else ""
-
 def _banks(books): return "Банки: " + " · ".join(f"{bk['short']} {bk['balance']:,.0f}".replace(",", " ") for bk in books)
 
 def _by_match(bets):
@@ -174,9 +177,10 @@ def _by_match(bets):
 
 def match_result(bets, books):
     """Одно сообщение о завершенном матче: счет, ставки с итогом, банки способов."""
+    cfg = store.load_cfg()
     ft, h1 = _full(bets[0].get("score"))
     L = [f"{_icon(bets)} {bets[0]['match']} {ft} (первый тайм {h1})"]
-    L += [f"{_who(b)}{b['label']} за {b['odds']} — {b['result']} {_money(b.get('profit', 0))}" for b in bets]
+    L += [f"{_who(b, cfg)}{b['label']} за {b['odds']} — {b['result']} {_money(b.get('profit', 0))}" for b in bets]
     if books: L.append(_banks(books))
     return "\n".join(L)
 

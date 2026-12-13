@@ -48,10 +48,15 @@ def _match_item(day, today, now_min, m, st):
     left = _hm(m["time"]) - now_min if day == today else None
     names = m["match"].split(" – ", 1)
     done = [n in st[x] for x in "ABV"]
+    # Подсветка следующего/активного снимка по тем же правилам окон, что у сборщика (windows.due / next_snapshot)
+    can_a = (not done[0]) and (not done[1]) and left is not None and left > 60
+    can_b = (not done[1]) and left is not None and left > 8 and not can_a
+    can_v = done[1] and (not done[2]) and left is not None and left > -5
+    next_flags = [can_a, can_b, can_v]
     logos = [u if isinstance(u, str) and u.startswith("https://a.espncdn.com/") else None for u in (m.get("logos") or [])][:2]
     item = dict(m=m, n=m["n"], home=names[0], away=names[1] if len(names) > 1 else "", logos=(logos + [None, None])[:2], left=left,
                 kick=f"{day}T{m['time']}:00+03:00", kick_text=kick_text(left) if left is not None else "", started=left is None or left <= 0,
-                snaps=[(MODE_RU[x], done[i], (not done[i]) and all(done[:i]) and left is not None and left > -5) for i, x in enumerate("ABV")],
+                snaps=[(MODE_RU[x], done[i], next_flags[i]) for i, x in enumerate("ABV")],
                 snap_times={x: (st[x].get(n) or {}).get("time") if n in st[x] else None for x in "ABV"},
                 ev=ev, mode=MODE_RU[mode] if mode else "", mode_id=mode, rows=[], age="", age_min=None, snap_at=None)
     if ev:
@@ -123,11 +128,11 @@ def summary(view):
                 snaps_total=3 * len(view["matches"]), bets=len(bets))
 
 # ---------- связь с сервисом ----------
-FRESH_MIN, WORK_FROM, HELLO_FROM = 15, 10, 9     # снимки с 10:00; в 9:00 Mac только обновляет сайт
+FRESH_MIN, WORK_FROM, HELLO_FROM = 20, 10, 9     # единый порог свежести 20 мин (2 цикла Actions по 10 мин); в 9:00 утренний wake
 
 def service_state(hb, now):
-    """none — ни разу не запускался; ok — на связи; morning — с 9 до 10 после утреннего обновления сайта;
-    night — тишина до 10:00, это нормально; stale — днем нет связи больше 15 минут."""
+    """none — ни разу не запускался; ok — на связи; morning — с 9 до 10 после утреннего wake;
+    night — тихое окно (08:00–09:59 до wake или ночь без активных задач); stale — нет связи больше 20 минут."""
     if not hb: return "none"
     try: age = (now.replace(tzinfo=None) - datetime.datetime.strptime(hb, "%Y-%m-%d %H:%M:%S")).total_seconds() / 60
     except ValueError: return "stale"

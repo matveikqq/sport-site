@@ -76,25 +76,41 @@ def why_lost(b):
     except (KeyError, ValueError, IndexError, TypeError):
         fact, miss = f"Счет {b['score']} (1-й тайм / итог), рынок не сыграл.", None
     fact = fact[:1].upper() + fact[1:]
-    p = b.get("p"); clv = b.get("clv_fair")
+    p = b.get("p"); push = b.get("push"); clv = b.get("clv_fair")
+    odds = b.get("odds"); close_odds = b.get("close_odds")
     why = []
-    if p: why.append(f"По нашей оценке шанс был {p * 100:.0f}%, то есть примерно в {100 - round(p * 100)} случаях из 100 такая ставка проигрывает.")
-    if clv is not None:
-        if clv <= -MARKET_SIGNAL:
-            why.append(f"К началу матча рынок оценил этот исход ниже нас: коэффициент вырос, обгон закрытия {_pct(clv)}.")
-        elif clv >= MARKET_SIGNAL:
-            why.append(f"К началу матча рынок согласился с нами: коэффициент упал, обгон закрытия {_pct(clv)}.")
+    if p is not None:
+        if push is not None:
+            lose = max(0.0, 1.0 - p - push)
+            if push > 0.004:
+                why.append(f"По нашей оценке: победа {p * 100:.0f}%, возврат {push * 100:.0f}%, проигрыш {lose * 100:.0f}%.")
+            else:
+                why.append(f"По нашей оценке шанс был {p * 100:.0f}%, то есть примерно в {round(lose * 100)} случаях из 100 такая ставка проигрывает.")
         else:
-            why.append(f"Рынок к началу матча почти не сдвинулся (обгон закрытия {_pct(clv)}).")
-    tactics = ", ".join(b.get("tactics") or [])
-    if clv is not None and clv <= -MARKET_SIGNAL:
-        verdict = f"Похоже на ошибку оценки: мы переоценили исход. Если такое повторяется, стоит проверить тактику {tactics}."
-    elif clv is not None and clv >= MARKET_SIGNAL:
-        verdict = "Невезение: цена была выгодной, рынок это подтвердил, но исход не случился."
-    elif miss == 1:
-        verdict = "Невезение: исход решил один мяч."
-    elif p and p < 0.5:
-        verdict = "Обычный разброс: шанс был меньше половины, такие ставки чаще проигрывают и окупаются за счет коэффициента."
+            why.append(f"По нашей оценке шанс победы был {p * 100:.0f}%.")
+    if odds and close_odds:
+        if abs(close_odds - odds) < 1e-6:
+            move_txt = f"Коэффициент Winline к началу не изменился ({odds} → {close_odds})"
+        elif close_odds < odds:
+            move_txt = f"Коэффициент Winline к началу упал ({odds} → {close_odds})"
+        else:
+            move_txt = f"Коэффициент Winline к началу вырос ({odds} → {close_odds})"
+        if clv is not None:
+            why.append(f"{move_txt}, CLV модели {_pct(clv)}.")
+        else:
+            why.append(f"{move_txt}.")
+    elif clv is not None:
+        why.append(f"CLV модели к закрытию: {_pct(clv)}.")
     else:
-        verdict = "Обычный разброс: исход был вероятнее, но и вероятный исход иногда не случается."
+        why.append("Данных по закрытию линии нет.")
+    if clv is not None and clv <= -MARKET_SIGNAL:
+        verdict = "К закрытию оценка рынка была ниже нашей; по одному матчу вывод не делают, но стоит следить за серией."
+    elif clv is not None and clv >= MARKET_SIGNAL:
+        verdict = "Цена была лучше закрытия, но исход не сыграл — обычный разброс на одном матче."
+    elif miss == 1:
+        verdict = "Исход решил один мяч — обычный разброс на одном матче."
+    elif p and p < 0.5:
+        verdict = "Шанс был меньше половины: такие ставки проигрывают чаще и оцениваются на дистанции."
+    else:
+        verdict = "Обычный разброс: даже вероятный исход регулярно не заходит на отдельном матче."
     return dict(need=explain(b.get("key"), home, away), fact=fact, why=" ".join(why), verdict=verdict)

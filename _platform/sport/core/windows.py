@@ -1,7 +1,16 @@
 """Какие снимки пора делать. left = минут до начала матча."""
+import os
 
-STEP_MIN = 5                                          # сборщик проверяет снимки раз в 5 минут
+STEP_MIN = 5                                          # сборщик проверяет снимки раз в 5 минут (на Actions — 10)
 WIN = {"A": (60, 300), "B": (8, 40), "V": (-5, 12)}   # окно снимка: lo < left <= hi
+
+def step_min():
+    """Интервал проверки сборщика в минутах (учитывает SPORT_TICK_STEP и среду GitHub Actions)."""
+    raw = os.environ.get("SPORT_TICK_STEP")
+    if raw:
+        try: return max(1, int(raw))
+        except ValueError: pass
+    return 10 if os.environ.get("GITHUB_ACTIONS") == "true" else STEP_MIN
 
 def mins(t):
     h, m = map(int, t.split(":")); return h * 60 + m
@@ -20,6 +29,7 @@ def due(day, st, now_min):
         if n in st["B"] and n not in st["V"] and _in("V", left): out["V"].append(m["n"])
     return out
 
-def last_try(mode, kickoff, now_min, step=STEP_MIN):
+def last_try(mode, kickoff, now_min, step=None):
     """Следующая проверка через step минут уже вне окна снимка: эта попытка последняя."""
+    if step is None: step = step_min()
     return mins(kickoff) - now_min - step <= WIN[mode][0]

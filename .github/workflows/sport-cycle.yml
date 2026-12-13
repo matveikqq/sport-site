@@ -26,6 +26,7 @@ jobs:
       PYTHONPATH: ${{ github.workspace }}/_platform
       SPORT_DATA: ${{ github.workspace }}/_data
       SPORT_WINLINE_MODE: ws
+      SPORT_TICK_STEP: "10"
       TG_TOKEN: ${{ secrets.TG_TOKEN }}
       TG_CHAT: ${{ secrets.TG_CHAT }}
       SITE_URL: https://matveikqq.github.io/sport-site
@@ -61,12 +62,25 @@ jobs:
             git pull --rebase origin main || true
 
             did_work=0
-            if [ "$hh" -eq 9 ] && [ "$(cat "$SPORT_DATA/.link_hello" 2>/dev/null || true)" != "$d" ]; then
-              python -m sport.run wake || true
-              echo "$d" > "$SPORT_DATA/.link_hello"
-              did_work=1
+            if [ "$hh" -eq 9 ]; then
+              if [ "$(cat "$SPORT_DATA/.link_hello" 2>/dev/null || true)" != "$d" ]; then
+                python -m sport.run wake || true
+                echo "$d" > "$SPORT_DATA/.link_hello"
+                did_work=1
+              fi
+              if [ -f "$SPORT_DATA/days/$d/day.json" ]; then
+                python -m sport.run tick || true
+                python -m sport.run settle || true
+                did_work=1
+              fi
+            elif [ "$hh" -eq 8 ]; then
+              if [ -f "$SPORT_DATA/days/$d/day.json" ]; then
+                python -m sport.run tick || true
+                python -m sport.run settle || true
+                did_work=1
+              fi
             elif [ "$hh" -ge 10 ]; then
-              if [ ! -f "$SPORT_DATA/days/$d/day.json" ] || grep -q '"nba_only": true' "$SPORT_DATA/days/$d/day.json" 2>/dev/null; then
+              if [ ! -f "$SPORT_DATA/days/$d/day.json" ] || grep -qE '"(nba_only|retry)": true' "$SPORT_DATA/days/$d/day.json" 2>/dev/null; then
                 python -m sport.run morning || true
               fi
               python -m sport.run tick || true

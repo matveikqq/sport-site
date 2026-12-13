@@ -39,28 +39,31 @@ def _extract_callbacks(kb) -> list[str]:
     return out
 
 
-def export_screens(out_path: str | Path, max_screens: int = 250) -> dict:
+def export_screens(out_path: str | Path, max_screens: int = 1500) -> dict:
     now = settings.now_msk()
     q = deque(SEED_ROUTES)
     seen: set[str] = set()
     rendered: dict[str, dict] = {}
+    referenced: set[str] = set()
 
     while q and len(rendered) < max_screens:
         route = q.popleft()
         if route in seen:
             continue
         seen.add(route)
-        try:
-            text, kb = screens.render(route, now)
-        except Exception:
-            continue
+        text, kb = screens.render(route, now)
         rendered[route] = {
             "text": text,
             "reply_markup": inline_kb(kb),
         }
         for nxt in _extract_callbacks(kb):
+            referenced.add(nxt)
             if nxt not in seen:
                 q.append(nxt)
+
+    missing = sorted(r for r in referenced if r not in rendered)
+    if missing:
+        raise RuntimeError(f"экспорт бота неполный: {len(missing)} недоступных маршрутов (например: {', '.join(missing[:5])})")
 
     payload = {
         "updated_at": now.strftime("%Y-%m-%d %H:%M:%S MSK"),

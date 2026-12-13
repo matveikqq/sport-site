@@ -16,7 +16,7 @@
 <script src="/static/app.js?v={{ ver }}" defer></script>
 </head>
 {% set nav = [("/", "Сейчас", "now", "1"), ("/bets", "Ставки", "bets", "2"), ("/reports", "Отчеты", "reports", "3"), ("/tactics", "Тактики", "tactics", "4"), ("/status", "Состояние", "status", "5")] %}
-<body data-built="{{ built }}">
+<body data-built="{{ built }}" data-hb="{{ hb_iso }}">
 <a class="skip" href="#main">К содержимому</a>
 <aside class="side">
   <a class="brand" href="/" aria-label="dreamwinwin, на главную"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="word">dreamwinwin</span></a>
@@ -35,7 +35,7 @@
   <header class="bar">
     <div class="bar-left">
       <div class="live live-{{ hb_state }}" title="{% if hb %}Последняя проверка сервиса: {{ hb[11:16] }}{% else %}Сервис еще не запускался{% endif %}">
-        <i></i><span>{% if hb_state == "ok" %}На связи{% elif hb_state == "morning" %}Доброе утро!{% elif hb_state == "night" %}Ночь, снимки с 10:00{% elif hb_state == "stale" %}Нет связи с {{ hb[11:16] }}{% else %}Не запущен{% endif %}</span>
+        <i></i><span>{% if hb_state == "ok" %}На связи{% elif hb_state == "morning" %}Доброе утро!{% elif hb_state == "night" %}Тихий час до 10:00{% elif hb_state == "stale" %}Нет связи с {{ hb[11:16] }}{% else %}Не запущен{% endif %}</span>
       </div>
       <button type="button" class="ring" data-act="refresh" title="Данные обновляются сами раз в минуту. Нажми, чтобы обновить сейчас (R)" aria-label="Обновить данные">
         <svg viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" cx="18" cy="18" r="14"/><circle class="pr" cx="18" cy="18" r="14" pathLength="100"/><path class="ar" d="M18 11v7l4 3"/></svg>
@@ -49,7 +49,7 @@
       <button type="button" class="tbtn" data-act="theme" aria-label="Сменить тему" title="Сменить тему (T)">{{ icon("theme") }}</button>
     </div>
   </header>
-  <div class="stale" id="stale" role="status" hidden><i></i><p><b></b> <span></span></p><button type="button" class="btn-sm" data-act="refresh" title="Проверить, не прислал ли Mac свежие данные (R)">Обновить</button></div>
+  <div class="stale" id="stale" role="status" hidden><i></i><p><b></b> <span></span></p><button type="button" class="btn-sm" data-act="refresh" title="Проверить свежие данные (R)">Обновить</button></div>
   <main id="main">
 {% block body %}{% endblock %}
   </main>

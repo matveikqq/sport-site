@@ -1,6 +1,6 @@
 """Отчеты: день, период, статистика по тактикам и группам рынков."""
 from .. import store
-from .bank import bank_state, all_books
+from .bank import bank_state, all_books, book_short
 from .why import why_lost
 
 TACTICS = {"T1": "T1 Основа", "T2": "T2 Мягкий порог", "T3": "T3 Длинные коэф.", "T4": "T4 Движение рынка", "T5": "T5 Контроль (вне банка)",
@@ -27,6 +27,27 @@ def book_stats(bets, cfg):
     """Сравнение способов: итоги всех рассчитанных ставок способа (на 1000) плюс состояние его банка."""
     return [dict(_stats(bk["id"], bk["name"], [b for b in bets if b.get("book") == bk["id"] and b.get("result")]), short=bk["short"],
                  bank=bk, balance=bk["balance"]) for bk in all_books(bets, cfg)]
+
+def bank_book_stats(bets, cfg):
+    """Статистика только по реальным ставкам банка (bank=True): честный ROI = profit / stake."""
+    out = []
+    for bk in all_books(bets, cfg):
+        xs = [b for b in bets if b.get("book") == bk["id"] and b.get("bank") and b.get("result")]
+        n = len(xs)
+        if not n:
+            st = dict(id=bk["id"], name=bk["name"], n=0, w=0, p=0, l=0, profit=0, roi=None, ev=None, clv=None, clv_n=0)
+        else:
+            pr = sum(b.get("profit", 0) for b in xs)
+            staked = sum(b.get("stake", 0) for b in xs)
+            w = sum(b["result"] == "выигрыш" for b in xs)
+            p = sum(b["result"] == "возврат" for b in xs)
+            clv = [b["clv_fair"] for b in xs if b.get("clv_fair") is not None]
+            st = dict(id=bk["id"], name=bk["name"], n=n, w=w, p=p, l=n - w - p, profit=pr,
+                      roi=(pr / staked) if staked else None,
+                      ev=sum(b["ev"] for b in xs) / n,
+                      clv=(sum(clv) / len(clv)) if clv else None, clv_n=len(clv))
+        out.append(dict(st, short=bk["short"], bank=bk, balance=bk["balance"]))
+    return out
 
 def books_line(bets, cfg, day_key=None):
     """«С1: день +1 100, банк 11 100; С2: …» — для отчетов и утреннего сообщения. Пусто, если способов нет."""
@@ -93,7 +114,8 @@ def day_report(day_key):
               "Обгон закрытия: насколько наш коэффициент лучше того, что дал Winline перед самым началом матча. "
               "Плюс значит, что рынок к старту согласился с нами, минус значит, что рынок оценил исход ниже нас."]
         for b, w in lost:
-            book = f"С{b['book'][1:]}, " if b.get("book") else ""
+            sh = book_short(b.get("book"), cfg)
+            book = f"{sh}, " if sh else ""
             L += ["", f"**{b['match']}: {b['label']} за {b['odds']}** ({book}{fmt_money(b.get('profit', 0))})"]
             if w:
                 if w["need"]: L.append(f"Что нужно было: {w['need']}.")
@@ -113,8 +135,13 @@ def period_report(start, end, title, name):
     bets = [b for b in all_bets if start <= b["day"] <= end]
     real = [b for b in bets if b.get("bank") and b.get("result")]
     total = sum(b["profit"] for b in real); bank = bank_state(all_bets, cfg)
-    L = [f"# {title}", "", f"**Прибыль за период: {fmt_money(total)}** (ставок из банка {len(real)}). Банк сейчас: {bank['balance']:.0f} "
-         f"(старт {bank['start']}, пополнения {bank['topups']})." + (f" По способам: {books_line(all_bets, cfg)}." if cfg.get("books") else ""), "", "## По дням", "", "| День | Ставок из банка | Выигрышей | Прибыль |", "|---|---|---|---|"]
+    if cfg.get("books"):
+        has_arch = any(b.get("bank") and not b.get("book") for b in all_bets)
+        arch = f" Архив до 16 ноября: {bank['balance']:.0f}." if has_arch else ""
+        head = f"**Прибыль за период: {fmt_money(total)}** (ставок из банков {len(real)}). По способам: {books_line(all_bets, cfg)}.{arch}"
+    else:
+        head = f"**Прибыль за период: {fmt_money(total)}** (ставок из банка {len(real)}). Банк сейчас: {bank['balance']:.0f} (старт {bank['start']}, пополнения {bank['topups']})."
+    L = [f"# {title}", "", head, "", "## По дням", "", "| День | Ставок из банка | Выигрышей | Прибыль |", "|---|---|---|---|"]
     for d in sorted({b["day"] for b in bets}):
         xs = [b for b in real if b["day"] == d]
         t = (store.load_day(d)[0] or {}).get("title", d)

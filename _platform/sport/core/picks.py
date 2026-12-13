@@ -33,7 +33,7 @@ def marks_s1(r, ctx, drift, cfg):
     if _base(r, ctx, cfg) and r["p"] >= pk["p_safe"] and r["ev"] >= 0 and not falling: out.append("В2")
     t4, steam = cfg["tactics"]["T4"], ctx.get("steam")
     if steam and r["key"] in X12 and r["p"] >= pk["p_min"] and pk["odds"][0] <= r["odds"] <= pk["odds"][1]:
-        if steam[X12.index(r["key"])] >= t4["move"] and r["ev"] >= t4["min_ev"]: out.append("В3")
+        if steam[X12.index(r["key"])] >= t4["move"] and r["ev"] >= max(t4["min_ev"], 0): out.append("В3")
     return out
 
 def forecast(px):

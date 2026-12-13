@@ -3,7 +3,7 @@
 {% macro bet(b) %}
 {% set kind = "open" if not b.result else ("win" if b.result == "выигрыш" else ("lose" if b.result == "проигрыш" else "push")) %}
 <li class="bet {{ kind }}" data-res="{{ kind }}">
-  <span class="label"><b>{{ b.label }}</b> <small class="tact">{% if b.book %}С{{ b.book[1:] }} · {% elif book_rows %}до 16.11 · {% endif %}{{ b.tactics|join(", ") }}</small>{% if b.ex %}<small class="ex">{{ b.ex }}</small>{% endif %}<small class="sub">{{ b.match }}, {{ b.day[8:] }}.{{ b.day[5:7] }} {{ b.kickoff }}{% if b.score %}, счет {{ b.score }}{% endif %}</small>{% if b.why %}<small class="why"><b>{{ b.why.verdict }}</b> {{ b.why.fact }} {{ b.why.why }}</small>{% endif %}</span>
+  <span class="label"><b>{{ b.label }}</b> <small class="tact">{% if b.book_short %}{{ b.book_short }} · {% elif book_rows %}до 16.11 · {% endif %}{{ b.tactics|join(", ") }}</small>{% if b.ex %}<small class="ex">{{ b.ex }}</small>{% endif %}<small class="sub">{{ b.match }}, {{ b.day[8:] }}.{{ b.day[5:7] }} {{ b.kickoff }}{% if b.score %}, счет {{ b.score }}{% endif %}</small>{% if b.why %}<small class="why"><b>{{ b.why.verdict }}</b> {{ b.why.fact }} {{ b.why.why }}</small>{% endif %}</span>
   <span class="odds">{{ "%.2f"|format(b.odds) if b.odds < 10 else b.odds }}</span>
   <span class="clv {{ 'pos' if b.clv_fair is defined and b.clv_fair > 0 else ('neg' if b.clv_fair is defined and b.clv_fair < 0 else '') }}" title="Обгон закрытия">{{ b.clv_fair|pct if b.clv_fair is defined else "—" }}</span>
   <span class="res">{% if b.result %}<b>{{ b.profit|money }}</b><small>{{ b.result }}</small>{% else %}<b>{{ b.ev|pct }}</b><small>ждет расчета</small>{% endif %}</span>

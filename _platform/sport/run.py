@@ -120,7 +120,7 @@ def browser_reader():
             return read_match(page, url)
         yield read
 
-def browser_plan(day_key, espn_list):
+def browser_plan(day_key, espn_list, now_time=None):
     from .matching.plan import build_day
     cfg = store.load_cfg()
     allow_empty = _morning_fails_count(day_key) >= MORNING_ALERT_AFTER - 1
@@ -137,7 +137,8 @@ def browser_plan(day_key, espn_list):
                         pass
                 return build_day(day_key, espn_list, cards,
                                  url_fn=lambda slug, i: canonical_url(i),
-                                 limit=cfg.get("plan_limit", 10), leagues=cfg.get("top_only", False), allow_empty=allow_empty)
+                                 limit=cfg.get("plan_limit", 10), leagues=cfg.get("top_only", False),
+                                 allow_empty=allow_empty, now_time=now_time)
         except ProtocolError as e:
             if mode == "auto" and _has_chromium():
                 _alert_protocol_change(e, fallback_used=True)
@@ -160,7 +161,8 @@ def browser_plan(day_key, espn_list):
         # при старте Mac линия могла еще не подгрузиться, повтор через 5 минут соберет матчи.
         return build_day(day_key, espn_list, cards,
                          url_fn=lambda slug, i: match_url(page, i, root=ROOT_NBA if i in nba_ids else ROOT),
-                         limit=cfg.get("plan_limit", 10), leagues=cfg.get("top_only", False), allow_empty=allow_empty)
+                         limit=cfg.get("plan_limit", 10), leagues=cfg.get("top_only", False),
+                         allow_empty=allow_empty, now_time=now_time)
 
 def browser_plan_nba(day_key, espn_list):
     from .matching.plan import build_day
@@ -194,7 +196,9 @@ def tick(now=None, dry=False, read_factory=None, ref_fn=None):
         d = due(day, st, mins(tm))
         (store.root()).mkdir(parents=True, exist_ok=True)
         (store.root() / "heartbeat").write_text(now.strftime("%Y-%m-%d %H:%M:%S"))
-        if not any(d.values()): return
+        if not any(d.values()):
+            store.log_run("tick", {"idle": True})
+            return
         if not _acquire(): return
         results = []; missed = []
         try:
@@ -302,11 +306,19 @@ def morning(now=None, dry=False, scan_fn=None, plan_fn=None, score_fn=None):
             if lw and yday == lw[1]:
                 report.period_report(lw[0], lw[1], f"Итог недели обучения {_span(lw[0], lw[1])}", "learning-week")
                 rep.append("Готов итог недели обучения.")
+            prev_day = store.load_day(day_key)[0]
+            was_retry = bool(prev_day and prev_day.get("retry"))
             espn_list = (scan_fn or espn.scan)(today.strftime("%Y%m%d"))
             if scan_fn is None and cfg.get("nba"):
                 espn_list = espn_list + espn.scan_nba(today.strftime("%Y%m%d"), hmin=12, hmax=23)
-            day = (plan_fn or browser_plan)(day_key, espn_list)
+            if plan_fn is not None:
+                day = plan_fn(day_key, espn_list)
+            else:
+                day = browser_plan(day_key, espn_list, now_time=now.strftime("%H:%M"))
             ms = day["matches"]; info["planned"] = len(ms); info["unmatched"] = len(day.get("unmatched", []))
+            if was_retry and day.get("retry"):
+                store.log_run("morning", dict(info, retry=True))
+                return
             plan_alert = False
             if ms:
                 plan.append(f"План на сегодня: {_plural(len(ms))}, первый в {ms[0]['time']}.")

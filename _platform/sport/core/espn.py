@@ -36,19 +36,27 @@ def _ref_one_nba(arg, j):
     c = j["header"]["competitions"][0]
     names = {x["homeAway"]: x["team"]["displayName"] for x in c["competitors"]}
     r = {"id": arg, "sport": "nba", "home": names.get("home"), "away": names.get("away"),
-         "status": c["status"]["type"]["description"], "dk": None, "b365": None}
+         "status": c["status"]["type"]["description"], "dk": None, "alt": None, "b365": None, "provider": None, "fallback": False}
     for o in (j.get("pickcenter") or j.get("odds") or []):
-        p = (o.get("provider") or {}).get("name")
-        if p == "DraftKings" or r["dk"] is None:
-            ht, at = o.get("homeTeamOdds") or {}, o.get("awayTeamOdds") or {}
-            d = {"ml": [am(ht.get("moneyLine")), am(at.get("moneyLine"))]}
-            if o.get("spread") is not None:
-                d["spread"] = {"line": float(o["spread"]), "home": am(ht.get("spreadOdds")), "away": am(at.get("spreadOdds"))}
-            if o.get("overUnder") is not None:
-                d["total"] = {"line": float(o["overUnder"]), "over": am(o.get("overOdds")), "under": am(o.get("underOdds"))}
-            if any(d["ml"]) or d.get("spread") or d.get("total"):
-                r["dk"] = d
-                if p == "DraftKings": break
+        p = ((o.get("provider") or {}).get("name") or "").strip()
+        ht, at = o.get("homeTeamOdds") or {}, o.get("awayTeamOdds") or {}
+        d = {"ml": [am(ht.get("moneyLine")), am(at.get("moneyLine"))]}
+        if o.get("spread") is not None:
+            d["spread"] = {"line": float(o["spread"]), "home": am(ht.get("spreadOdds")), "away": am(at.get("spreadOdds"))}
+        if o.get("overUnder") is not None:
+            d["total"] = {"line": float(o["overUnder"]), "over": am(o.get("overOdds")), "under": am(o.get("underOdds"))}
+        if not (any(d["ml"]) or d.get("spread") or d.get("total")):
+            continue
+        d["provider"] = p or "unknown"
+        if p == "DraftKings":
+            r["dk"] = d
+            r["provider"] = "DraftKings"
+            r["fallback"] = False
+            break
+        if r["alt"] is None:
+            r["alt"] = d
+            r["provider"] = p or "unknown"
+            r["fallback"] = True
     return r
 
 def _ref_one(arg, j):

@@ -5,8 +5,8 @@ render(route, now) -> (текст в разметке HTML, ряды кнопо�
 """
 import datetime, html, re
 from .. import settings, store, view
-from ..core.bank import bank_state, all_books
-from ..core.report import tactic_stats, book_stats, fmt_money
+from ..core.bank import bank_state, all_books, book_short
+from ..core.report import tactic_stats, book_stats, bank_book_stats, fmt_money
 
 PAGE, PAGE_ALL, PAGE_BETS, TOP_IN_MATCH = 8, 12, 8, 10
 DAY_RE = re.compile(r"^\d{4}-\d\d-\d\d$")
@@ -138,7 +138,9 @@ def day(now, args):
         if counts.get(it["n"]): bits.append(f"ставок {counts[it['n']]}")
         L += ["", f"{i}. <b>{it['m']['time']}</b> {esc(it['m']['match'])}", ", ".join(bits)]
         kb.append([(f"{it['m']['time']} {it['m']['match']}"[:48], f"m:{d}:{it['n']}")])
-    days = store.list_days()
+    days = store.list_days()[-7:]
+    if d not in days and d in store.list_days():
+        days = sorted(set(days) | {d})
     prev = max((x for x in days if x < d), default=None); nxt = min((x for x in days if x > d), default=None)
     nav = ([(f"‹ {dm(prev)}", f"day:{prev}")] if prev else []) + ([(f"{dm(nxt)} ›", f"day:{nxt}")] if nxt else [])
     if nav: kb.append(nav)
@@ -208,8 +210,9 @@ def _banks_line(allb, cfg):
         b = bank_state(allb, cfg); return f"Банк {plain(b['balance'])} ({fmt_money(b['settled_profit'])})."
     return "Банки: " + ", ".join(f"{k['short']} {plain(k['balance'])} ({fmt_money(k['settled_profit'])})" for k in bks) + "."
 
-def _who(b):
-    return f"С{b['book'][1:]} · " if b.get("book") else ""
+def _who(b, cfg=None):
+    sh = book_short(b.get("book"), cfg)
+    return f"{sh} · " if sh else ""
 
 def bets(now, args):
     allb = store.load_bets(); cfg = store.load_cfg(); bank = bank_state(allb, cfg)
@@ -233,9 +236,9 @@ def bets(now, args):
     for b in items:
         where = f"{esc(b['match'])}, {dm(b['day'])}"
         if not b.get("result"):
-            L += ["", f"⏳ {_who(b)}<b>{esc(b['label'])}</b> за {odds(b['odds'])}", f"<i>{where} {b.get('kickoff', '')}</i>", f"при ставке {pct(b['ev'])}, {_bet_state(b)}"]
+            L += ["", f"⏳ {_who(b, cfg)}<b>{esc(b['label'])}</b> за {odds(b['odds'])}", f"<i>{where} {b.get('kickoff', '')}</i>", f"при ставке {pct(b['ev'])}, {_bet_state(b)}"]
         else:
-            L += ["", f"{ICON.get(b['result'], '•')} <b>{fmt_money(b.get('profit', 0))}</b>  {_who(b)}{esc(b['label'])} за {odds(b['odds'])}",
+            L += ["", f"{ICON.get(b['result'], '•')} <b>{fmt_money(b.get('profit', 0))}</b>  {_who(b, cfg)}{esc(b['label'])} за {odds(b['odds'])}",
                   f"<i>{where}" + (f", счет {esc(b['score'])}" if b.get("score") else "") + "</i>"]
             if b.get("clv_fair") is not None: L.append(f"обгон закрытия {mark(b['clv_fair'])} {pct(b['clv_fair'])}")
     on = lambda key, name: (("• " if f == key else "") + name, f"bets:{key}")
@@ -269,8 +272,8 @@ def bank(now, args):
     return "\n".join(L), [[("🎯 Мои ставки", "bets"), ("📊 Тактики", "tac")], [("🔄 Обновить", "bank"), MENU_ROW]]
 
 def _bank_books(allb, cfg):
-    L = ["<b>Банки</b>", "Два способа отбора идут параллельно, у каждого свой виртуальный банк."]
-    for k in book_stats(allb, cfg):
+    L = ["<b>Банки</b>", "Способы отбора идут параллельно, у каждого свой виртуальный банк."]
+    for k in bank_book_stats(allb, cfg):
         bk = k["bank"]
         L += ["", f"{mark(bk['settled_profit']) if k['n'] else '⚪'} <b>{esc(k['name'])}</b>",
               f"Сейчас <b>{plain(bk['balance'])}</b>, старт {plain(bk['start'])}, прибыль {fmt_money(bk['settled_profit'])}",
@@ -311,8 +314,8 @@ def status(now, args):
         state = view.service_state(hb, now)
         if state == "morning":
             L.append(f"☀️ Доброе утро! Сайт обновлен в {hb[11:16]}, план на сегодня составится в 10:00.")
-        elif state == "night":         # снимки идут с 10:00 до 23:55, ночная тишина не сбой
-            L.append(f"🌙 Ночью снимки не делаются: в 9:00 обновится сайт, в 10:00 составится план. Последняя проверка была {dm(hb[:10])} в {hb[11:16]}.")
+        elif state == "night":
+            L.append(f"🌙 Тихий час до 10:00 (ночной НБА идет с 00:00 до 08:30, дневной план в 10:00). Последняя проверка была {dm(hb[:10])} в {hb[11:16]}.")
         elif state == "stale":
             L.append(f"🔴 Сервис не выходил на связь с {hb[11:16]} ({dm(hb[:10])}): расписание на сервере не срабатывает.")
         else:
@@ -332,6 +335,9 @@ def status(now, args):
     for r in runs:
         t = f"{dm(r['ts'][:10])} {r['ts'][11:16]}"
         if r["kind"] == "tick":
+            if r.get("idle"):
+                L.append(f"{t} Снимки: задач нет")
+                continue
             parts = [f"{view.MODE_RU.get(x.get('mode'), '')}{x.get('n', '')} {'готов' if x.get('status') == 'ok' else x.get('note') or x.get('status')}"
                      + (f", ставок {x['bets']}" if x.get("bets") else "") for x in r.get("results", [])]
             L.append(f"{t} Снимки: {esc('; '.join(parts))}" + (" (сбой запуска)" if r.get("error") else ""))

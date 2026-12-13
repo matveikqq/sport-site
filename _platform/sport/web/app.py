@@ -8,9 +8,9 @@ from fastapi.templating import Jinja2Templates
 import json
 from .. import store, settings, view
 from ..markets import explain
-from ..core.bank import bank_state, all_books
+from ..core.bank import bank_state, all_books, book_short
 from ..core.why import why_lost
-from ..core.report import tactic_stats, group_stats, book_stats, GROUPS, NOTE
+from ..core.report import tactic_stats, group_stats, book_stats, bank_book_stats, GROUPS, NOTE
 
 HERE = Path(__file__).resolve().parent
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -40,9 +40,10 @@ def shell():
     """Общее для всех страниц: банк, связь с сервисом, время."""
     n = now_msk(); cfg = store.load_cfg()
     hb_p = store.root() / "heartbeat"; hb = hb_p.read_text().strip() if hb_p.exists() else ""
+    hb_iso = f"{hb[:10]}T{hb[11:19]}+03:00" if len(hb) >= 19 else ""
     state = view.service_state(hb, n)
     bets = store.load_bets() if cfg else []
-    return dict(bank=bank_state(bets, cfg) if cfg else None, books=all_books(bets, cfg) if cfg else [], hb=hb, hb_state=state,
+    return dict(bank=bank_state(bets, cfg) if cfg else None, books=all_books(bets, cfg) if cfg else [], hb=hb, hb_iso=hb_iso, hb_state=state,
                 built=n.strftime("%Y-%m-%dT%H:%M:%S+03:00"))
 
 def asset_ver():
@@ -98,7 +99,7 @@ def bets(request: Request):
     allb = store.load_bets(); cfg = store.load_cfg()
     def with_ex(b):
         names = (b.get("match") or "").split(" – ", 1) + [""]
-        return dict(b, ex=explain(b.get("key"), names[0], names[1]), why=why_lost(b))
+        return dict(b, ex=explain(b.get("key"), names[0], names[1]), why=why_lost(b), book_short=book_short(b.get("book"), cfg))
     real = [with_ex(b) for b in allb if b.get("bank")]; done = [b for b in real if b.get("result")]
     wins = sum(b["result"] == "выигрыш" for b in done); staked = sum(b["stake"] for b in done)
     clv = [b["clv_fair"] for b in done if b.get("clv_fair") is not None]
@@ -108,7 +109,7 @@ def bets(request: Request):
     old_done = [b for b in done if not b.get("book")]
     return page(request, "bets.html", open=[b for b in real if not b.get("result")][::-1], done=done[::-1][:300], stats=stats,
                 curve=equity(done, cfg) if cfg and done and not split else None, paper=len([b for b in allb if not b.get("bank") and not b.get("control")]),
-                book_rows=book_stats(allb, cfg) if split else [], old_bank=bank_state(allb, cfg) if split and old_done else None)
+                book_rows=bank_book_stats(allb, cfg) if split else [], old_bank=bank_state(allb, cfg) if split and old_done else None)
 
 def rule_text(pk):
     """Правила способов словами из настроек: «вероятность от 40%, цена не хуже честной больше чем на 2%»."""

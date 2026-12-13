@@ -483,10 +483,14 @@ class WinlineWSClient:
                 continue
             if champ_filter is not None and ch["name"].strip().upper() != champ_filter.upper():
                 continue
+            country = self.countries.get(ch.get("country"), "").strip()
+            tour = ch["name"].strip()
+            if country and not tour.startswith((country + ": ", country + " | ")):
+                tour = f"{country}: {tour}"
             _, _, when = _fmt_when(ev["ts"], now)
             out.append({
                 "id": str(ev["id"]),
-                "tour": ch["name"],
+                "tour": tour,
                 "home": ev["home"],
                 "away": ev["away"],
                 "when": when,

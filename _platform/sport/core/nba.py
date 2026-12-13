@@ -154,7 +154,8 @@ def evaluate_nba(match, wl, esp, cfg):
     """Оценка рынков НБА по ориентиру DraftKings (ESPN). Формат ответа совместим с evaluate()."""
     ms = parse_nba(wl.get("raw", ""), wl.get("home") or "", wl.get("away") or "")
     by_key = {m["key"]: m["odds"] for m in ms}
-    dk = (esp or {}).get("dk") or {}
+    dk = (esp or {}).get("dk") or (esp or {}).get("alt") or {}
+    ref_provider = (esp or {}).get("provider") or ("DraftKings" if (esp or {}).get("dk") else None)
 
     # 1. Главная линия (П1 / П2 с ОТ)
     ml_dk = dk.get("ml") if dk.get("ml") and all(dk["ml"]) else None
@@ -204,8 +205,12 @@ def evaluate_nba(match, wl, esp, cfg):
             side, L = parts[2], float(parts[3])
             h_line = L if side == "home" else -L
             if abs(h_line - sp_line) < 1e-9:
-                pw = sp_p_home if side == "home" else (1.0 - sp_p_home)
-                pp = 0.0
+                p_cond = sp_p_home if side == "home" else (1.0 - sp_p_home)
+                if abs(h_line - round(h_line)) < 1e-9:
+                    _, pp = _line_probs(mu_diff, SIGMA_SPREAD, -h_line, is_over=(side == "home"))
+                    pw = (1.0 - pp) * p_cond
+                else:
+                    pw, pp = p_cond, 0.0
             elif abs(h_line - sp_line) <= MAX_LINE_SHIFT + 1e-9:
                 # (home - away) > -h_line для home; (home - away) < -h_line для away
                 pw, pp = _line_probs(mu_diff, SIGMA_SPREAD, -h_line, is_over=(side == "home"))
@@ -213,8 +218,12 @@ def evaluate_nba(match, wl, esp, cfg):
             parts = k.split(":")
             ou, L = parts[3], float(parts[4])
             if abs(L - tot_line) < 1e-9:
-                pw = tot_p_over if ou == "o" else (1.0 - tot_p_over)
-                pp = 0.0
+                p_cond = tot_p_over if ou == "o" else (1.0 - tot_p_over)
+                if abs(L - round(L)) < 1e-9:
+                    _, pp = _line_probs(mu_tot, SIGMA_TOTAL, L, is_over=(ou == "o"))
+                    pw = (1.0 - pp) * p_cond
+                else:
+                    pw, pp = p_cond, 0.0
             elif abs(L - tot_line) <= MAX_LINE_SHIFT + 1e-9:
                 pw, pp = _line_probs(mu_tot, SIGMA_TOTAL, L, is_over=(ou == "o"))
         if pw is None or pw <= 1e-6: continue
@@ -224,7 +233,7 @@ def evaluate_nba(match, wl, esp, cfg):
 
     rows.sort(key=lambda r: -r["ev"])
     wl_margin = round(1.0 / ml_wl[0] + 1.0 / ml_wl[1] - 1.0, 4) if all(ml_wl) else None
-    return dict(match=match, sport="nba", ref_kind=ref_kind, px=[round(p_home, 4), 0.0, round(p_away, 4)],
+    return dict(match=match, sport="nba", ref_kind=ref_kind, ref_provider=ref_provider, px=[round(p_home, 4), 0.0, round(p_away, 4)],
                 lam=[0.0, 0.0], rho=0.0, resid=0.0, n_tot=1 if tot_line is not None else 0,
                 model_low=(mu_diff is None and mu_tot is None), steam=None,
                 wl_margin=wl_margin, rows=rows, J=[], n_markets=len(ms))

@@ -75,11 +75,16 @@ def league_ok(league, match):
 
 def _league(w): return (w.get("tour") or "").replace(" | ", ": ").replace("|", "/")
 
-def build_day(day_key, espn, cards, url_fn, limit=10, leagues=False, hmin="12:30", hmax="23:45", nba_only=False, allow_empty=True):
-    """Пишет days/<день>/day.json. Готовый план не перезаписывает (кроме дописывания дневного плана поверх ночного nba_only)."""
+def build_day(day_key, espn, cards, url_fn, limit=10, leagues=False, hmin="12:30", hmax="23:45", nba_only=False, allow_empty=True, now_time=None):
+    """Пишет days/<день>/day.json. Готовый план не перезаписывает (кроме дописывания поверх ночного nba_only или после сбоя retry)."""
     path = store.day_dir(day_key) / "day.json"
     old = store.jload(path, None)
-    if old is not None and not (old.get("nba_only") and not nba_only): return old
+    can_rebuild = old is not None and not nba_only and (old.get("nba_only") or old.get("retry"))
+    if old is not None and not can_rebuild: return old
+    if old is not None and old.get("retry") and now_time:
+        # При повторной сборке после сбоя берем только будущие матчи
+        if mins(now_time) > mins(hmin):
+            hmin = now_time
     aliases = load_aliases()
     pairs, unmatched = match_pairs(espn, cards, aliases, day_key)
     if not allow_empty and espn and not pairs and old is None and not nba_only:
@@ -89,7 +94,7 @@ def build_day(day_key, espn, cards, url_fn, limit=10, leagues=False, hmin="12:30
         for p in [p for p in pool if not league_ok(_league(p["wl"]), f"{p['wl']['home']} – {p['wl']['away']}")]:
             pool.remove(p); e = p["espn"]
             unmatched.append({"match": f"{e['home']} – {e['away']}", "time": e["time"], "espn": e["espn"], "odds": bool(e.get("odds")),
-                              "reason": "турнир вне списка"})
+                              "league": _league(p["wl"]), "reason": "турнир вне списка"})
     url_fails = 0
     while True:   # если адрес матча не получен, его место занимает следующий по приоритету
         new = [p for p in select(pool, limit, hmin=hmin, hmax=hmax) if "url" not in p]
@@ -113,8 +118,10 @@ def build_day(day_key, espn, cards, url_fn, limit=10, leagues=False, hmin="12:30
         e, w = p["espn"], p["wl"]
         if e["espn"] in seen_espn: continue
         seen_espn.add(e["espn"])
+        provs = [x for x in (e.get("odds") or []) if x]
+        ref_label = "DK" if "DraftKings" in provs else (provs[0] if provs else "Winline")
         item = {"n": len(matches) + 1, "match": f"{w['home']} – {w['away']}", "league": _league(w), "time": p["time"], "url": p["url"],
-                "espn": e["espn"], "ref": "DK" if e.get("odds") else "Winline", "weak": p["weak"],
+                "espn": e["espn"], "ref": ref_label, "weak": p["weak"],
                 "espn_names": f"{e['home']} – {e['away']}", "logos": list(e.get("logos") or [None, None])}
         if e.get("sport") == "nba" or str(e["espn"]).startswith("nba:"): item["sport"] = "nba"
         matches.append(item)
@@ -123,7 +130,10 @@ def build_day(day_key, espn, cards, url_fn, limit=10, leagues=False, hmin="12:30
             if k and v and v not in learned.get(k, []): learned.setdefault(k, []).append(v)
     y, mo, d = day_key.split("-")
     unmatched.sort(key=lambda u: (not u["odds"], u["time"]))
-    day = {"date": f"{d}.{mo}.{y}", "title": f"{int(d)} {MONTHS[int(mo) - 1]}", "matches": matches, "unmatched": unmatched[:40]}
+    day = {"date": f"{d}.{mo}.{y}", "title": f"{int(d)} {MONTHS[int(mo) - 1]}", "matches": matches, "unmatched": unmatched}
     if nba_only: day["nba_only"] = True
+    # Если ESPN вернул матчи, а на Winline не нашлось ни одной пары — это сбой источника, помечаем для повторной попытки
+    if not nba_only and espn and not pairs and not matches:
+        day["retry"] = True
     store.jsave(path, day); store.jsave(store.root() / "teams.json", learned)
     return day
