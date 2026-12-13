@@ -8,3 +8,5 @@
 {"ts": "2026-12-13 10:21:32", "kind": "morning", "settled": 0, "missing": [], "planned": 0, "unmatched": 40}
 {"ts": "2026-12-13 13:11:28", "kind": "tick", "idle": true}
 {"ts": "2026-12-13 13:21:27", "kind": "tick", "idle": true}
+{"ts": "2026-12-13 13:31:32", "kind": "morning", "settled": 0, "missing": [], "planned": 15, "unmatched": 81}
+{"ts": "2026-12-13 13:31:44", "kind": "tick", "results": [{"n": 3, "mode": "A", "status": "ok", "note": ""}, {"n": 4, "mode": "A", "status": "ok", "note": ""}, {"n": 5, "mode": "A", "status": "ok", "note": ""}, {"n": 6, "mode": "A", "status": "ok", "note": ""}, {"n": 7, "mode": "A", "status": "ok", "note": ""}, {"n": 8, "mode": "A", "status": "ok", "note": ""}, {"n": 9, "mode": "A", "status": "ok", "note": ""}]}
