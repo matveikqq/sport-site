@@ -8182,8 +8182,12 @@
   "stake": 0,
   "bank": false,
   "placed": "17:41",
-  "result": null,
-  "control": true
+  "result": "возврат",
+  "control": true,
+  "settled_at": "2026-12-13 20:12:23",
+  "score": "1:0 / 1:1",
+  "profit": 0,
+  "paper_profit": 0
  },
  {
   "id": "2026-12-13-8-CLEAN-tot:ft:all:o:2.0",
@@ -8209,10 +8213,14 @@
   "stake": 0,
   "bank": false,
   "placed": "17:41",
-  "result": null,
+  "result": "возврат",
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "settled_at": "2026-12-13 20:12:23",
+  "score": "1:0 / 1:1",
+  "profit": 0,
+  "paper_profit": 0
  },
  {
   "id": "2026-12-13-9-CTRL-x12:2h:X",
