@@ -47,11 +47,7 @@
   }
   function toggleTheme(origin) {
     const next = isDark() ? "light" : "dark";
-    const apply = () => {
-      if (window.ArenaThemeClock) window.ArenaThemeClock.choose(next);
-      else root.dataset.theme = next;
-      syncThemeColor();
-    };
+    const apply = () => { root.dataset.theme = next; try { localStorage.setItem("theme", next); } catch (e) {} syncThemeColor(); };
     if (reduced() || !document.startViewTransition) { apply(); return; }
     const btn = origin && origin.getBoundingClientRect ? origin : $$('[data-act="theme"]').find(b => b.offsetParent);
     const r = btn ? btn.getBoundingClientRect() : null;
@@ -508,7 +504,6 @@
       return;
     }
     if (typing || $("dialog[open]")) return;
-    if (e.key === "Enter" && e.target.closest("button, a[href], summary")) return;
     // у части клавиатур и эмуляторов e.code пустой: тогда берем символ
     const FALLBACK = { "]": "BracketRight", "[": "BracketLeft", "/": "Slash", "?": "Slash" };
     const code = e.code || FALLBACK[e.key] || (/^[0-9]$/.test(e.key) ? "Digit" + e.key : /^[a-z]$/i.test(e.key) ? "Key" + e.key.toUpperCase() : e.key);
@@ -537,7 +532,6 @@
   });
 
   loadState(); bind(); countUp(false); ringRestart(); syncThemeColor(); onScroll();
-  window.addEventListener("arena-system-theme", syncThemeColor);
   setInterval(tickTime, 1000);
   setInterval(() => refresh(false), 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastOk > 60000) refresh(false); });

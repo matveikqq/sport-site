@@ -97,11 +97,11 @@ def now(request: Request, day: str = "", min_: str = Query("0", alias="min"), gr
                    text="вот-вот" if nxt["wait"] == 0 else "через " + _dur(nxt["wait"]))
     days = store.list_days(); i = days.index(day) if day in days else -1
     s = view.summary(v)
-    recent_archive = archive_example(days, today) if day == today and not matches else None
-    return page(request, "now.html", recent_archive=recent_archive, day=day, today=today, plan=v["plan"], matches=matches, top=top, min=int(min_ev * 100), grp=grp, groups=GROUP_SHORT,
+    return page(request, "now.html", day=day, today=today, plan=v["plan"], matches=matches, top=top, min=int(min_ev * 100), grp=grp, groups=GROUP_SHORT,
                 weekday=WEEKDAYS[datetime.date.fromisoformat(day).weekday()], prev_day=days[i - 1] if i > 0 else None,
                 next_day=days[i + 1] if 0 <= i < len(days) - 1 else None, snaps_done=s["snaps_done"], bets_today=s["bets"], nxt=nxt,
-                value_count=len(view.value_rows(v)) if day == today else 0, days=days[-7:][::-1])
+                value_count=len(view.value_rows(v)) if day == today else 0, days=days[-7:][::-1],
+                recent_archive=archive_example(days, today) if day == today and not matches else None)
 
 def equity(real_done, cfg):
     """Кривая банка по рассчитанным ставкам: точки для SVG 600x160."""

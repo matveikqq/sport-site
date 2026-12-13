@@ -22,11 +22,7 @@ def export(out_dir, base=""):
     from fastapi.testclient import TestClient
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     c = TestClient(webapp.app); n = 0
-    def fix(html):
-        day_links = re.sub(r'href="/\?day=(\d{4}-\d\d-\d\d)(#m[0-9]+)?"',
-                           lambda m: f'href="/day/{m[1]}/{m[2] or ""}"', html)
-        return _rewrite_base(day_links, base)
-
+    fix = lambda t: _rewrite_base(re.sub(r'href="/\?day=(\d{4}-\d\d-\d\d)(#m\d+)?"', r'href="/day/\1/\2"', t), base)
     pages = {"/": "index.html", "/bets": "bets/index.html", "/tactics": "tactics/index.html", "/status": "status/index.html",
              "/reports": "reports/index.html"}
     for d in store.list_days(): pages[f"/?day={d}"] = f"day/{d}/index.html"
