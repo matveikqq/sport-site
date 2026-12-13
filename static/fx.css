@@ -1,0 +1,48 @@
+/* Стадион: единственный декоративный слой. Никаких эффектов на цифрах,
+   таймерах или состоянии рынков. Заголовок остаётся на тёмной подложке
+   и в светлой теме. */
+.arena-hero .arena-pitch {
+  --arena-cut: linear-gradient(107deg, transparent 47%, rgb(0 0 0 / .18) 53%,
+                            rgb(0 0 0 / .8) 64%, #000 73%);
+  --arena-light: rgb(110 245 215 / .095);
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: var(--arena-cut);
+  mask-image: var(--arena-cut);
+}
+.arena-pitch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 56%, rgb(153 244 228 / .29) 84%, transparent) top / 100% 1px no-repeat,
+    radial-gradient(ellipse 29% 78% at 86% 0%, var(--arena-light), transparent),
+    linear-gradient(170deg, transparent 62%, rgb(4 13 18 / .44));
+}
+:root[data-theme="light"] .arena-pitch {
+  --arena-light: rgb(143 246 216 / .14);
+}
+
+/* Уводим рисунок выше блока показателей, не сдвигая содержимое. */
+@media (max-width: 900px) {
+  .arena-hero .arena-pitch {
+    --arena-cut: radial-gradient(ellipse 53% 80% at 98% 20%, #000,
+                              rgb(0 0 0 / .86) 35%, transparent 88%);
+  }
+}
+@media (max-width: 620px) {
+  .arena-hero .arena-pitch {
+    --arena-cut: radial-gradient(ellipse 55% 59% at 99% 18%,
+                              rgb(0 0 0 / .72), rgb(0 0 0 / .55) 34%, transparent 92%);
+    background-size: auto min(158px, 42vw);
+    background-position: right top;
+    background-repeat: no-repeat;
+  }
+}
+@supports not ((mask-image: linear-gradient(black, transparent)) or
+               (-webkit-mask-image: linear-gradient(black, transparent))) {
+  .arena-hero .arena-pitch { display: none; }
+}
+@media print, (forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .arena-hero .arena-pitch { display: none; }
+}

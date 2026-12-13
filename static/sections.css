@@ -1,0 +1,265 @@
+/* Арена · внутренние разделы. Палитра и шрифты общие с главной.
+   Не подключается на странице матчей. Все правила привязаны к data-section.
+   Векторные схемы ниже декоративные; не используют данные и не обрабатывают нажатия. */
+[data-section="bets"] { --section-art:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22510%22 height=%22158%22 viewBox=%220 0 510 158%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cg transform=%22translate%28222 92%29 matrix%28.94 -.2 .52 .57 0 0%29 translate%28-177 -125%29%22%3E%3Cpath d=%22M8 172v24q0 12 12 12h315q12 0 12-12V38M8 191v24q0 12 12 12h315q12 0 12-12V57M8 210v24q0 12 12 12h315q12 0 12-12V76%22 opacity=%22.48%22/%3E%3Crect x=%228%22 y=%2212%22 rx=%2214%22 width=%22339%22 height=%22177%22 fill=%22black%22 fill-opacity=%22.09%22/%3E%3Cg opacity=%22.8%22%3E%3Cpath d=%22M8 55h339M8 64h339M34 89h79m-79 13h42M34 149h47m8 0h47m9 0h47m9 0h21%22 stroke-width=%224%22/%3E%3Cpath d=%22M234 12v177%22 stroke-dasharray=%226 6%22/%3E%3C/g%3E%3Ccircle cx=%22289%22 cy=%22116%22 r=%2237%22 fill=%22black%22 fill-opacity=%22.13%22/%3E%3Cpath d=%22M271 129v-11m14 11v-23m14 23V93%22 stroke-width=%228%22/%3E%3Cpath d=%22M27 33h14m14 0h14m14 0h14%22 stroke-width=%225%22/%3E%3C/g%3E%3C/svg%3E"); }
+[data-section="reports"], [data-section="report"] { --section-art:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22510%22 height=%22158%22 viewBox=%220 0 510 158%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cg transform=%22translate%28242 90%29 matrix%28.98 -.22 .42 .65 0 0%29 translate%28-125 -122%29%22%3E%3Cpath d=%22M-51 -8H-65Q-78 -8 -78 5V217Q-78 230 -65 230H158M-51 -23H-93Q-108 -23 -108 -8V237Q-108 251 -93 251H131%22 opacity=%22.4%22/%3E%3Cpath d=%22M-9 -28H-34Q-49 -28 -49 -13V231Q-49 246 -34 246H186M-9 -10H-20L-20 222H187%22 opacity=%22.65%22/%3E%3Cpath d=%22M0 -43H201L264 17V225Q264 239 250 239H0Q-12 239 -12 227V-31Q-12 -43 0 -43Z%22 fill=%22black%22 fill-opacity=%22.09%22/%3E%3Cpath d=%22M201 -43V18H264M20 -2H95M20 14H63%22 stroke-width=%224%22/%3E%3Cpath d=%22M19 48H230M19 82H230M19 116H230M19 150H230M19 184H230M123 48V184M178 48V184%22 opacity=%22.65%22/%3E%3Cpath d=%22M32 66h42m68 0h15m44 0h17M32 98h63m47 0h15m44 0h17M32 133h48m62 0h15m44 0h17M32 167h31m79 0h15m44 0h17%22 stroke-width=%225%22/%3E%3C/g%3E%3C/svg%3E"); }
+[data-section="tactics"] { --section-art:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22510%22 height=%22158%22 viewBox=%220 0 510 158%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cg transform=%22translate%28228 88%29 matrix%28.96 -.14 .4 .68 0 0%29 translate%28-188 -129%29%22%3E%3Cg opacity=%22.45%22%3E%3Crect x=%22-32%22 y=%22-3%22 width=%22470%22 height=%22260%22 rx=%225%22/%3E%3Cpath d=%22M203 -3V257M-32 58H29V196H-32M438 58H377V196H438%22/%3E%3Ccircle cx=%22203%22 cy=%22127%22 r=%2255%22/%3E%3C/g%3E%3Cpath d=%22M35 165Q97 167 119 108M142 87Q187 72 225 90T296 120M327 126Q384 124 396 89%22 stroke-dasharray=%227 7%22 stroke-width=%223%22/%3E%3Cpath d=%22m105 112 15-6 2 15m161-16 14 15-19 2m103-25 16-11 3 19%22 stroke-width=%223%22/%3E%3Cg fill=%22black%22 fill-opacity=%22.16%22 stroke-width=%223.5%22%3E%3Ccircle cx=%2222%22 cy=%22165%22 r=%2211%22/%3E%3Ccircle cx=%22130%22 cy=%2293%22 r=%2211%22/%3E%3Ccircle cx=%22312%22 cy=%22125%22 r=%2211%22/%3E%3Ccircle cx=%22396%22 cy=%2273%22 r=%2211%22/%3E%3C/g%3E%3Cpath d=%22M70 52l19 19m0-19L70 71M187 156l19 19m0-19-19 19M285 49l19 19m0-19-19 19M344 165l19 19m0-19-19 19%22 stroke-width=%224%22/%3E%3C/g%3E%3C/svg%3E"); }
+[data-section="status"] { --section-art:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22510%22 height=%22158%22 viewBox=%220 0 510 158%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cg transform=%22translate%2820 78%29%22%3E%3Cg opacity=%22.33%22%3E%3Ccircle cx=%22300%22 cy=%220%22 r=%2263%22/%3E%3Ccircle cx=%22300%22 cy=%220%22 r=%2285%22/%3E%3Ccircle cx=%22300%22 cy=%220%22 r=%22110%22 stroke-dasharray=%224 5%22/%3E%3Ccircle cx=%22300%22 cy=%220%22 r=%22135%22/%3E%3Cpath d=%22M0-39H480M0 39H480M300-85V85%22 stroke-dasharray=%223 7%22/%3E%3C/g%3E%3Cpath d=%22M-20 1H109L123 -11 140 24 171-51 202 51 228-18 240 1H285M315 1H370L383-12 395 14 411-26 425 1H498%22 stroke-width=%223%22/%3E%3Ccircle cx=%22300%22 cy=%220%22 r=%2213%22/%3E%3Ccircle cx=%22300%22 cy=%220%22 r=%225%22 fill=%22black%22/%3E%3Ccircle cx=%22300%22 cy=%220%22 r=%2236%22 opacity=%22.45%22 fill=%22black%22 fill-opacity=%22.16%22/%3E%3C/g%3E%3C/svg%3E"); }
+
+body[data-section] {
+  --sec-border:color-mix(in srgb,var(--accent) 25%,var(--line));
+  --sec-blue:color-mix(in srgb,var(--accent) 72%,var(--ink));
+  --sec-surface:color-mix(in srgb,var(--panel2) 53%,var(--panel));
+  --sec-gap:clamp(12px,1.3vw,18px);
+  --sec-pad:clamp(16px,1.8vw,22px);
+  --sec-cap:linear-gradient(112deg,#172340,#151e33 47%,#1e2c53);
+  --sec-stroke:#9bbaff;
+}
+:root[data-theme=light] body[data-section] {
+  --sec-cap:linear-gradient(110deg,#fff 26%,#fbfdff 72%,#f1f6ff);
+  --sec-stroke:#3463cd;
+}
+
+/* Короткая шапка раздела и быстрые переходы */
+[data-section] main > .head, [data-section=report] .report > h1 {
+  position:relative; isolation:isolate; overflow:hidden; min-height:128px;
+  margin:0 0 var(--sec-gap); padding:22px 30px; border:1px solid var(--sec-border); border-radius:17px;
+  background:repeating-linear-gradient(117deg,transparent 0 29px,color-mix(in srgb,var(--accent) 7%,transparent) 29px 30px),var(--sec-cap);
+  display:flex; align-items:center; justify-content:flex-start; gap:30px;
+}
+[data-section] main > .head::after, [data-section=report] .report > h1::after {
+  content:""; position:absolute; inset:0 0 0 auto; width:45%; z-index:-1; pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--sec-stroke) 42%,var(--sec-stroke) 90%,transparent);
+  -webkit-mask:var(--section-art) no-repeat center right / contain;
+  mask:var(--section-art) no-repeat center right / contain;
+  opacity:.86;
+}
+[data-section] main .over { color:var(--sec-blue); margin-bottom:5px; }
+[data-section] main h1 { font-size:clamp(36px,4vw,49px); line-height:1.13; }
+[data-section] .section-jumps { display:flex; flex-wrap:wrap; gap:7px; align-self:flex-end; padding-bottom:6px; }
+[data-section] .section-jumps a {
+  display:flex; gap:9px; align-items:center; padding:8px 12px; min-height:36px;
+  border-radius:9px; border:1px solid var(--sec-border); color:var(--ink); background:var(--panel);
+  font-size:13px; transition:color .18s,border-color .18s;
+}
+[data-section] .section-jumps a::after, [data-section=reports] .rlist a::after {
+  content:""; display:block; width:6px; height:6px; flex:none; margin-top:-3px;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); color:var(--sec-blue);
+}
+[data-section] .section-jumps a:hover { color:var(--sec-blue); border-color:var(--accent); }
+[data-section] main [id] { scroll-margin-top:12px; }
+[data-section] .sec-h { align-items:center; justify-content:space-between; margin:24px 0 12px; gap:8px 14px; }
+[data-section] .sec-h h2,[data-section=report] .report h2 {
+  display:flex; align-items:center; gap:10px; font-size:21px; line-height:1.25; letter-spacing:-.03em;
+}
+[data-section] .sec-h h2::before,[data-section=report] .report h2::before {
+  content:""; display:block; width:4px; height:18px; transform:skewX(-14deg); background:var(--accent); border-radius:1px; flex:none;
+}
+[data-section] .sec-h p { color:var(--muted); font-size:13px; }
+[data-section] main .empty.small { width:100%; max-width:none; border:1px solid var(--line); border-radius:13px; background:var(--panel); font-size:14px; padding:16px var(--sec-pad); }
+[data-section] main > .meta { margin-top:14px; }
+[data-section] main :is(.scroll,.rows.bets,.rlist,.tcard,.curve,.health,.log,.plain,.runs) { border-radius:14px; }
+[data-section] main .scroll { max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-color:var(--sec-border) var(--panel); scrollbar-width:thin; }
+[data-section] main table { overflow-wrap:normal; word-break:normal; font-size:13px; }
+[data-section] main :is(th,td) { padding:12px 16px; }
+[data-section] main th { background:var(--sec-surface); color:var(--muted); font-size:12px; font-weight:600; white-space:nowrap; }
+[data-section] main td:not(:nth-child(2)) { white-space:nowrap; }
+[data-section] main td:nth-child(2) { min-width:12rem; }
+[data-section] main td:last-child,[data-section] main th:last-child { text-align:right; }
+[data-section] main tr:nth-child(even) { background:color-mix(in srgb,var(--panel2) 28%,transparent); }
+[data-section] main tr:hover { background:var(--panel2); }
+
+/* Балансы: один счёт — одна цельная карточка. */
+[data-section=bets] .bankroll.books { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sec-gap); }
+[data-section=bets] .bankroll > .meta { grid-column:1/-1; margin:0; }
+[data-section=bets] .account { min-width:0; border:1px solid var(--line); border-radius:15px; background:var(--panel); overflow:hidden; }
+[data-section=bets] .account .sec-h { margin:0; padding:14px 18px; background:var(--sec-surface); border-bottom:1px solid var(--line); }
+[data-section=bets] .account .sec-h h2 { font-size:16px; letter-spacing:-.022em; }
+[data-section=bets] .account .sec-h h2::before { width:3px; height:15px; }
+[data-section=bets] .account .sec-h p { font-size:12px; font-variant-numeric:tabular-nums; }
+[data-section=bets] .bankroll .account .tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr); gap:0; padding:17px 0; }
+[data-section=bets] .account .tile {
+  border:none; box-shadow:none; border-radius:0; padding:0 clamp(10px,1.22vw,17px);
+  transform:none; background:none; gap:5px;
+}
+[data-section=bets] .account .tile + .tile { border-left:1px solid var(--line); }
+[data-section=bets] .account .tile::before { display:none; }
+[data-section=bets] .account .tile b { font-size:clamp(19px,1.55vw,24px); line-height:1.22; letter-spacing:-.03em; }
+[data-section=bets] .account .tile.big b { color:var(--ink); }
+[data-section=bets] .account .tile.big small { color:var(--sec-blue); }
+[data-section=bets] .account .tile :is(span,small) { font-size:12px; line-height:1.35; }
+[data-section=bets] .account .tile span { font-size:11.5px; }
+[data-section=bets] .account .tile span.pos { color:var(--pos); }
+[data-section=bets] .account .tile span.neg { color:var(--neg); }
+[data-section=bets] #resfilter { margin:0; }
+[data-section=bets] #resfilter button { font-size:13px; color:var(--muted); }
+[data-section=bets] #resfilter button[aria-pressed=true] { color:var(--sec-blue); }
+[data-section=bets] .cols.bets,[data-section=bets] .bet { padding-inline:var(--sec-pad); gap:16px; }
+[data-section=bets] .bet { padding-block:15px; box-shadow:none; }
+[data-section=bets] .bet .label > b { font-size:15px; }
+[data-section=bets] .bet .sub { margin-top:6px; }
+[data-section=bets] .bet .why { max-width:72ch; padding:9px 12px; margin-top:9px; }
+[data-section=bets] .bet .odds { color:var(--ink); }
+[data-section=bets] .bet .res b { font-size:16px; }
+
+/* Архив и чтение отчёта. */
+[data-section=reports] main,[data-section=status] main {
+  display:grid; align-items:start; gap:var(--sec-gap); grid-template-columns:minmax(0,1fr);
+}
+[data-section=reports] main > .head,[data-section=status] main > :is(.head,.health) { grid-column:1/-1; margin-bottom:0; }
+[data-section=reports] main:has(.period-reports) { grid-template-columns:minmax(270px,31%) minmax(0,1fr); }
+[data-section=reports] main > section,[data-section=status] main > section { min-width:0; }
+[data-section=reports] .sec-h,[data-section=status] .sec-h { margin-top:5px; }
+[data-section=reports] .rlist a {
+  grid-template-columns:minmax(0,1fr) auto 11px; gap:4px 12px; align-items:center;
+  padding:15px 18px; overflow-wrap:anywhere; transition:background .18s;
+}
+[data-section=reports] .rlist a::after { grid-area:1/3/3/4; transform:rotate(-45deg); margin:0; color:var(--sec-blue); }
+[data-section=reports] .rlist a:focus-visible { outline-offset:-3px; }
+[data-section=reports] .rlist b { font-size:15px; }
+[data-section=reports] .rlist a:hover b { color:var(--sec-blue); }
+[data-section=reports] .rlist span { font-size:12px; }
+[data-section=reports] .period-reports .rlist span { display:none; }
+[data-section=reports] .period-reports .rlist a { grid-template-rows:auto; row-gap:0; padding-block:16px; }
+[data-section=reports] .period-reports .rlist b { font-size:14px; }
+[data-section=reports] .daily-reports .rlist { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+[data-section=reports] .daily-reports li:nth-child(2n) a { border-left:1px solid var(--line); }
+[data-section=reports] .daily-reports li:nth-child(2) a { border-top:0; }
+[data-section=report] .back { margin:0 0 12px; }
+[data-section=report] .report { min-width:0; line-height:1.6; }
+[data-section=report] .report > h1 { padding-right:38%; text-wrap:balance; min-height:112px; }
+[data-section=report] .report h2 { margin:28px 0 12px; }
+[data-section=report] .report p { max-width:84ch; font-size:15px; line-height:1.65; }
+[data-section=report] .report h1 + p { color:var(--muted); }
+[data-section=report] .report strong { font-weight:700; color:var(--ink); }
+[data-section=report] .report p:has(> strong:first-child) {
+  max-width:92ch; background:var(--panel); border-left:3px solid var(--accent);
+  padding:14px 18px; border-radius:0 12px 12px 0;
+}
+
+/* Методика: одинаковая сетка и одинаковый порядок показателей для сравнения. */
+[data-section=tactics] main .lead {
+  max-width:100%; margin:0 0 20px; padding:0 18px;
+  border-left:2px solid var(--sec-border); font-size:14px; line-height:1.58;
+}
+[data-section=tactics] .tgrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sec-gap); }
+[data-section=tactics] .tcard { min-width:0; display:flex; flex-direction:column; padding:var(--sec-pad); }
+[data-section=tactics] .tcard header { align-items:center; flex-wrap:wrap; }
+[data-section=tactics] .tcard h2 { font-size:17px; line-height:1.3; }
+[data-section=tactics] .tcard .state {
+  font-size:12px; color:var(--sec-blue); background:color-mix(in srgb,var(--accent) 10%,var(--panel));
+  border-radius:7px; padding:5px 9px;
+}
+[data-section=tactics] .tcard.off .state { background:var(--panel2); color:var(--muted); }
+[data-section=tactics] .tcard .meta { font-size:13px; line-height:1.5; margin:10px 0 16px; }
+[data-section=tactics] .tcard dl { padding-top:14px; margin:auto 0 14px; border-top:1px solid var(--line); }
+[data-section=tactics] .tcard dd { font-size:19px; letter-spacing:-.02em; margin-top:3px; }
+[data-section=tactics] .tcard dt,[data-section=tactics] .tcard small { font-size:12px; }
+[data-section=tactics] .tcard .div { height:4px; background:var(--line); }
+[data-section=tactics] .tcard .div i { animation:none; }
+[data-section=tactics] main table :is(th,td):not(:first-child) { text-align:right; white-space:nowrap; }
+[data-section=tactics] main table td:nth-child(2) { min-width:auto; }
+
+/* Диагностика: отметка запуска отдельно, затем журнал и сверка источников. */
+[data-section=status] main:has(.service-history):has(.service-checks) { grid-template-columns:minmax(0,1.18fr) minmax(0,1fr); }
+[data-section=status] .health { padding:18px var(--sec-pad); background:var(--panel); gap:16px; }
+[data-section=status] .health h2 { font-size:17px; }
+[data-section=status] .health p { max-width:none; font-size:13px; }
+[data-section=status] .health > i::after { animation:none; }
+[data-section=status] .health > i { flex:none; box-shadow:0 0 0 4px var(--panel2); }
+[data-section=status] .health-stale > i { background:var(--neg); }
+[data-section=status] .health-stale h2 { color:var(--neg); }
+[data-section=status] .sec-h { display:grid; gap:5px; }
+[data-section=status] .sec-h:not(:first-child) { margin-top:22px; }
+[data-section=status] .plain li,[data-section=status] .runs li {
+  align-items:baseline; gap:14px; padding:14px 16px; font-size:13px; line-height:1.55;
+}
+[data-section=status] .plain li { grid-template-columns:3rem minmax(0,1fr); }
+[data-section=status] .runs li { grid-template-columns:6.25rem minmax(0,1fr); box-shadow:none; }
+[data-section=status] .runs li span { border-left:1px solid var(--line); padding-left:14px; }
+[data-section=status] main time { color:var(--muted); white-space:nowrap; font:500 13px/1.5 var(--mono); }
+[data-section=status] .runs li.bad { background:color-mix(in srgb,var(--neg) 4%,var(--panel)); }
+[data-section=status] .runs li.bad span { border-color:var(--neg); }
+[data-section=status] .runs li.morning span { border-color:var(--accent); }
+[data-section=status] .runs small,[data-section=status] .plain small { font-size:12px; margin-top:3px; }
+
+@media (max-width:1160px) {
+  [data-section=bets] .bankroll.books { grid-template-columns:1fr; }
+  [data-section=bets] .account .tile { padding-inline:16px; }
+  [data-section=reports] .daily-reports .rlist { display:block; }
+  [data-section=reports] .daily-reports li:nth-child(2n) a { border-left:0; }
+  [data-section=reports] .daily-reports li:nth-child(2) a { border-top:1px solid var(--line); }
+}
+@media (max-width:920px) {
+  [data-section] main > .head { gap:16px; padding:20px; }
+  [data-section] main > .head::after { width:35%; }
+  [data-section=status] main:has(.service-history):has(.service-checks), [data-section=tactics] .tgrid { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:860px) {
+  /* Базовый слой убирает обгон закрытия из строки на телефоне. Шапка должна повторять её сетку. */
+  [data-section=bets] .cols.bets,[data-section=bets] .bet {
+    display:grid; grid-template-columns:minmax(0,1fr) 3.4rem 5.2rem; column-gap:9px; padding-inline:12px;
+  }
+  [data-section=bets] .cols.bets span:nth-child(3) { display:none; }
+  [data-section=bets] .cols.bets span:nth-child(2) { text-align:right; }
+}
+@media (max-width:760px) {
+  [data-section] main > .head,[data-section=report] .report > h1 { min-height:102px; padding:17px 18px; border-radius:14px; }
+  [data-section] main > .head { display:block; }
+  [data-section] main > .head::after,[data-section=report] .report > h1::after {
+    width:49%; opacity:.72; background:linear-gradient(90deg,transparent 8%,var(--sec-stroke) 65%);
+    -webkit-mask-position:right top; mask-position:right top;
+  }
+  [data-section] .section-jumps { padding:0; margin-top:14px; gap:6px; }
+  [data-section] .section-jumps a { font-size:12px; padding:8px 11px; min-height:38px; }
+  [data-section] .sec-h { margin:20px 0 10px; align-items:flex-start; flex-direction:column; gap:5px; }
+  [data-section] .sec-h h2,[data-section=report] .report h2 { font-size:19px; }
+  [data-section] main :is(th,td) { padding:10px 12px; }
+  [data-section=bets] .account .sec-h { flex-direction:row; align-items:center; padding:12px 14px; }
+  [data-section=bets] .account .sec-h h2 { font-size:15px; }
+  [data-section=bets] .account .sec-h p { font-size:11px; }
+  [data-section=bets] .bankroll .account .tiles { padding:0; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-section=bets] .account .tile { padding:12px 14px; gap:4px; }
+  [data-section=bets] .account .tile:nth-child(3) { border-left:none; }
+  [data-section=bets] .account .tile:nth-child(n+3) { border-top:1px solid var(--line); }
+  [data-section=bets] .account .tile span { font-size:11px; }
+  [data-section=bets] #resfilter { margin:6px 0; width:100%; display:grid; grid-template-columns:repeat(4,auto); }
+  [data-section=bets] #resfilter button { font-size:12px; padding-inline:4px; }
+  [data-section=bets] .bet { padding:13px 12px; gap:9px; }
+  [data-section=bets] .bet :is(.res b,.label > b) { font-size:14px; }
+  [data-section=bets] .bet small { font-size:12px; }
+  [data-section=reports] main:has(.period-reports) { grid-template-columns:minmax(0,1fr); }
+  [data-section=reports] .period-reports .rlist a { padding-block:12px; }
+  [data-section=reports] .sec-h,[data-section=status] .sec-h { margin-top:5px; }
+  [data-section=report] .report > h1 { font-size:29px; padding-right:26%; }
+  [data-section=report] .report p { font-size:14px; }
+  [data-section=tactics] main .lead { font-size:13px; padding-inline:13px; }
+  [data-section=tactics] .tcard h2 { font-size:16px; }
+  [data-section=status] .runs li { grid-template-columns:minmax(0,1fr); gap:5px; }
+  [data-section=status] .runs li span { padding-left:10px; border-left-width:2px; }
+  [data-section=status] .plain li { gap:6px; }
+  [data-section=status] .health { gap:11px; padding:14px; }
+  [data-section=status] .health h2 { font-size:16px; }
+}
+@media (max-width:420px) {
+  [data-section] main > .head { padding-inline:14px; }
+  [data-section] main > .head::after { width:53%; -webkit-mask-size:auto 78px; mask-size:auto 78px; }
+  [data-section] .section-jumps a { padding-inline:9px; }
+  [data-section=report] .report > h1::after { opacity:.48; }
+  [data-section=bets] .account .sec-h { padding-inline:12px; }
+  [data-section=bets] .account .tile { padding:11px; }
+  [data-section=bets] .cols.bets,[data-section=bets] .bet { grid-template-columns:minmax(0,1fr) 2.8rem 4.7rem; }
+}
+@media (max-width:380px) {
+  [data-section=bets] #resfilter { grid-template-columns:1fr 1fr; }
+  [data-section=bets] .cols.bets { display:none; }
+  [data-section=bets] .bet { display:grid; grid-template-columns:1fr 1fr; }
+  [data-section=bets] .bet .label { grid-column:1/-1; }
+  [data-section=bets] .bet .odds { justify-self:start; }
+  [data-section=bets] .bet .odds::before { content:"Коэф. "; color:var(--muted); font-weight:400; }
+  [data-section] main h1 { font-size:32px; }
+  [data-section=report] .report > h1 { font-size:25px; }
+}
+@media print, (forced-colors:active), (prefers-contrast:more) {
+  [data-section] main > .head::after,[data-section=report] .report > h1::after { display:none; }
+}
