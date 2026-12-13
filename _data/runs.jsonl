@@ -31,3 +31,4 @@
 {"ts": "2026-12-13 16:21:58", "kind": "tick", "results": [{"n": 4, "mode": "V", "status": "ok", "note": ""}, {"n": 5, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 6, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 7, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-13 16:31:54", "kind": "tick", "results": [{"n": 14, "mode": "A", "status": "ok", "note": ""}]}
 {"ts": "2026-12-13 16:31:54", "kind": "settle", "settled": 2, "missing": []}
+{"ts": "2026-12-13 16:41:50", "kind": "tick", "idle": true}
