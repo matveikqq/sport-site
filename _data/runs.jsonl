@@ -93,3 +93,4 @@
 {"ts": "2026-12-14 00:02:26", "kind": "night_nba", "planned": 4}
 {"ts": "2026-12-14 00:02:30", "kind": "tick", "results": [{"n": 2, "mode": "A", "status": "ok", "note": ""}, {"n": 3, "mode": "A", "status": "ok", "note": ""}, {"n": 4, "mode": "A", "status": "ok", "note": ""}]}
 {"ts": "2026-12-14 00:12:24", "kind": "tick", "idle": true}
+{"ts": "2026-12-14 00:22:26", "kind": "tick", "results": [{"n": 1, "mode": "B", "status": "ok", "note": "", "bets": 0}]}

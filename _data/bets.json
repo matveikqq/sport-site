@@ -8701,5 +8701,61 @@
   "control": true,
   "control_kind": "clean",
   "sport": "nba"
+ },
+ {
+  "id": "2026-12-14-1-CTRL-tot:ot:all:o:215.5",
+  "day": "2026-12-14",
+  "n": 1,
+  "match": "Индиана – Детройт",
+  "league": "США: NBA",
+  "kickoff": "01:00",
+  "espn": "nba:401910100",
+  "key": "tot:ot:all:o:215.5",
+  "label": "ТБ 215.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.9,
+  "p": 0.51207,
+  "push": 0.0,
+  "fair": 1.953,
+  "ev": -0.0271,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "00:22",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-14-1-CLEAN-tot:ot:all:o:215.5",
+  "day": "2026-12-14",
+  "n": 1,
+  "match": "Индиана – Детройт",
+  "league": "США: NBA",
+  "kickoff": "01:00",
+  "espn": "nba:401910100",
+  "key": "tot:ot:all:o:215.5",
+  "label": "ТБ 215.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.9,
+  "p": 0.51207,
+  "push": 0.0,
+  "fair": 1.953,
+  "ev": -0.0271,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "00:22",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
