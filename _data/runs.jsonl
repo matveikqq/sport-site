@@ -16,3 +16,4 @@
 {"ts": "2026-12-13 14:11:31", "kind": "tick", "results": [{"n": 1, "mode": "V", "status": "ok", "note": ""}]}
 {"ts": "2026-12-13 14:21:32", "kind": "tick", "results": [{"n": 2, "mode": "V", "status": "ok", "note": ""}, {"n": 10, "mode": "A", "status": "ok", "note": ""}]}
 {"ts": "2026-12-13 14:31:32", "kind": "tick", "results": [{"n": 11, "mode": "A", "status": "ok", "note": ""}]}
+{"ts": "2026-12-13 14:41:28", "kind": "tick", "idle": true}
