@@ -8253,5 +8253,61 @@
   "close_fair": 1.797,
   "clv_fair": -0.0347,
   "clv_wl": -0.0229
+ },
+ {
+  "id": "2026-12-13-10-CTRL-tot:ft:all:o:3.0",
+  "day": "2026-12-13",
+  "n": 10,
+  "match": "Ренн – Монако",
+  "league": "Франция: Лига 1",
+  "kickoff": "19:15",
+  "espn": "all:401876369",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.85,
+  "p": 0.41032,
+  "push": 0.22171,
+  "fair": 1.897,
+  "ev": -0.0192,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "18:41",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-13-10-CLEAN-tot:ft:all:o:3.0",
+  "day": "2026-12-13",
+  "n": 10,
+  "match": "Ренн – Монако",
+  "league": "Франция: Лига 1",
+  "kickoff": "19:15",
+  "espn": "all:401876369",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.85,
+  "p": 0.41032,
+  "push": 0.22171,
+  "fair": 1.897,
+  "ev": -0.0192,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "18:41",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
