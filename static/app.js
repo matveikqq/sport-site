@@ -47,7 +47,11 @@
   }
   function toggleTheme(origin) {
     const next = isDark() ? "light" : "dark";
-    const apply = () => { root.dataset.theme = next; try { localStorage.setItem("theme", next); } catch (e) {} syncThemeColor(); };
+    const apply = () => {
+      if (window.ArenaThemeClock) window.ArenaThemeClock.choose(next);
+      else root.dataset.theme = next;
+      syncThemeColor();
+    };
     if (reduced() || !document.startViewTransition) { apply(); return; }
     const btn = origin && origin.getBoundingClientRect ? origin : $$('[data-act="theme"]').find(b => b.offsetParent);
     const r = btn ? btn.getBoundingClientRect() : null;
@@ -533,6 +537,7 @@
   });
 
   loadState(); bind(); countUp(false); ringRestart(); syncThemeColor(); onScroll();
+  window.addEventListener("arena-system-theme", syncThemeColor);
   setInterval(tickTime, 1000);
   setInterval(() => refresh(false), 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastOk > 60000) refresh(false); });
