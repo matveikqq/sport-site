@@ -7990,8 +7990,12 @@
   "stake": 0,
   "bank": false,
   "placed": "16:21",
-  "result": null,
-  "control": true
+  "result": "выигрыш",
+  "control": true,
+  "settled_at": "2026-12-13 19:01:51",
+  "score": "1:1 / 4:1",
+  "profit": 0,
+  "paper_profit": 350.0
  },
  {
   "id": "2026-12-13-5-CLEAN-tot:ft:all:o:2.0",
@@ -8017,10 +8021,14 @@
   "stake": 0,
   "bank": false,
   "placed": "16:21",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "settled_at": "2026-12-13 19:01:51",
+  "score": "1:1 / 4:1",
+  "profit": 0,
+  "paper_profit": 350.0
  },
  {
   "id": "2026-12-13-6-CTRL-tot:ft:all:u:3.0",
@@ -8046,8 +8054,12 @@
   "stake": 0,
   "bank": false,
   "placed": "16:21",
-  "result": null,
-  "control": true
+  "result": "выигрыш",
+  "control": true,
+  "settled_at": "2026-12-13 19:01:51",
+  "score": "0:0 / 2:0",
+  "profit": 0,
+  "paper_profit": 300.0
  },
  {
   "id": "2026-12-13-6-CLEAN-tot:ft:all:u:3.0",
@@ -8073,10 +8085,14 @@
   "stake": 0,
   "bank": false,
   "placed": "16:21",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "settled_at": "2026-12-13 19:01:51",
+  "score": "0:0 / 2:0",
+  "profit": 0,
+  "paper_profit": 300.0
  },
  {
   "id": "2026-12-13-7-CTRL-tot:ft:all:o:2.0",
@@ -8102,8 +8118,12 @@
   "stake": 0,
   "bank": false,
   "placed": "16:21",
-  "result": null,
-  "control": true
+  "result": "выигрыш",
+  "control": true,
+  "settled_at": "2026-12-13 19:01:51",
+  "score": "1:0 / 2:1",
+  "profit": 0,
+  "paper_profit": 330.0
  },
  {
   "id": "2026-12-13-7-CLEAN-tot:ft:all:o:2.0",
@@ -8129,10 +8149,14 @@
   "stake": 0,
   "bank": false,
   "placed": "16:21",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "settled_at": "2026-12-13 19:01:51",
+  "score": "1:0 / 2:1",
+  "profit": 0,
+  "paper_profit": 330.0
  },
  {
   "id": "2026-12-13-8-CTRL-tot:ft:all:o:2.0",
