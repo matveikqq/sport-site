@@ -70,3 +70,5 @@
 {"ts": "2026-12-13 21:12:24", "kind": "tick", "idle": true}
 {"ts": "2026-12-13 21:22:27", "kind": "tick", "results": [{"n": 14, "mode": "V", "status": "ok", "note": ""}]}
 {"ts": "2026-12-13 21:22:27", "kind": "settle", "settled": 2, "missing": ["Хоффенхайм – Бавария (Second Half)"]}
+{"ts": "2026-12-13 21:32:24", "kind": "tick", "idle": true}
+{"ts": "2026-12-13 21:32:25", "kind": "settle", "settled": 2, "missing": []}
