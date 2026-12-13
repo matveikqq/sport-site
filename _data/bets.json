@@ -7805,5 +7805,61 @@
   "close_fair": 1.335,
   "clv_fair": -0.0091,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-13-3-CTRL-x12:ft:X",
+  "day": "2026-12-13",
+  "n": 3,
+  "match": "Атлетико М – Валенсия",
+  "league": "Испания: Ла Лига",
+  "kickoff": "16:00",
+  "espn": "all:401882776",
+  "key": "x12:ft:X",
+  "label": "X",
+  "grp": "main",
+  "odds": 5.0,
+  "p": 0.19553,
+  "push": 0.0,
+  "fair": 5.114,
+  "ev": -0.0224,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "15:21",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-13-3-CLEAN-tot:ft:all:o:2.0",
+  "day": "2026-12-13",
+  "n": 3,
+  "match": "Атлетико М – Валенсия",
+  "league": "Испания: Ла Лига",
+  "kickoff": "16:00",
+  "espn": "all:401882776",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.42,
+  "p": 0.51572,
+  "push": 0.24352,
+  "fair": 1.467,
+  "ev": -0.0242,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "15:21",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
