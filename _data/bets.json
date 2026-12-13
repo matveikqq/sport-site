@@ -8117,5 +8117,61 @@
   "control": true,
   "control_kind": "clean",
   "sport": "football"
+ },
+ {
+  "id": "2026-12-13-8-CTRL-tot:ft:all:o:2.0",
+  "day": "2026-12-13",
+  "n": 8,
+  "match": "Депортиво Ла-Корунья – Атлетик Бильбао",
+  "league": "Испания: Ла Лига",
+  "kickoff": "18:15",
+  "espn": "all:401882774",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.48,
+  "p": 0.48927,
+  "push": 0.26104,
+  "fair": 1.51,
+  "ev": -0.0148,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "17:41",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-13-8-CLEAN-tot:ft:all:o:2.0",
+  "day": "2026-12-13",
+  "n": 8,
+  "match": "Депортиво Ла-Корунья – Атлетик Бильбао",
+  "league": "Испания: Ла Лига",
+  "kickoff": "18:15",
+  "espn": "all:401882774",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.48,
+  "p": 0.48927,
+  "push": 0.26104,
+  "fair": 1.51,
+  "ev": -0.0148,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "17:41",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
