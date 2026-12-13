@@ -8173,5 +8173,61 @@
   "control": true,
   "control_kind": "clean",
   "sport": "football"
+ },
+ {
+  "id": "2026-12-13-9-CTRL-x12:2h:X",
+  "day": "2026-12-13",
+  "n": 9,
+  "match": "Морейренсе – Фамаликан",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "18:30",
+  "espn": "all:401885370",
+  "key": "x12:2h:X",
+  "label": "2т X",
+  "grp": "half",
+  "odds": 2.35,
+  "p": 0.41703,
+  "push": 0.0,
+  "fair": 2.398,
+  "ev": -0.02,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "17:51",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-13-9-CLEAN-tot:ft:all:o:2.0",
+  "day": "2026-12-13",
+  "n": 9,
+  "match": "Морейренсе – Фамаликан",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "18:30",
+  "espn": "all:401885370",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.71,
+  "p": 0.40207,
+  "push": 0.28102,
+  "fair": 1.788,
+  "ev": -0.0314,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "17:51",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
