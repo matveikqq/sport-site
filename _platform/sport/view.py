@@ -155,3 +155,51 @@ def empty_plan_text(espn_list, unmatched):
     parts = ([f"{off} из турниров вне списка (кубки, низшие лиги, женский и молодежный футбол)"] if off else []) + \
             ([f"{miss} нет на Winline"] if miss else [])
     return f"У ESPN {plural(len(espn_list))}, но по нашим правилам ничего не подходит: {', '.join(parts)}." if parts else ""
+
+def day_funnel(day_key, now=None):
+    """Воронка от расписания до ставки по видам спорта (уникальные матчи; ожидающие Б не считаются пропусками)."""
+    plan, st = store.load_day(day_key)
+    if plan is None: return []
+    bets = [b for b in store.load_bets() if b.get("day") == day_key and b.get("bank")]
+    today = now.strftime("%Y-%m-%d") if now else None
+    now_min = (now.hour * 60 + now.minute) if now else None
+    f_raw = plan.get("funnel") or {}
+    ms = plan.get("matches") or []
+    def _sp(x): return "nba" if x.get("sport") == "nba" or str(x.get("espn", "")).startswith("nba:") else "football"
+    rows = []
+    for sp, label in (("football", "Футбол"), ("nba", "НБА")):
+        sp_ms = [m for m in ms if _sp(m) == sp]
+        b_done = sum(1 for m in sp_ms if str(m["n"]) in st["B"])
+        if today == day_key and now_min is not None:
+            b_closed = sum(1 for m in sp_ms if (_hm(m["time"]) - now_min) <= 8)
+            b_missed = sum(1 for m in sp_ms if (_hm(m["time"]) - now_min) <= 8 and str(m["n"]) not in st["B"])
+        else:
+            b_closed = len(sp_ms)
+            b_missed = len(sp_ms) - b_done
+        cands = 0
+        for m in sp_ms:
+            ev = store.jload(store.day_dir(day_key) / "evals" / f"B{m['n']}.json", None)
+            if ev and any(r.get("tactics") for r in ev.get("rows") or []):
+                cands += 1
+        bk_n = sum(1 for b in bets if _sp(b) == sp)
+        fr = f_raw.get(sp)
+        rows.append(dict(
+            sport=sp, label=label,
+            espn=fr["espn"] if fr and "espn" in fr else None,
+            matched=fr["matched"] if fr and "matched" in fr else None,
+            allowed=fr["allowed"] if fr and "allowed" in fr else None,
+            planned=len(sp_ms), b_closed=b_closed, b_done=b_done, b_missed=b_missed,
+            candidates=cands, bank_bets=bk_n,
+        ))
+    tot = dict(sport="total", label="Всего",
+               espn=sum(r["espn"] for r in rows) if all(r["espn"] is not None for r in rows) else None,
+               matched=sum(r["matched"] for r in rows) if all(r["matched"] is not None for r in rows) else None,
+               allowed=sum(r["allowed"] for r in rows) if all(r["allowed"] is not None for r in rows) else None,
+               planned=sum(r["planned"] for r in rows),
+               b_closed=sum(r["b_closed"] for r in rows),
+               b_done=sum(r["b_done"] for r in rows),
+               b_missed=sum(r["b_missed"] for r in rows),
+               candidates=sum(r["candidates"] for r in rows),
+               bank_bets=sum(r["bank_bets"] for r in rows))
+    rows.append(tot)
+    return rows

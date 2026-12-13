@@ -53,6 +53,20 @@
 {% endfor %}
 </tbody></table></div>
 
+{% if cal %}
+<div class="sec-h"><h2>Качество прогнозов (калибровка)</h2><p>Ожидаемые исходы по модели против факта (на малых выборках выводы не делают)</p></div>
+<div class="scroll"><table class="data">
+<thead><tr><th>Выборка</th><th>Спорт</th><th>Матчей</th><th>Ожидалось В/Возвр/П</th><th>Факт В/Возвр/П</th><th>Ср. шанс → факт</th></tr></thead>
+<tbody>
+{% for c in cal %}
+<tr><td>{{ c.group_name }}</td><td>{{ c.sport_name }}</td><td>{{ c.n }}{% if c.open %} <small>(откр. {{ c.open }})</small>{% endif %}</td>
+<td>{{ c.exp_w }} / {{ c.exp_p }} / {{ c.exp_l }}</td>
+<td>{{ c.act_w }} / {{ c.act_p }} / {{ c.act_l }}</td>
+<td>{% if c.n %}{{ "%.1f"|format(c.avg_p * 100) }}% → {{ "%.1f"|format(c.act_rate * 100) }}%{% else %}—{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+
 {% if changelog %}
 <div class="sec-h"><h2>Журнал изменений</h2><p>Пороги меняются вручную в настройках на сервере</p></div>
 <ul class="log">{% for c in changelog %}<li>{{ c }}</li>{% endfor %}</ul>

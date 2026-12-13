@@ -51,6 +51,48 @@ jobs:
 
       - name: Run 5-hour loop (10-minute ticks, MSK)
         run: |
+          set -u
+          SHIFT_FAILED=0
+          declare -A FAILS=(
+            [git_sync]=0 [wake]=0 [morning]=0 [night_nba]=0
+            [tick]=0 [settle]=0 [export_web]=0 [export_bot]=0 [git_push]=0
+          )
+
+          tg_note() {
+            local msg="$1"
+            if [ -n "${TG_TOKEN:-}" ] && [ -n "${TG_CHAT:-}" ]; then
+              curl -sS --max-time 15 -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+                -d "chat_id=${TG_CHAT}" --data-urlencode "text=${msg}" >/dev/null || \
+                echo "::warning::Не удалось отправить уведомление в Telegram"
+            fi
+          }
+
+          # run_stage <stage> <critical:0|1> <cmd...>
+          run_stage() {
+            local st="$1" crit="$2"; shift 2
+            local rc=0
+            if "$@"; then
+              if [ "${FAILS[$st]}" -ge 2 ] || { [ "$crit" -eq 1 ] && [ "${FAILS[$st]}" -ge 1 ]; }; then
+                tg_note "✅ Этап ${st} восстановился (было сбоев подряд: ${FAILS[$st]})."
+              fi
+              FAILS[$st]=0
+              return 0
+            else
+              rc=$?
+              FAILS[$st]=$(( FAILS[$st] + 1 ))
+              if [ "$crit" -eq 1 ] || [ "${FAILS[$st]}" -ge 2 ]; then
+                SHIFT_FAILED=1
+                echo "::error::Этап ${st} завершился с кодом ${rc} (сбоев подряд: ${FAILS[$st]})"
+                if [ "${FAILS[$st]}" -eq 1 ] || [ "${FAILS[$st]}" -eq 2 ]; then
+                  tg_note "⚠️ Сбой этапа ${st} (код ${rc}, подряд: ${FAILS[$st]}). Цикл продолжается."
+                fi
+              else
+                echo "::warning::Разовый сбой этапа ${st} (код ${rc}), следующая попытка через 10 мин"
+              fi
+              return "$rc"
+            fi
+          }
+
           for i in $(seq 1 30); do
             t0=$(date +%s)
             d=$(TZ=Europe/Moscow date +%Y-%m-%d)
@@ -58,54 +100,67 @@ jobs:
             now_msk=$(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M:%S')
             echo "=== Tick $i/30 | MSK: $now_msk (hour=$hh) ==="
 
-            # Подтягиваем свежую ветку перед циклом на случай ручных пушей
-            git pull --rebase origin main || true
+            # Синхронизируем ветку перед тиком; при конфликте не перезаписываем принудительно
+            sync_ok=1
+            if ! run_stage git_sync 1 git pull --rebase origin main; then
+              git rebase --abort 2>/dev/null || true
+              sync_ok=0
+            fi
 
             did_work=0
             if [ "$hh" -eq 9 ]; then
               if [ "$(cat "$SPORT_DATA/.link_hello" 2>/dev/null || true)" != "$d" ]; then
-                python -m sport.run wake || true
-                echo "$d" > "$SPORT_DATA/.link_hello"
+                if run_stage wake 0 python -m sport.run wake; then
+                  echo "$d" > "$SPORT_DATA/.link_hello"
+                fi
                 did_work=1
               fi
               if [ -f "$SPORT_DATA/days/$d/day.json" ]; then
-                python -m sport.run tick || true
-                python -m sport.run settle || true
+                run_stage tick 0 python -m sport.run tick || true
+                run_stage settle 0 python -m sport.run settle || true
                 did_work=1
               fi
             elif [ "$hh" -eq 8 ]; then
               if [ -f "$SPORT_DATA/days/$d/day.json" ]; then
-                python -m sport.run tick || true
-                python -m sport.run settle || true
+                run_stage tick 0 python -m sport.run tick || true
+                run_stage settle 0 python -m sport.run settle || true
                 did_work=1
               fi
             elif [ "$hh" -ge 10 ]; then
               if [ ! -f "$SPORT_DATA/days/$d/day.json" ] || grep -qE '"(nba_only|retry)": true' "$SPORT_DATA/days/$d/day.json" 2>/dev/null; then
-                python -m sport.run morning || true
+                run_stage morning 0 python -m sport.run morning || true
               fi
-              python -m sport.run tick || true
-              python -m sport.run settle || true
+              run_stage tick 0 python -m sport.run tick || true
+              run_stage settle 0 python -m sport.run settle || true
               did_work=1
             elif [ "$hh" -lt 8 ]; then
               if [ ! -f "$SPORT_DATA/days/$d/day.json" ]; then
-                python -m sport.run night_nba || true
+                run_stage night_nba 0 python -m sport.run night_nba || true
               fi
-              python -m sport.run tick || true
-              python -m sport.run settle || true
+              run_stage tick 0 python -m sport.run tick || true
+              run_stage settle 0 python -m sport.run settle || true
               did_work=1
             fi
 
             if [ "$did_work" -eq 1 ]; then
-              python -W ignore -m sport.web.export . --base /sport-site || true
-              python -W ignore -m sport.bot.export_screens _bot/screens.json || true
+              export_ok=1
+              run_stage export_web 1 python -W ignore -m sport.web.export . --base /sport-site || export_ok=0
+              run_stage export_bot 1 python -W ignore -m sport.bot.export_screens _bot/screens.json || export_ok=0
 
-              git add -A
-              if [ -n "$(git status --porcelain)" ]; then
-                git commit -m "auto: $(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M MSK')" || true
-                git pull --rebase origin main || true
-                git push origin main || true
-              else
-                echo "No changes to commit"
+              if [ "$export_ok" -eq 1 ] && [ "$sync_ok" -eq 1 ]; then
+                git add -A
+                if [ -n "$(git status --porcelain)" ]; then
+                  git commit -m "auto: $(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M MSK')"
+                  if run_stage git_sync 1 git pull --rebase origin main; then
+                    run_stage git_push 1 git push origin main || true
+                  else
+                    git rebase --abort 2>/dev/null || true
+                  fi
+                else
+                  echo "No changes to commit"
+                fi
+              elif [ "$export_ok" -eq 0 ]; then
+                echo "::error::Экспорт не прошел — публикация этого тика пропущена"
               fi
             else
               echo "Quiet hour ($hh MSK), skipping export/push"
@@ -120,3 +175,8 @@ jobs:
               fi
             fi
           done
+
+          if [ "$SHIFT_FAILED" -ne 0 ]; then
+            echo "::error::В ходе 5-часовой смены были зафиксированы сбои"
+            exit 1
+          fi

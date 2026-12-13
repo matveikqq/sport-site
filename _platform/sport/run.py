@@ -237,9 +237,12 @@ def tick(now=None, dry=False, read_factory=None, ref_fn=None):
             _missed_alerts(missed, tag)
             if results and not missed and all(r["status"] not in ("unread", "suspect", "error") for r in results):
                 notify.clear_alerts()
+            has_err = any(r["status"] == "error" for r in results) or any(x["mode"] == "B" for x in missed)
+            return not has_err
         except Exception as e:
             store.log_run("tick", {"results": results, "error": traceback.format_exc()[-1500:]})
             notify.alert(f"{tag}запуск снимков упал: {type(e).__name__}: {e}"[:300], now=now)
+            return False
         finally:
             _release()
 
@@ -260,9 +263,11 @@ def settle(now=None, dry=False, score_fn=None):
                 notify.send(tag + notify.match_result(g, books),
                             buttons=[[("⚽ Матч", f"x:m:{g[0]['day']}:{g[0]['n']}"), ("🎯 Мои ставки", "x:bets")]])
             store.log_run("settle", {"settled": r["settled"], "missing": r["missing"]})
+            return True
         except Exception as e:
             store.log_run("settle", {"error": traceback.format_exc()[-1500:]})
             notify.alert(f"{tag}расчет ставок упал: {type(e).__name__}: {e}"[:300], now=now)
+            return False
         finally:
             _release()
 
@@ -358,6 +363,7 @@ def morning(now=None, dry=False, scan_fn=None, plan_fn=None, score_fn=None):
             store.log_run("morning", info)
             _morning_fails(day_key, False)
             (store.root() / ".wakeup_err").unlink(missing_ok=True)
+            return True
         except Exception as e:
             store.log_run("morning", dict(info, error=traceback.format_exc()[-1500:]))
             n = _morning_fails(day_key, True)
@@ -367,6 +373,7 @@ def morning(now=None, dry=False, scan_fn=None, plan_fn=None, score_fn=None):
                 (store.root() / ".wakeup_err").write_text(why, encoding="utf-8")
             elif n >= MORNING_ALERT_AFTER:
                 notify.alert(f"{tag}план на сегодня пока не составлен: {why}. Попыток: {n}, пробую каждые 5 минут.", now=now)
+            return False
         finally:
             _release()
 
@@ -591,8 +598,10 @@ def night_nba(now=None, dry=False, scan_fn=None, plan_fn=None):
             if ms:
                 notify.send(f"{tag}Ночной НБА: {_plural(len(ms))}, первый в {ms[0]['time']}.",
                             buttons=[[("🏀 Матчи дня", "x:day")]])
+            return True
         except Exception as e:
             store.log_run("night_nba", {"error": traceback.format_exc()[-1500:]})
+            return False
         finally:
             _release()
 
@@ -614,10 +623,10 @@ def probe(url):
 def main(argv):
     cmd = argv[0] if argv else ""; dry = "--dry" in argv
     if os.environ.get("SPORT_FLAGS", "").strip() == "--dry": dry = True
-    if cmd == "tick": tick(dry=dry)
-    elif cmd == "settle": settle(dry=dry)
-    elif cmd == "morning": morning(dry=dry)
-    elif cmd == "night_nba": night_nba(dry=dry)
+    if cmd == "tick": return 0 if tick(dry=dry) is not False else 1
+    elif cmd == "settle": return 0 if settle(dry=dry) is not False else 1
+    elif cmd == "morning": return 0 if morning(dry=dry) is not False else 1
+    elif cmd == "night_nba": return 0 if night_nba(dry=dry) is not False else 1
     elif cmd == "probe": return 0 if probe(argv[1]) else 1
     elif cmd == "wscheck":
         import json

@@ -95,6 +95,7 @@ def build_day(day_key, espn, cards, url_fn, limit=10, leagues=False, hmin="12:30
             pool.remove(p); e = p["espn"]
             unmatched.append({"match": f"{e['home']} – {e['away']}", "time": e["time"], "espn": e["espn"], "odds": bool(e.get("odds")),
                               "league": _league(p["wl"]), "reason": "турнир вне списка"})
+    allowed_pairs = list(pool)
     url_fails = 0
     while True:   # если адрес матча не получен, его место занимает следующий по приоритету
         new = [p for p in select(pool, limit, hmin=hmin, hmax=hmax) if "url" not in p]
@@ -130,7 +131,20 @@ def build_day(day_key, espn, cards, url_fn, limit=10, leagues=False, hmin="12:30
             if k and v and v not in learned.get(k, []): learned.setdefault(k, []).append(v)
     y, mo, d = day_key.split("-")
     unmatched.sort(key=lambda u: (not u["odds"], u["time"]))
-    day = {"date": f"{d}.{mo}.{y}", "title": f"{int(d)} {MONTHS[int(mo) - 1]}", "matches": matches, "unmatched": unmatched}
+    def _sp(x): return "nba" if x.get("sport") == "nba" or str(x.get("espn", "")).startswith("nba:") else "football"
+    prev_f = (old or {}).get("funnel") or {}
+    funnel = {}
+    for sp in ("football", "nba"):
+        e_ids = {e["espn"] for e in espn if _sp(e) == sp}
+        m_ids = {p["espn"]["espn"] for p in pairs if _sp(p["espn"]) == sp}
+        a_ids = {p["espn"]["espn"] for p in allowed_pairs if _sp(p["espn"]) == sp}
+        pl_ids = {m["espn"] for m in matches if _sp(m) == sp}
+        pf = prev_f.get(sp) or {}
+        if old and old.get("nba_only") and sp == "nba" and not e_ids and pf:
+            funnel[sp] = dict(pf, planned=len(pl_ids))
+        else:
+            funnel[sp] = {"espn": len(e_ids), "matched": len(m_ids), "allowed": len(a_ids), "planned": len(pl_ids)}
+    day = {"date": f"{d}.{mo}.{y}", "title": f"{int(d)} {MONTHS[int(mo) - 1]}", "matches": matches, "unmatched": unmatched, "funnel": funnel}
     if nba_only: day["nba_only"] = True
     # Если ESPN вернул матчи, а на Winline не нашлось ни одной пары — это сбой источника, помечаем для повторной попытки
     if not nba_only and espn and not pairs and not matches:

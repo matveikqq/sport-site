@@ -45,6 +45,7 @@ def settle_open(score_fn=None, now=None):
         stake = b["stake"] if b["stake"] else 1000  # бумажные считаем на 1000 для статистики
         prof = stake * (b["odds"] - 1) if res == "выигрыш" else (0 if res == "возврат" else -stake)
         b["result"] = res
+        b["settled_at"] = (now or settings.now_msk()).strftime("%Y-%m-%d %H:%M:%S")
         b["score"] = f"{s[0]}:{s[1]}" if str(b.get("espn", "")).startswith("nba:") else f"{s[0]}:{s[1]} / {s[0]+s[2]}:{s[1]+s[3]}"
         b["profit"] = round(prof, 2) if b.get("bank") else 0; b["paper_profit"] = round(prof, 2); done.append(b)
     if done: store.save_bets(bets)

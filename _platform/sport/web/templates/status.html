@@ -11,6 +11,14 @@
   {% else %}<div><h2>Сервис на связи</h2><p>Последняя проверка в {{ hb[11:16] }}. Автосборщик проверяет снимки каждые 10 минут (ночной НБА 00:00–08:30, день с 10:00).</p></div>{% endif %}
 </section>
 
+{% if funnel %}
+<div class="sec-h"><h2>Путь от расписания до ставки</h2><p>Сколько уникальных матчей прошло каждый этап сегодня</p></div>
+<div class="scroll"><table>
+  <thead><tr><th>Спорт</th><th>ESPN</th><th>На Winline</th><th>Лиги</th><th>В плане</th><th>Есть Б</th><th>Без Б</th><th>С меткой</th><th>В банк</th></tr></thead>
+  <tbody>{% for f in funnel %}<tr><td><b>{{ f.label }}</b></td><td>{{ f.espn if f.espn is not none else "—" }}</td><td>{{ f.matched if f.matched is not none else "—" }}</td><td>{{ f.allowed if f.allowed is not none else "—" }}</td><td>{{ f.planned }}</td><td>{{ f.b_done }}</td><td>{{ f.b_missed }}</td><td>{{ f.candidates }}</td><td>{{ f.bank_bets }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+
 {% if weak %}
 <div class="sec-h"><h2>Пары под вопросом</h2><p>Названия команд совпали не полностью, проверь глазами</p></div>
 <ul class="plain">{% for m in weak %}<li><time>{{ m.time }}</time><span><b>{{ m.match }}</b><small>у ESPN: {{ m.espn_names }}</small></span></li>{% endfor %}</ul>

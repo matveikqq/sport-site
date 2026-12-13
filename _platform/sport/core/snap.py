@@ -55,6 +55,18 @@ def _control(bets, day_key, m, ev, tm, n):
     b["id"] = f"{day_key}-{n}-CTRL-{control['key']}"
     if b["id"] not in {x["id"] for x in bets}: bets.append(b)
 
+def _clean_control(bets, day_key, m, ev, tm, n, cfg):
+    """Чистый контроль К0 вне банка: 1 прогноз на матч строго среди разрешенных рынков и диапазона коэффициентов."""
+    p_cfg = (cfg or {}).get("picks") or {}
+    p_min = p_cfg.get("p_min", 0.4)
+    lo, hi = (p_cfg.get("odds") or [1.3, 4.0])[:2]
+    r = next((x for x in ev["rows"] if x.get("grp") in ("main", "line") and x["p"] >= p_min and lo <= x["odds"] <= hi), None)
+    if not r: return
+    sp = "nba" if (str(m.get("espn", "")).startswith("nba:") or m.get("sport") == "nba") else "football"
+    b = _bet(day_key, m, r, ev, tm, tactics=["К0"], control=True, control_kind="clean", sport=sp)
+    b["id"] = f"{day_key}-{n}-CLEAN-{r['key']}"
+    if b["id"] not in {x["id"] for x in bets}: bets.append(b)
+
 def _marks(r, ev, drift, cfg, fc):
     """Метки рынка для показа: метки способа 1 и «С2», если рынок прошел бы способ 2."""
     return pk.marks_s1(r, ev, drift, cfg) + (["С2"] if pk.common_ok(r, ev, cfg) and pk.fits_forecast(r, fc) else [])
@@ -120,13 +132,21 @@ def snap_match(mode, day_key, m, wl, esp, tm, cfg=None):
             r, marks = got
             bs = bank_state(bets, cfg, book)
             day_n = len([b for b in bets if b["day"] == day_key and b.get("bank") and b.get("book") == book])
-            bank = bs["available"] >= cfg["stake"] and day_n < cfg.get("max_bets_per_day_book", 5)
-            b = _bet(day_key, m, r, ev, tm, tactics=marks, drift=drifts.get(r["key"]), stake=cfg["stake"] if bank else 0, bank=bank, book=book)
+            lim = cfg.get("max_bets_per_day_book", 5)
+            has_money = bs["available"] >= cfg["stake"]
+            under_lim = day_n < lim
+            bank = has_money and under_lim
+            extra = {"avail_at_decision": bs["available"], "day_count_at_decision": day_n}
+            if not bank:
+                reasons = ([] if under_lim else ["day_limit"]) + ([] if has_money else ["low_bank"])
+                extra["skip_reason"] = "+".join(reasons)
+            b = _bet(day_key, m, r, ev, tm, tactics=marks, drift=drifts.get(r["key"]), stake=cfg["stake"] if bank else 0, bank=bank, book=book, **extra)
             b["id"] = f"{day_key}-{n}-{book}-{r['key']}"
             if b["id"] not in ids:
                 bets.append(b); ids.add(b["id"]); new.append(b)
                 if bank: placed.append(b); picked.add(r["key"])
         _control(bets, day_key, m, ev, tm, n)
+        _clean_control(bets, day_key, m, ev, tm, n, cfg)
         st["B"][n] = {"time": tm, "probs": probs, "px": ev["px"], "picks": [b["id"] for b in new]}
     else:
         picks = []

@@ -60,6 +60,38 @@ def books_line(bets, cfg, day_key=None):
 def group_stats(bets):
     return [_stats(g, nm, [b for b in bets if b["grp"] == g and b.get("result") and not b.get("control")]) for g, nm in GROUPS.items()]
 
+def calibration_stats(bets):
+    """Оценка качества прогнозов: ожидаемые вероятности vs фактические исходы раздельно по выборкам и видам спорта."""
+    def _sp(b): return "nba" if b.get("sport") == "nba" or str(b.get("espn", "")).startswith("nba:") else "football"
+    groups = [
+        ("bank", "Банковские ставки", lambda b: bool(b.get("bank"))),
+        ("clean", "К0 Контроль (разрешенные рынки)", lambda b: b.get("control_kind") == "clean" or "К0" in (b.get("tactics") or [])),
+        ("t5", "T5 Контроль (все рынки)", lambda b: bool(b.get("control")) and b.get("control_kind") != "clean" and "К0" not in (b.get("tactics") or [])),
+    ]
+    out = []
+    for gid, gname, pred in groups:
+        for sp, sp_name in (("football", "Футбол"), ("nba", "НБА")):
+            all_xs = [b for b in bets if pred(b) and _sp(b) == sp]
+            done = [b for b in all_xs if b.get("result")]
+            open_n = len(all_xs) - len(done)
+            if not done and not open_n: continue
+            n = len(done)
+            exp_w = sum(b.get("p") or 0 for b in done)
+            exp_p = sum(b.get("push") or 0 for b in done)
+            exp_l = sum(max(0.0, 1.0 - (b.get("p") or 0) - (b.get("push") or 0)) for b in done)
+            act_w = sum(1 for b in done if b["result"] == "выигрыш")
+            act_p = sum(1 for b in done if b["result"] == "возврат")
+            act_l = sum(1 for b in done if b["result"] == "проигрыш")
+            out.append(dict(
+                group=gid, group_name=gname, sport=sp, sport_name=sp_name,
+                n=n, open=open_n,
+                exp_w=round(exp_w, 2), exp_p=round(exp_p, 2), exp_l=round(exp_l, 2),
+                act_w=act_w, act_p=act_p, act_l=act_l,
+                avg_p=(exp_w / n) if n else None,
+                act_rate=(act_w / n) if n else None,
+            ))
+    return out
+
 def _tactic_table(bets):
     out = ["| Тактика | Ставок | Выигр./возвр./проигр. | Прибыль на 1000 | ROI | Ср. перевес | Ср. обгон закрытия |", "|---|---|---|---|---|---|---|"]
     for s in tactic_stats(bets):
@@ -124,6 +156,13 @@ def day_report(day_key):
         L[3] = f"**Итог дня: {fmt_money(sm['profit'])}** (ставок из банков {len(real)}, по {cfg['stake']}). По способам: {books_line(bets, cfg, day_key)}."
     if paper:
         L += ["", f"Бумажные (банк закончился или лимит дня): {len(paper)}, результат на 1000: {fmt_money(sum(b.get('paper_profit', 0) for b in paper if b.get('result')))}."]
+    from .. import view
+    fn = view.day_funnel(day_key)
+    if fn:
+        L += ["", "## Путь от расписания до ставки", "", "| Спорт | ESPN | На Winline | Лиги | В плане | Есть Б | Без Б | С меткой | В банк |", "|---|---|---|---|---|---|---|---|---|"]
+        for r in fn:
+            fmt = lambda v: "—" if v is None else str(v)
+            L.append(f"| {r['label']} | {fmt(r['espn'])} | {fmt(r['matched'])} | {fmt(r['allowed'])} | {r['planned']} | {r['b_done']} | {r['b_missed']} | {r['candidates']} | {r['bank_bets']} |")
     L += ["", "## Тактики (за день, на 1000 за ставку)", ""] + _tactic_table(bs) + ["", "## Группы рынков", ""] + _group_table(bs)
     if sm["open"]: L += ["", f"Не рассчитано: {sm['open']} ставок (нет счета). Будут рассчитаны в следующем отчете."]
     L += ["", NOTE]

@@ -10,7 +10,7 @@ from .. import store, settings, view
 from ..markets import explain
 from ..core.bank import bank_state, all_books, book_short
 from ..core.why import why_lost
-from ..core.report import tactic_stats, group_stats, book_stats, bank_book_stats, GROUPS, NOTE
+from ..core.report import tactic_stats, group_stats, book_stats, bank_book_stats, calibration_stats, GROUPS, NOTE
 
 HERE = Path(__file__).resolve().parent
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -136,7 +136,7 @@ def tactics(request: Request):
     for s in bks: s["clv_bar"] = None if s["clv"] is None else max(-1, min(1, s["clv"] / 0.06))
     if bks:   # при двух способах старые тактики T1–T4 показываем только если по ним были ставки
         ts = [s for s in ts if s["id"] in ("В1", "В2", "В3", "С2", "T5") or s["n"]]
-    return page(request, "tactics.html", tactics=ts, groups=gs, books=bks, rule=rule_text(cfg.get("picks")), changelog=(cfg.get("changelog") or [])[-6:][::-1])
+    return page(request, "tactics.html", tactics=ts, groups=gs, books=bks, cal=calibration_stats(allb), rule=rule_text(cfg.get("picks")), changelog=(cfg.get("changelog") or [])[-6:][::-1])
 
 def md_html(md):
     """Маленький разбор markdown отчетов: заголовки, таблицы, абзацы, жирный. Весь текст экранируется."""
@@ -180,7 +180,7 @@ def report(request: Request, name: str):
 
 @app.get("/status", response_class=HTMLResponse)
 def status(request: Request):
-    today = now_msk().strftime("%Y-%m-%d")
+    n = now_msk(); today = n.strftime("%Y-%m-%d")
     plan, _ = store.load_day(today); sh = shell()
     return page(request, "status.html", stale=sh["hb_state"] == "stale", runs=store.last_runs(40), unmatched=(plan or {}).get("unmatched", []),
-                weak=[m for m in (plan or {}).get("matches", []) if m.get("weak")], mode_ru=MODE_RU)
+                weak=[m for m in (plan or {}).get("matches", []) if m.get("weak")], mode_ru=MODE_RU, funnel=view.day_funnel(today, n))
