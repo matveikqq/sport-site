@@ -95,7 +95,6 @@
   let startedSig = "";
   function tickTime() {
     const now = Date.now(), c = $("#clock");
-    if (window.ArenaThemeClock?.apply(now)) syncThemeColor();
     if (c) setText(c, fmtClock.format(now));
     checkStale(now);
     // матч начался по часам — убираем его из выгодных, даже если страница с прошлого снимка
@@ -538,6 +537,7 @@
   });
 
   loadState(); bind(); countUp(false); ringRestart(); syncThemeColor(); onScroll();
+  window.addEventListener("arena-system-theme", syncThemeColor);
   setInterval(tickTime, 1000);
   setInterval(() => refresh(false), 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastOk > 60000) refresh(false); });
