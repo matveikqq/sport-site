@@ -8469,5 +8469,61 @@
   "close_fair": 2.111,
   "clv_fair": -0.0102,
   "clv_wl": 0.0146
+ },
+ {
+  "id": "2026-12-13-13-CTRL-tot:ft:all:o:2.0",
+  "day": "2026-12-13",
+  "n": 13,
+  "match": "Витория Гимарайнш – Алверка",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "21:00",
+  "espn": "all:401885367",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.45,
+  "p": 0.4935,
+  "push": 0.25843,
+  "fair": 1.503,
+  "ev": -0.026,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:22",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-13-13-CLEAN-tot:ft:all:o:2.0",
+  "day": "2026-12-13",
+  "n": 13,
+  "match": "Витория Гимарайнш – Алверка",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "21:00",
+  "espn": "all:401885367",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.45,
+  "p": 0.4935,
+  "push": 0.25843,
+  "fair": 1.503,
+  "ev": -0.026,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:22",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
