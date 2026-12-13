@@ -27,6 +27,7 @@ jobs:
       SPORT_DATA: ${{ github.workspace }}/_data
       SPORT_WINLINE_MODE: ws
       SPORT_TICK_STEP: "10"
+      SPORT_CLOSING_STEP: "5"
       TG_TOKEN: ${{ secrets.TG_TOKEN }}
       TG_CHAT: ${{ secrets.TG_CHAT }}
       SITE_URL: https://matveikqq.github.io/sport-site
@@ -55,7 +56,7 @@ jobs:
           SHIFT_FAILED=0
           declare -A FAILS=(
             [git_sync]=0 [wake]=0 [morning]=0 [night_nba]=0
-            [tick]=0 [settle]=0 [export_web]=0 [export_bot]=0 [git_push]=0
+            [tick]=0 [closing]=0 [settle]=0 [export_web]=0 [export_bot]=0 [git_push]=0
           )
 
           tg_note() {
@@ -93,12 +94,19 @@ jobs:
             fi
           }
 
-          for i in $(seq 1 30); do
-            t0=$(date +%s)
+          # Пара проходов за 10 минут. На втором снимаем только В, без ставок и расчёта.
+          for i in $(seq 1 60); do
+            if (( i % 2 == 1 )); then
+              t0=$(date +%s)
+              deadline=$(( t0 + 300 ))
+            else
+              deadline=$(( t0 + 600 ))
+              if (( $(date +%s) >= deadline )); then continue; fi
+            fi
             d=$(TZ=Europe/Moscow date +%Y-%m-%d)
             hh=$((10#$(TZ=Europe/Moscow date +%H)))
             now_msk=$(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M:%S')
-            echo "=== Tick $i/30 | MSK: $now_msk (hour=$hh) ==="
+            echo "=== Pass $i/60 | MSK: $now_msk (hour=$hh) ==="
 
             # Синхронизируем ветку перед тиком; при конфликте не перезаписываем принудительно
             sync_ok=1
@@ -108,7 +116,13 @@ jobs:
             fi
 
             did_work=0
-            if [ "$hh" -eq 9 ]; then
+            if (( i % 2 == 0 )); then
+              if [ "$sync_ok" -eq 1 ] && [ -f "$SPORT_DATA/days/$d/day.json" ]; then
+                run_stage closing 0 python -m sport.run tick --closing-only || true
+                # Если В не нужен, ничего не записывается и экспорт не запускается.
+                if [ -n "$(git status --porcelain -- _data)" ]; then did_work=1; fi
+              fi
+            elif [ "$hh" -eq 9 ]; then
               if [ "$(cat "$SPORT_DATA/.link_hello" 2>/dev/null || true)" != "$d" ]; then
                 if run_stage wake 0 python -m sport.run wake; then
                   echo "$d" > "$SPORT_DATA/.link_hello"
@@ -163,12 +177,11 @@ jobs:
                 echo "::error::Экспорт не прошел — публикация этого тика пропущена"
               fi
             else
-              echo "Quiet hour ($hh MSK), skipping export/push"
+              echo "No work this pass ($hh MSK), skipping export/push"
             fi
 
-            if [ "$i" -lt 30 ]; then
-              elapsed=$(( $(date +%s) - t0 ))
-              wait_sec=$(( 600 - elapsed ))
+            if [ "$i" -lt 60 ]; then
+              wait_sec=$(( deadline - $(date +%s) ))
               if [ "$wait_sec" -gt 0 ]; then
                 echo "Sleeping ${wait_sec}s until next tick..."
                 sleep "$wait_sec"

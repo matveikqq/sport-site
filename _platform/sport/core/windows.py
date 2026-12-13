@@ -2,7 +2,7 @@
 import os
 
 STEP_MIN = 5                                          # сборщик проверяет снимки раз в 5 минут (на Actions — 10)
-WIN = {"A": (60, 300), "B": (8, 40), "V": (-5, 12)}   # окно снимка: lo < left <= hi
+WIN = {"A": (60, 300), "B": (8, 40), "V": (0, 12)}   # окно снимка: lo < left <= hi
 
 def step_min():
     """Интервал проверки сборщика в минутах (учитывает SPORT_TICK_STEP и среду GitHub Actions)."""
@@ -31,5 +31,10 @@ def due(day, st, now_min):
 
 def last_try(mode, kickoff, now_min, step=None):
     """Следующая проверка через step минут уже вне окна снимка: эта попытка последняя."""
-    if step is None: step = step_min()
+    if step is None:
+        step = step_min()
+        if mode == "V":
+            # На Actions между обычными запусками есть отдельная проверка только закрытия.
+            try: step = max(1, int(os.environ.get("SPORT_CLOSING_STEP", step)))
+            except ValueError: pass
     return mins(kickoff) - now_min - step <= WIN[mode][0]

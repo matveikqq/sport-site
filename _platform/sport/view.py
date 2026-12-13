@@ -2,10 +2,11 @@
 import datetime, re
 from . import store
 from .markets import explain
+from .core.windows import WIN
 
 MODE_RU = {"A": "А", "B": "Б", "V": "В"}
 KEY_RE = re.compile(r"^(x12:ft:|dc:ft:|btts:ft:|tot:ft:all:[ou]:(1\.5|2\.5|3\.5)$)")
-WINDOWS = {"A": 300, "B": 40, "V": 12}   # за сколько минут до начала открывается окно снимка
+WINDOWS = {k: hi for k, (_, hi) in WIN.items()}   # за сколько минут до начала открывается окно снимка
 
 def is_key_market(key):
     """Основные рынки матча: исход, двойной шанс, обе забьют, тоталы 1.5–3.5."""
@@ -51,7 +52,7 @@ def _match_item(day, today, now_min, m, st):
     # Подсветка следующего/активного снимка по тем же правилам окон, что у сборщика (windows.due / next_snapshot)
     can_a = (not done[0]) and (not done[1]) and left is not None and left > 60
     can_b = (not done[1]) and left is not None and left > 8 and not can_a
-    can_v = done[1] and (not done[2]) and left is not None and left > -5
+    can_v = done[1] and (not done[2]) and left is not None and left > WIN["V"][0]
     next_flags = [can_a, can_b, can_v]
     logos = [u if isinstance(u, str) and u.startswith("https://a.espncdn.com/") else None for u in (m.get("logos") or [])][:2]
     item = dict(m=m, n=m["n"], home=names[0], away=names[1] if len(names) > 1 else "", logos=(logos + [None, None])[:2], left=left,
@@ -104,7 +105,7 @@ def next_snapshot(view):
         if n not in st["B"]:
             if n not in st["A"] and left > 60: cands.append(("A", max(left - WINDOWS["A"], 0)))
             if left > 8: cands.append(("B", max(left - WINDOWS["B"], 0)))
-        elif n not in st["V"] and left > -5:
+        elif n not in st["V"] and left > WIN["V"][0]:
             cands.append(("V", max(left - WINDOWS["V"], 0)))
         if not cands: continue
         mode, wait = min(cands, key=lambda c: c[1])

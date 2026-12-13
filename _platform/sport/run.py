@@ -1,5 +1,6 @@
 """Запуски сервиса.
   python -m sport.run tick [--dry]      снимки, которые пора делать (каждые 5 минут)
+  python -m sport.run tick --closing-only  промежуточный проход только для В, без ставок
   python -m sport.run settle [--dry]    расчет завершившихся матчей и сообщение по каждому (каждые 5 минут, и ночью)
   python -m sport.run morning [--dry]   расчет вчерашних ставок, отчет, план на сегодня (10:00)
   python -m sport.run probe <url>       проверка чтения страницы матча
@@ -189,16 +190,32 @@ def browser_plan_nba(day_key, espn_list):
                          limit=cfg.get("nba_limit", 8), leagues=True, hmin="00:00", hmax="08:30", nba_only=True)
 
 # ---------- снимки ----------
-def tick(now=None, dry=False, read_factory=None, ref_fn=None):
-    now = now or settings.now_msk(); day_key, tm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
+def _read_closing(m, day_key, read, clock):
+    # Очередь матчей и само чтение могут пересечь старт. Проверяем обе границы по МСК.
+    def before(at):
+        return at.strftime("%Y-%m-%d") == day_key and mins(at.strftime("%H:%M")) < mins(m["time"])
+    at = clock()
+    if before(at):
+        wl = read(m["url"])
+        at = clock()
+        if before(at): return wl, at
+    return {"ok": False, "error": "прематчевое окно закрылось до завершения чтения"}, at
+
+def tick(now=None, dry=False, read_factory=None, ref_fn=None, closing_only=False):
+    clock = settings.now_msk if now is None else lambda: now
+    now = now or clock(); day_key, tm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
     with _mode(dry, day_key) as tag:
         day, st = store.load_day(day_key)
         d = due(day, st, mins(tm))
-        (store.root()).mkdir(parents=True, exist_ok=True)
-        (store.root() / "heartbeat").write_text(now.strftime("%Y-%m-%d %H:%M:%S"))
-        if not any(d.values()):
-            store.log_run("tick", {"idle": True})
-            return
+        if closing_only:
+            if not d["V"]: return
+            d["A"] = []; d["B"] = []
+        else:
+            store.root().mkdir(parents=True, exist_ok=True)
+            (store.root() / "heartbeat").write_text(now.strftime("%Y-%m-%d %H:%M:%S"))
+            if not any(d.values()):
+                store.log_run("tick", {"idle": True})
+                return
         if not _acquire(): return
         results = []; missed = []
         try:
@@ -208,26 +225,38 @@ def tick(now=None, dry=False, read_factory=None, ref_fn=None):
                 for mode in "VBA":
                     for n in d[mode]:
                         m = by_n[n]
-                        wl = None
+                        wl = None; at = now
                         try:
-                            wl = read(m["url"])
-                            esp = (ref_fn or espn.ref)([m["espn"]]).get(m["espn"])
-                            r = snap_match(mode, day_key, m, wl, esp, tm)
+                            if mode == "V":
+                                wl, at = _read_closing(m, day_key, read, clock)
+                            else:
+                                wl = read(m["url"])
+                            esp = None
+                            if mode != "V" or (wl and wl.get("ok") and not wl.get("live")):
+                                esp = (ref_fn or espn.ref)([m["espn"]]).get(m["espn"])
+                            r = snap_match(mode, day_key, m, wl, esp, at.strftime("%H:%M"))
                         except Exception as e:
                             r = dict(status="error", note=f"{type(e).__name__}: {e}"[:200], placed=[])
                         res = {"n": n, "mode": mode, "status": r["status"], "note": r["note"]}
+                        if mode == "V":
+                            res.update(checked_at=at.strftime("%Y-%m-%d %H:%M:%S"), kickoff=m["time"])
                         if mode == "B" and r["status"] == "ok": res["bets"] = len(r["placed"])
                         if r["status"] == "unread" and (wl or {}).get("error"): res["error"] = wl["error"][:400]
                         results.append(res)
                         k = f"{mode}{n}"; title = f"{m['match']} ({m['time']}), снимок {MODE_RU[mode]}"
-                        if r["status"] == "unread":
-                            # пока окно снимка открыто, молчим: через 5 минут будет новая попытка
+                        if r["status"] == "unread" or (mode == "V" and r["status"] == "live"):
                             fails[k] = fails.get(k, 0) + 1
-                            if last_try(mode, m["time"], mins(tm)):
+                            final = at.date() != now.date() or last_try(mode, m["time"], mins(at.strftime("%H:%M")))
+                            if final and (mode != "V" or not fails.get(k + "_warned")):
+                                why = r["note"]
+                                if mode == "V":
+                                    fails[k + "_warned"] = 1
+                                    why = f"{at:%H:%M} МСК, " + why.removesuffix(" (возможно, уже начался)")
                                 missed.append(dict(mode=mode, title=f"{m['match']} ({m['time']})", tries=fails[k],
-                                                   why=r["note"]))
+                                                   why=why))
                         else:
                             fails.pop(k, None)
+                            if mode == "V" and r["status"] == "ok": fails.pop(k + "_warned", None)
                             if r["status"] in ("suspect", "error"): notify.alert(f"{tag}{title}: {r['note']}", now=now)
                         if r["placed"]:
                             notify.send(f"{tag}Б {tm}\n" + "\n".join(notify.bet_line(b) for b in r["placed"]),
@@ -235,7 +264,7 @@ def tick(now=None, dry=False, read_factory=None, ref_fn=None):
             store.jsave(fails_p, fails)
             store.log_run("tick", {"results": results})
             _missed_alerts(missed, tag)
-            if results and not missed and all(r["status"] not in ("unread", "suspect", "error") for r in results):
+            if not closing_only and results and not missed and all(r["status"] not in ("unread", "suspect", "error") for r in results):
                 notify.clear_alerts()
             has_err = any(r["status"] == "error" for r in results) or any(x["mode"] == "B" for x in missed)
             return not has_err
@@ -623,7 +652,7 @@ def probe(url):
 def main(argv):
     cmd = argv[0] if argv else ""; dry = "--dry" in argv
     if os.environ.get("SPORT_FLAGS", "").strip() == "--dry": dry = True
-    if cmd == "tick": return 0 if tick(dry=dry) is not False else 1
+    if cmd == "tick": return 0 if tick(dry=dry, closing_only="--closing-only" in argv) is not False else 1
     elif cmd == "settle": return 0 if settle(dry=dry) is not False else 1
     elif cmd == "morning": return 0 if morning(dry=dry) is not False else 1
     elif cmd == "night_nba": return 0 if night_nba(dry=dry) is not False else 1

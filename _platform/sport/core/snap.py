@@ -82,6 +82,8 @@ def snap_match(mode, day_key, m, wl, esp, tm, cfg=None):
     if wl.get("live"): return _res("live", "на Winline уже лайв")
     if wl.get("time") and abs(mins(wl["time"]) - mins(m["time"])) > MAX_TIME_SHIFT:
         return _res("moved", f"время на Winline {wl['time']}, в плане {m['time']}")
+    if mode == "V" and mins(tm) >= min(mins(m["time"]), mins(wl.get("time") or m["time"])):
+        return _res("unread", "линия получена не раньше времени начала матча, в закрытие не включена")
     wd = wl.get("day") or ""
     y, mo, d = day_key.split("-")
     if wd == "Завтра" or (len(wd) == 8 and wd[2] == "." and wd != f"{d}.{mo}.{y[2:]}"):
