@@ -101,10 +101,9 @@ h2 { font-size: 1.0625rem; font-weight: 700; margin: 0; } h3 { font-size: 1rem; 
 .daynav { display: flex; gap: 6px; }
 
 /* появление блоков страницы: один раз при загрузке, по очереди сверху вниз */
-main > * { animation: rise .5s var(--ease) backwards; }
-main > :nth-child(2) { animation-delay: 40ms; } main > :nth-child(3) { animation-delay: 80ms; } main > :nth-child(4) { animation-delay: 120ms; }
-main > :nth-child(5) { animation-delay: 160ms; } main > :nth-child(6) { animation-delay: 200ms; } main > :nth-child(7) { animation-delay: 240ms; }
-main > :nth-child(8) { animation-delay: 280ms; } main > :nth-child(n+9) { animation-delay: 320ms; }
+main > * { animation: rise .24s var(--ease) backwards; }
+main > :nth-child(2) { animation-delay: 20ms; } main > :nth-child(3) { animation-delay: 40ms; }
+main > :nth-child(n+4) { animation-delay: 60ms; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
 .strip { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
@@ -132,7 +131,7 @@ main > :nth-child(8) { animation-delay: 280ms; } main > :nth-child(n+9) { animat
 .cols, .row { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem 4rem 3.5rem 9rem; gap: 0 10px; align-items: center; }
 .cols { padding: 0 16px 6px; color: var(--muted); font-size: .75rem; } .cols span:nth-child(n+3) { text-align: right; } .cols span:last-child { text-align: left; }
 .row { position: relative; padding: 8px 16px; border-top: 1px solid var(--line); cursor: pointer; transition: background .18s;
-  animation: rowin .4s var(--ease) backwards; animation-delay: calc(var(--i) * 24ms + 120ms); }
+  animation: rowin .19s var(--ease) backwards; animation-delay: min(60ms, calc(var(--i) * 12ms)); }
 .row:hover { background: var(--panel2); }
 .row:hover .odds { transform: scale(1.06); }
 @keyframes rowin { from { opacity: 0; transform: translateY(5px); } }
@@ -150,22 +149,22 @@ main > :nth-child(8) { animation-delay: 280ms; } main > :nth-child(n+9) { animat
 .odds { justify-self: end; font-weight: 700; color: var(--odds); background: color-mix(in srgb, var(--odds) 12%, transparent); padding: 4px 9px; border-radius: 8px;
   min-width: 3.4rem; text-align: center; transition: transform .2s var(--spring); }
 /* коэффициент изменился при обновлении: вспышка вверх или вниз */
-.odds.up { animation: flash-up 2.6s ease-out; } .odds.down { animation: flash-down 2.6s ease-out; }
-@keyframes flash-up { 0%, 18% { background: var(--pos); color: var(--bg); transform: scale(1.14); } }
-@keyframes flash-down { 0%, 18% { background: var(--neg); color: var(--bg); transform: scale(1.14); } }
+.odds.up { animation: flash-up .75s ease-out; } .odds.down { animation: flash-down .75s ease-out; }
+@keyframes flash-up { 0%, 18% { background: var(--pos); color: var(--bg); transform: scale(1.03); } }
+@keyframes flash-down { 0%, 18% { background: var(--neg); color: var(--bg); transform: scale(1.03); } }
 .fair { text-align: right; color: var(--muted); font-size: .875rem; }
 .edge { position: relative; height: 26px; border-radius: 7px; background: var(--panel2); overflow: hidden; }
 .edge i { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 7px; overflow: hidden;
   background: linear-gradient(90deg, color-mix(in srgb, var(--pos) 18%, transparent), color-mix(in srgb, var(--pos) 55%, transparent));
-  transform-origin: left; animation: grow .8s var(--ease) backwards; animation-delay: calc(var(--i) * 24ms + 220ms); }
+  transform-origin: left; animation: grow .24s var(--ease) backwards; animation-delay: min(60ms, calc(var(--i) * 12ms)); }
 .edge i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%);
-  transform: translateX(-120%); animation: sheen 1.1s ease-out backwards; animation-delay: calc(var(--i) * 24ms + 700ms); }
+  transform: translateX(-120%); animation: sheen .34s ease-out backwards; animation-delay: min(90ms, calc(var(--i) * 12ms)); }
 @keyframes grow { from { transform: scaleX(0); } }
 @keyframes sheen { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
 .edge b { position: relative; display: block; text-align: right; padding: 0 8px; line-height: 26px; font-size: .875rem; font-weight: 700; }
 .row.picked { box-shadow: inset 3px 0 0 var(--pos); }
 /* раскрытие строки: расчет перевеса */
-.detail { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s var(--ease), opacity .25s; opacity: 0; cursor: default; }
+.detail { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .23s var(--ease), opacity .18s; opacity: 0; cursor: default; }
 .detail > div { overflow: hidden; min-height: 0; }
 .row.open .detail { grid-template-rows: 1fr; opacity: 1; }
 .row.open { background: var(--panel2); }
@@ -174,7 +173,7 @@ main > :nth-child(8) { animation-delay: 280ms; } main > :nth-child(n+9) { animat
 .cmp { display: grid; gap: 6px; align-content: start; }
 .cmp div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 3.4rem; gap: 8px; align-items: center; }
 .cmp .t { display: block; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
-.cmp .t i { display: block; height: 100%; width: var(--w); border-radius: 4px; background: var(--accent); transform-origin: left; transition: transform .6s var(--ease) .1s; transform: scaleX(0); }
+.cmp .t i { display: block; height: 100%; width: var(--w); border-radius: 4px; background: var(--accent); transform-origin: left; transition: transform .22s var(--ease) .03s; transform: scaleX(0); }
 .cmp .imp .t i { background: var(--odds); }
 .row.open .cmp .t i { transform: scaleX(1); }
 .cmp b { text-align: right; }
@@ -252,7 +251,7 @@ main > :nth-child(8) { animation-delay: 280ms; } main > :nth-child(n+9) { animat
 @keyframes fade { from { opacity: 0; } }
 .rows.bets, .rows.best { background: var(--panel); } .rows.bets { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .cols.bets, .bet { display: grid; grid-template-columns: minmax(0, 1fr) 4rem 4.5rem 6.5rem; gap: 10px; align-items: center; }
-.bet { padding: 10px 16px; border-top: 1px solid var(--line); transition: background .18s; animation: rowin .4s var(--ease) backwards; } .bet:first-child { border-top: 0; }
+.bet { padding: 10px 16px; border-top: 1px solid var(--line); transition: background .18s; animation: rowin .2s var(--ease) backwards; } .bet:first-child { border-top: 0; }
 .bet:hover { background: var(--panel2); }
 .bet .clv { text-align: right; font-size: .875rem; } .res { text-align: right; } .res b { display: block; font-weight: 700; } .bet.win .res b { color: var(--pos); } .bet.lose .res b { color: var(--neg); }
 .bet.win { box-shadow: inset 3px 0 0 var(--pos); } .bet.lose { box-shadow: inset 3px 0 0 var(--neg); }
@@ -306,15 +305,15 @@ dialog[open] { animation: pop .24s var(--spring); } @keyframes pop { from { opac
 @view-transition { navigation: auto; }
 /* между страницами: старое содержимое уходит вверх, новое поднимается; подложка раздела в меню переезжает */
 ::view-transition-old(main) { animation: vt-out .16s ease-in both; }
-::view-transition-new(main) { animation: vt-in .34s var(--ease) both; }
-::view-transition-group(nav-pill) { animation-duration: .34s; animation-timing-function: var(--spring); }
+::view-transition-new(main) { animation: vt-in .23s var(--ease) both; }
+::view-transition-group(nav-pill) { animation-duration: .24s; animation-timing-function: var(--ease); }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
 /* внутри страницы (фильтр, раскрытие матча): карточки плавно меняют размер и место */
 .vt main, .theme-vt main { view-transition-name: none; }
 .vt .match { view-transition-name: var(--vt); } .vt .top { view-transition-name: top-box; }
 .vt::view-transition-group(*) { overflow: clip; }
-::view-transition-group(*) { animation-duration: .3s; animation-timing-function: var(--ease); }
+::view-transition-group(*) { animation-duration: .22s; animation-timing-function: var(--ease); }
 /* смена темы: новая тема раскрывается кругом от кнопки */
 .theme-vt .pill { view-transition-name: none; }
 .theme-vt::view-transition-old(root), .theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -358,3 +357,99 @@ dialog[open] { animation: pop .24s var(--spring); } @keyframes pop { from { opac
 @media (max-width: 720px) { .stale { margin: 12px 16px 0; } }
 .stale p { flex: 1; } .stale .btn-sm { flex: none; font: inherit; font-weight: 500; color: var(--ink); background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; transition: background .15s var(--ease); }
 .stale .btn-sm:hover { background: var(--panel); } .stale .btn-sm[disabled] { opacity: .6; cursor: progress; }
+
+
+/* ---------- Статусы, управляемое движение и доступное раскрытие ---------- */
+.archive-tag { display:inline-block; padding: 2px 8px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+  color: var(--muted); font-size:.75rem; font-weight:500; vertical-align:1px; }
+.filter-summary { margin: 8px 0 12px; color: var(--muted); font-size: .8125rem; min-height: 1.45em; }
+.filter-summary strong { color:var(--ink); font-weight:600; }
+.row-toggle { padding: 1px 0; text-align: left; font-weight: 500; overflow-wrap: anywhere; max-width: 100%; }
+.row-toggle::after { content: ""; display:inline-block; width:6px; height:6px; margin:0 4px .21em 9px;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); color:var(--muted);
+  transition:transform .19s var(--ease),color .19s; }
+.row-toggle[aria-expanded="true"]::after { transform:translateY(2px) rotate(225deg); color:var(--accent); }
+.row:focus-within { background:var(--panel2); }
+.row.open .row-toggle, .row-toggle:hover { color:var(--accent); }
+.row.open .d-in { animation: detail-reveal .19s var(--ease) both; }
+@keyframes detail-reveal { from { opacity:.45; transform:translateY(-3px); } }
+.stale:not([hidden]) { animation: reveal-status .2s var(--ease) both; }
+@keyframes reveal-status { from { opacity:.55; transform:translateY(-4px); } }
+.seg button, .chips button { position:relative; }
+.chips button[aria-pressed=true]:not([data-only]), .seg button[aria-pressed=true] {
+  box-shadow:0 3px 8px color-mix(in srgb,var(--ink) 10%,transparent);
+}
+@media (hover:hover) and (pointer:fine) {
+  .match:not(.sel):hover, .top:focus-within { box-shadow:0 8px 22px -12px color-mix(in srgb,var(--accent) 26%,transparent); }
+  .tcard, .tile { position:relative; isolation:isolate; }
+  .tcard::before, .tile::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit;
+    background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 66%);
+    opacity:0; transition:opacity .2s var(--ease); }
+  .tcard:hover::before, .tile:hover::before { opacity:1; }
+}
+/* Суммы не сжимаем в одну строку с поиском или заголовком: все четыре банка видны. */
+.bar { flex-wrap:wrap; }
+.bar-right { max-width:100%; min-width:0; flex-wrap:wrap; }
+.bank { min-width:0; overflow-wrap:anywhere; }
+.bank small { white-space:nowrap; }
+.bank > * { min-width:0; }
+.bankroll .tiles, .tcard dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.tgrid { grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); }
+.tile, .tcard, .teams, .teams h3, .rlist a, .runs li, .plain li, .health, .head, .stale p, .report { overflow-wrap:anywhere; }
+@media (min-width:861px) and (max-width:1399px) {
+  .bar { position:relative; row-gap:8px; }
+  .bar-right { gap:8px 14px; }
+  .bar-mid { order:3; flex-basis:100%; justify-content:flex-start; }
+  .bar-mid .search { flex:1; }
+  .filter { top:0; }
+  .bar .clock { display:none; }
+  .bank { display:grid; grid-template-columns:auto auto; column-gap:5px; row-gap:0; }
+  .bank > em { grid-column:2; justify-self:end; }
+}
+@media (max-width:860px) {
+  .bar { position:relative; padding:8px 16px 6px; }
+  .bar-left { padding-right:42px; min-height:36px; }
+  .bar-right { flex:1 0 100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 9px; }
+  .bar-right .tbtn { position:absolute; top:5px; right:12px; width:42px; height:42px; }
+  .bank { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 5px; padding:6px 7px; background:var(--panel);
+    border:1px solid var(--line); border-radius:10px; font-size:.8rem; }
+  .bank b { font-size:.865rem; }
+  .bank small, .bank em { font-size:.73rem; }
+  .bank em { margin-left:auto; }
+  .bank b, .bank em { white-space:nowrap; }
+  .side nav { min-width:0; }
+  .side nav a { min-width:0; font-size:clamp(.6rem,2.85vw,.6875rem); }
+  .side nav a span { max-width:100%; overflow-wrap:anywhere; }
+  .seg, .chips, .filter { max-width:100%; }
+  .bar-mid .search input { font-size:1rem; }
+  .bankroll .tile { padding:12px; }
+  .tile.big b { font-size:clamp(1.25rem,5vw,1.55rem); }
+  .bar-mid .search { min-height:42px; }
+  .m-head { gap:10px; }
+  .more,.chips button,.seg button,.btn.icon { min-height:38px; }
+  .row-toggle { min-height:28px; }
+  .daynav .icon { width:38px; justify-content:center; }
+  .days a { display:inline-grid; place-items:center; min-height:38px; }
+  .match { scroll-margin-top:12px; }
+  html { scroll-padding-top:12px; }
+  body { padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
+}
+@media (max-width:389px) {
+  .bar-right { gap:5px 6px; }
+  .bar, main { padding-left:12px; padding-right:12px; }
+  .bank { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:3px; }
+  .bank small { font-size:.685rem; }
+  .bank em { grid-column:2; margin-left:0; }
+  .bank b, .bank em { justify-self:end; }
+  .m-head { grid-template-columns:minmax(0,1fr); }
+  .m-side { align-items:flex-start; }
+  .row { grid-template-columns:minmax(0,1fr) 3.4rem 4.65rem; column-gap:8px; }
+  .cmp div { grid-template-columns:7.8rem minmax(0,1fr) 3.2rem; }
+  .stale { flex-wrap:wrap; gap:8px; }
+  .stale p { flex: 1 1 calc(100% - 25px); }
+  .stale .btn-sm { margin-left:17px; }
+}
+@media(prefers-reduced-motion:reduce){
+  .row-toggle::after, .row.open .d-in, .tcard::before, .tile::before, .stale:not([hidden]) { animation:none!important; transition:none!important; }
+  .match:hover .crest, .tile:hover, .tcard:hover, .row:hover .odds, .seg button:active, .chips button:active, .btn:hover, .btn:active { transform:none; }
+}

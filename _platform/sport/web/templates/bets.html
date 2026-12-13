@@ -10,17 +10,19 @@
 </li>
 {% endmacro %}
 {% block body %}
-<div class="head"><div><p class="over">Виртуальный банк</p><h1>Ставки</h1></div></div>
+<div class="head"><div><p class="over">Виртуальный банк</p><h1>Ставки</h1></div><nav class="section-jumps" aria-label="Разделы ставок"><a href="#open-bets">Открытые</a><a href="#settled-bets">Рассчитанные</a></nav></div>
 {% if book_rows %}
-<section class="bankroll">
+<section class="bankroll books">
   {% for k in book_rows %}
-  <div class="sec-h"><h2>{{ k.name }}</h2><p>старт {{ k.bank.start|plain }}</p></div>
+  <section class="account" aria-labelledby="account-{{ loop.index }}">
+  <div class="sec-h"><h2 id="account-{{ loop.index }}">{{ k.name }}</h2><p>старт {{ k.bank.start|plain }}</p></div>
   <div class="tiles">
     <div class="tile big"><small>Банк {{ k.short }}</small><b data-count="{{ k.balance|int }}">{{ k.balance|plain }}</b><span class="{{ 'pos' if k.bank.settled_profit > 0 else ('neg' if k.bank.settled_profit < 0 else '') }}">{{ k.bank.settled_profit|money }} к старту</span></div>
     <div class="tile"><small>Свободно</small><b data-count="{{ k.bank.available|int }}">{{ k.bank.available|plain }}</b><span>в игре {{ k.bank.open_stakes|plain }}</span></div>
     <div class="tile"><small>ROI</small><b class="{{ 'pos' if k.roi and k.roi > 0 else ('neg' if k.roi and k.roi < 0 else '') }}">{{ k.roi|pct }}</b><span>рассчитано {{ k.n }}</span></div>
     <div class="tile"><small>Выигрышей</small><b>{{ "%.0f"|format(k.w / k.n * 100) ~ "%" if k.n else "—" }}</b><span>обгон закрытия {{ k.clv|pct }}</span></div>
   </div>
+  </section>
   {% endfor %}
   {% if old_bank %}<p class="meta">Старый банк до 16.11 (тактики T1–T4): {{ old_bank.balance|plain }}, {{ old_bank.settled_profit|money }} к старту.</p>{% endif %}
 </section>
@@ -51,11 +53,11 @@
 </section>
 {% endif %}
 
-<div class="sec-h"><h2>Открытые</h2><p>Ждут окончания матча и утреннего расчета</p></div>
+<div class="sec-h" id="open-bets" tabindex="-1"><h2>Открытые</h2><p>Ждут окончания матча и утреннего расчета</p></div>
 {% if open %}<ul class="rows bets">{% for b in open %}{{ bet(b) }}{% endfor %}</ul>
 {% else %}<div class="empty small"><p>Открытых ставок нет. Новые появляются после снимка Б, за 8–40 минут до начала матча.</p></div>{% endif %}
 
-<div class="sec-h"><h2>Рассчитанные</h2>
+<div class="sec-h" id="settled-bets" tabindex="-1"><h2>Рассчитанные</h2>
   {% if done %}<div class="chips" id="resfilter" role="group" aria-label="Исход">
     <button type="button" data-res="" aria-pressed="true">Все</button><button type="button" data-res="win">Выигрыши</button><button type="button" data-res="lose">Проигрыши</button><button type="button" data-res="push">Возвраты</button>
   </div>{% endif %}

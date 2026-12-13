@@ -1,0 +1,91 @@
+/* Подключается после style.css и arena.css. События и состояние остаются в app.js. */
+:root {
+  --flow-into: cubic-bezier(.2, .75, .25, 1);
+  --flow-move: cubic-bezier(.25, .6, .25, 1);
+}
+
+/* Не запускаем каскад при каждом поиске или возврате к разделу. Числа не мигают. */
+main > *, main .row, main .bet, .edge i, .edge i::after, .odds.up, .odds.down,
+.track .next i, .track .fresh i, .match[data-state] .kick span::before {
+  animation: none;
+}
+.odds, .cmp .t i { transition: none; }
+.row.open .d-in { animation: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Между разделами перемещается только содержимое. Не трогаем смену темы. */
+  ::view-transition-old(main) { animation: flow-leave 150ms ease-out both; }
+  ::view-transition-new(main) { animation: flow-enter 200ms var(--flow-into) both; }
+  ::view-transition-group(main), ::view-transition-group(nav-pill) {
+    animation-duration: 200ms;
+    animation-timing-function: var(--flow-move);
+  }
+  @keyframes flow-leave { to { opacity: 0; transform: translateY(-3px); } }
+  @keyframes flow-enter { from { opacity: 0; transform: translateY(6px); } }
+
+  /* Фильтр: кадрируем, а не растягиваем текст в меняющихся карточках. */
+  .vt::view-transition-group(*) {
+    animation-duration: 200ms;
+    animation-timing-function: var(--flow-move);
+  }
+  .vt::view-transition-old(*), .vt::view-transition-new(*) {
+    height: 100%;
+    object-fit: none;
+    object-position: left top;
+  }
+  /* Снимки карточек рисуются над корнем. Оставляем закреплённые панели выше них
+     и не отделяем подложку от текста вкладки, пока раздел не меняется. */
+  :root:not(.theme-vt) .side { view-transition-name: flow-nav; }
+  .vt .side .pill { view-transition-name: none; }
+  .vt .bar { view-transition-name: flow-bar; }
+  .vt #filter { view-transition-name: flow-filter; }
+  ::view-transition-group(flow-nav) { z-index: 4; }
+  ::view-transition-group(nav-pill) { z-index: 6; }
+  .vt::view-transition-group(flow-bar) { z-index: 3; overflow: visible; }
+  .vt::view-transition-group(flow-filter) { z-index: 2; overflow: visible; }
+  @media (max-width: 860px) {
+    /* В мобильной шапке нижнее меню фиксировано отдельно от логотипа. */
+    :root:not(.theme-vt) .side { view-transition-name: none; }
+    :root:not(.theme-vt) .side nav { view-transition-name: flow-rail; }
+    ::view-transition-group(flow-rail) { z-index: 5; }
+  }
+  /* Не накладываем смену цвета кнопки на переход между снимками страницы. */
+  .vt :is(#filter, #resfilter) button { transition: none; }
+
+  /* При раскрытии сначала появляется место, при сворачивании первым гаснет текст.
+     Обе фазы можно прервать и развернуть повторным нажатием. */
+  .row .detail {
+    transition: grid-template-rows 180ms var(--flow-move), opacity 120ms ease-out;
+  }
+  .row.open .detail {
+    transition: grid-template-rows 210ms var(--flow-into), opacity 150ms ease-out 30ms;
+  }
+  .row .row-toggle::after {
+    transition: transform 190ms var(--flow-move), color 150ms ease-out;
+  }
+
+  /* Нативные окна: Esc, возврат фокуса и прокрутку по-прежнему ведёт браузер.
+     Где нет дискретных переходов, оставляем исходное открытие без задержки. */
+  @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+    dialog[open], dialog::backdrop { animation: none; }
+    dialog, dialog::backdrop {
+      opacity: 0;
+      transition: opacity 150ms ease-out, transform 150ms var(--flow-move),
+                  display 150ms allow-discrete, overlay 150ms allow-discrete;
+    }
+    dialog { transform: translateY(5px); }
+    dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }
+    dialog[open], dialog[open]::backdrop { opacity: 1; transition-duration: 190ms; }
+    dialog[open] { transform: none; }
+    @starting-style {
+      dialog[open], dialog[open]::backdrop { opacity: 0; }
+      dialog[open] { transform: translateY(7px); }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*),
+  dialog::backdrop { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,65 @@
+/* Night Broadcast · локальный слой палитры. Для возврата к базовым цветам
+   достаточно убрать подключение palette-night.css из base.html. */
+:root:not([data-theme=light]) {
+  --bg:#0b1020; --screen:#0b1020; --panel:#151c2d; --panel2:#1e2940;
+  --line:#2b3952; --ink:#f2f5ff; --muted:#a4b1ca;
+  --accent:#6688ff; --field:#6688ff; --odds:#b5ccf7;
+  --pos:#8bcbad; --neg:#ff9391;
+}
+:root[data-theme=light] { --accent:#2f51bd; --field:#91a9ff; }
+.arena-hero {
+  background-image:linear-gradient(112deg,#172242 1%,#131d33 40%,#1d2951 85%,#1d2c54);
+  border-color:color-mix(in srgb,var(--accent) 27%,var(--line));
+}
+.arena-hero .arena-pitch {
+  background-image:url("playbook-night.svg");
+  --arena-light:rgb(102 136 255 / .095);
+}
+:root[data-theme=light] .arena-pitch { --arena-light:rgb(102 136 255 / .14); }
+.arena-pitch::before {
+  background:
+    linear-gradient(90deg, transparent 56%, rgb(102 136 255 / .29) 84%, transparent) top / 100% 1px no-repeat,
+    radial-gradient(ellipse 29% 78% at 86% 0%, var(--arena-light), transparent),
+    linear-gradient(170deg, transparent 62%, rgb(4 13 18 / .44));
+}
+
+/* Day Broadcast · дневной стадион и контрастные подписи. */
+:root[data-theme=light] {
+  --bg:#eef3fb; --screen:#eef3fb; --panel:#fff; --panel2:#f3f7ff;
+  --line:#d5e0f0; --ink:#14243f; --muted:#4b617e;
+  --accent:#2f51bd; --field:#264fc9; --odds:#193e75;
+}
+:root[data-theme=light] .arena-hero {
+  color:var(--ink);
+  background:linear-gradient(112deg,#fff 1%,#f3f7ff 43%,#e1ebff 86%,#deebff);
+  border-color:#c5d6ef;
+  box-shadow:0 6px 25px rgb(23 65 124 / .045);
+}
+:root[data-theme=light] .arena-hero::before {
+  background:repeating-linear-gradient(117deg,transparent 0 29px,rgb(49 94 161 / .032) 29px 30px);
+}
+:root[data-theme=light] .arena-hero .arena-pitch {
+  background-image:url("playbook-day.svg");
+  opacity:.91;
+}
+:root[data-theme=light] .arena-pitch::before { background:none; }
+:root[data-theme=light] .arena-hero :is(h1,.strip dd) { color:#102445; }
+:root[data-theme=light] .arena-hero :is(.over,.over .demo-tag,.strip dt,.strip small) { color:#435c7d; }
+:root[data-theme=light] .arena-hero .over span+span::before { color:#7389a8; }
+:root[data-theme=light] .arena-hero .strip div+div { border-color:#c8d8ee; }
+:root[data-theme=light] .daynav .btn {
+  color:#2349ac; background:rgb(255 255 255 / .92); border-color:#bfd2ee;
+  box-shadow:0 2px 6px rgb(26 64 128 / .06);
+}
+:root[data-theme=light] .daynav .btn:is(:hover,:focus-visible) {
+  color:#183ca5; background:#e2edff; border-color:#7698da;
+}
+:root[data-theme=light] .arena-toolbar :is(.seg,.chips,.search) {
+  background:rgb(255 255 255 / .96);
+}
+:root[data-theme=light] .arena-toolbar button[aria-pressed=true] {
+  color:#2248b7; background:#e4edff;
+}
+@media (max-width:900px) {
+  :root[data-theme=light] .arena-hero .arena-pitch { opacity:.79; }
+}

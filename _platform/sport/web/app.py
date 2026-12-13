@@ -55,6 +55,31 @@ def page(request, name, **ctx):
 
 def _dur(m): return f"{m} мин" if m < 60 else f"{m // 60} ч {m % 60} мин"
 
+def archive_example(days, today):
+    """Offer one actual archived match only when today's card list is empty."""
+    fallback = None
+    for day in reversed(days[-14:]):
+        if day >= today:
+            continue
+        plan, _ = store.load_day(day)
+        for match in (plan or {}).get("matches") or []:
+            title = str(match.get("match") or "").strip()
+            parts = title.split(" – ", 1)
+            if len(parts) != 2 or not all(parts):
+                continue
+            number = str(match.get("n", ""))
+            card = dict(day=day, match_id="m" + number if number.isascii() and number.isdigit() else "",
+                        time=match.get("time", ""), match=title,
+                        home=parts[0], away=parts[1], league=match.get("league", ""),
+                        has_analysis=False)
+            if fallback is None:
+                fallback = card
+            if match.get("n") is not None:
+                _, latest, _ = view.latest_eval(day, match["n"])
+                if any(r.get("ev", 0) > 0 for r in (latest or {}).get("rows", [])):
+                    return dict(card, has_analysis=True)
+    return fallback
+
 @app.get("/", response_class=HTMLResponse)
 def now(request: Request, day: str = "", min_: str = Query("0", alias="min"), grp: str = ""):
     n = now_msk(); today = n.strftime("%Y-%m-%d")
@@ -72,7 +97,8 @@ def now(request: Request, day: str = "", min_: str = Query("0", alias="min"), gr
                    text="вот-вот" if nxt["wait"] == 0 else "через " + _dur(nxt["wait"]))
     days = store.list_days(); i = days.index(day) if day in days else -1
     s = view.summary(v)
-    return page(request, "now.html", day=day, today=today, plan=v["plan"], matches=matches, top=top, min=int(min_ev * 100), grp=grp, groups=GROUP_SHORT,
+    recent_archive = archive_example(days, today) if day == today and not matches else None
+    return page(request, "now.html", recent_archive=recent_archive, day=day, today=today, plan=v["plan"], matches=matches, top=top, min=int(min_ev * 100), grp=grp, groups=GROUP_SHORT,
                 weekday=WEEKDAYS[datetime.date.fromisoformat(day).weekday()], prev_day=days[i - 1] if i > 0 else None,
                 next_day=days[i + 1] if 0 <= i < len(days) - 1 else None, snaps_done=s["snaps_done"], bets_today=s["bets"], nxt=nxt,
                 value_count=len(view.value_rows(v)) if day == today else 0, days=days[-7:][::-1])

@@ -43,7 +43,7 @@
 </div>
 
 <div class="sec-h"><h2>Группы рынков</h2><p>Без контрольных ставок</p></div>
-<div class="scroll"><table class="data">
+<div class="scroll" tabindex="0" role="region" aria-label="Группы рынков"><table class="data">
 <thead><tr><th>Группа</th><th>Ставок</th><th>Прибыль на 1000</th><th>ROI</th><th>Обгон закрытия</th></tr></thead>
 <tbody>
 {% for s in groups %}
@@ -55,7 +55,7 @@
 
 {% if cal %}
 <div class="sec-h"><h2>Качество прогнозов (калибровка)</h2><p>Ожидаемые исходы по модели против факта (на малых выборках выводы не делают)</p></div>
-<div class="scroll"><table class="data">
+<div class="scroll" tabindex="0" role="region" aria-label="Проверка калибровки"><table class="data">
 <thead><tr><th>Выборка</th><th>Спорт</th><th>Матчей</th><th>Ожидалось В/Возвр/П</th><th>Факт В/Возвр/П</th><th>Ср. шанс → факт</th></tr></thead>
 <tbody>
 {% for c in cal %}

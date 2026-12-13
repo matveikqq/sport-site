@@ -3,14 +3,23 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  const reduced = () => motionPreference.matches;
+  const effects = new WeakMap();
+  function reveal(node) {
+    if (!node || reduced() || !node.animate) return;
+    effects.get(node)?.cancel();
+    const a = node.animate([{ opacity: .48, transform: "translateY(3px)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration: 180, easing: "cubic-bezier(.22,.74,.28,1)" });
+    effects.set(node, a);
+  }
   const mem = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
   const MINS = [0, 2, 4, 6, 10], GROUPS = ["", "main", "line", "half", "exotic"], SHOWN = 8;
   const state = { min: 0, grp: "", q: "", only: false };
-  const baseTitle = document.title;
+  let baseTitle = document.title;
   let vtCount = 0, lastOk = Date.now();
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -19,8 +28,8 @@
 
   // ---------- плавные изменения внутри страницы ----------
   // Карточки матчей получают имена только на время перехода, поэтому меняют размер и место плавно.
-  function smooth(fn) {
-    if (reduced || !document.startViewTransition) { fn(); return; }
+  function smooth(fn, fallback) {
+    if (reduced() || !document.startViewTransition) { fn(); if (fallback) reveal(fallback); return; }
     vtCount++; root.classList.add("vt");
     const done = () => { if (--vtCount <= 0) { vtCount = 0; root.classList.remove("vt"); } };
     try {
@@ -39,7 +48,7 @@
   function toggleTheme(origin) {
     const next = isDark() ? "light" : "dark";
     const apply = () => { root.dataset.theme = next; try { localStorage.setItem("theme", next); } catch (e) {} syncThemeColor(); };
-    if (reduced || !document.startViewTransition) { apply(); return; }
+    if (reduced() || !document.startViewTransition) { apply(); return; }
     const btn = origin && origin.getBoundingClientRect ? origin : $$('[data-act="theme"]').find(b => b.offsetParent);
     const r = btn ? btn.getBoundingClientRect() : null;
     const x = r && r.width ? r.left + r.width / 2 : innerWidth - 36, y = r && r.width ? r.top + r.height / 2 : 26;
@@ -49,7 +58,7 @@
     try {
       const t = document.startViewTransition(apply);
       t.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`] },
-        { duration: 560, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
+        { duration: 320, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
       t.finished.then(done, done);
     } catch (e) { done(); apply(); }
   }
@@ -63,7 +72,7 @@
     return min > -115 ? "идет" : "завершен";
   }
   function setText(node, t) { if (node.textContent !== t) node.textContent = t; }
-  const STALE_MIN = 20;                                   // единый порог с view.py: 20 минут тишины (2 цикла по 10 мин) — задержка
+  const STALE_MIN = 20; // совпадает с текущим порогом сервиса
   const fmtHour = new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Moscow", hour: "2-digit", hourCycle: "h23" });
   const fmtStamp = new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Moscow", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   // Страница — сохраненная копия. Проверяем свежесть по времени последней проверки (heartbeat), с запасом на built.
@@ -74,14 +83,10 @@
     if (box.hidden === stale) box.hidden = !stale;
     if (!stale) return;
     box.classList.toggle("night", quiet);
-    setText($("b", box), "Проверка была " + fmtStamp.format(stamp).replace(",", " в") + ".");
+    setText($("b", box), "Последняя отметка запуска: " + fmtStamp.format(stamp).replace(",", " в") + " МСК.");
     setText($("span", box), quiet
-      ? "Тихий час до 10:00 МСК. Начавшиеся матчи скрыты из выгодных."
-      : "Автосборщик давно не присылал обновления. Начавшиеся матчи скрыты из выгодных.");
-    const live = $(".bar .live");
-    if (live && !quiet && !live.classList.contains("live-stale")) {
-      live.className = "live live-stale"; setText($("span", live), "Нет связи с " + fmtClock.format(stamp).slice(0, 5));
-    }
+      ? "Сейчас тихий час. Отметка запуска не заменяет время снимков."
+      : ($(".archive-tag") ? "Показаны архивные значения." : "Недавней отметки запуска нет. Проверь снимки в разделе «Состояние»."));
   }
   let startedSig = "";
   function tickTime() {
@@ -125,8 +130,8 @@
         if (!isFinite(prev) || prev === to) return;
         from = prev;
       }
-      if (reduced || to === from) return;
-      const t0 = performance.now(), ms = 750;
+      if (reduced() || to === from) return;
+      const t0 = performance.now(), ms = 270;
       const step = t => {
         const k = Math.min((t - t0) / ms, 1);
         node.textContent = fmtInt(from + (to - from) * (1 - Math.pow(1 - k, 3)));
@@ -158,27 +163,37 @@
     const only = $("[data-only]", f); if (only) only.setAttribute("aria-pressed", String(state.only));
     const reset = $("[data-reset]", f); if (reset) reset.hidden = !(state.min || state.grp || state.only || state.q);
     const q = state.q.trim().toLowerCase();
-    let topN = 0, valueN = 0, anyMatch = false;
+    let topN = 0, valueN = 0, anyMatch = false, matchN = 0, marketN = 0;
     $$(".top .row").forEach(li => { const v = passes(li, "", q) && !li.classList.contains("gone"); li.hidden = !v; if (v) topN++; });
     const top = $(".top"); if (top) top.hidden = !topN;
     $$(".match").forEach(m => {
       const rows = $$(".row", m), title = m.dataset.match || ""; let n = 0;
       rows.forEach(li => { const v = passes(li, title, q); if (v) n++; li.hidden = !v || (!m.classList.contains("open") && n > SHOWN); });
       const more = $(".more", m), none = $(".none", m);
-      if (more) { more.hidden = n <= SHOWN; more.textContent = m.classList.contains("open") ? "Свернуть" : "Показать еще " + (n - SHOWN); }
+      if (more) {
+        more.hidden = n <= SHOWN;
+        more.setAttribute("aria-expanded", String(m.classList.contains("open")));
+        more.textContent = m.classList.contains("open") ? "Свернуть" : "Показать еще " + (n - SHOWN);
+      }
       if (none && rows.length) none.hidden = n > 0;
       m.hidden = !!q && n === 0 && !title.toLowerCase().includes(q);
       if (m.hidden) m.classList.remove("sel");
-      else anyMatch = true;
+      else { anyMatch = true; if (n) { matchN++; marketN += n; } }
       if (!m.classList.contains("started")) valueN += n;
     });
     const nm = $("#nomatch"); if (nm) nm.hidden = anyMatch || !q;
+    const summary = $("#filter-summary");
+    if (summary) {
+      const text = marketN ? "Матчей с результатами: " + matchN + " · Рынков: " + marketN
+        : "Под фильтр не попало ни одного рынка.";
+      if (summary.textContent !== text) { setText(summary, text); reveal(summary); }
+    }
     mem.set("filter", { min: state.min, grp: state.grp, only: state.only });
-    document.title = (valueN ? "(" + valueN + ") " : "") + baseTitle;     // во вкладке видно, сколько сейчас выгодных рынков
+    document.title = (valueN && !$(".archive-tag") ? "(" + valueN + ") " : "") + baseTitle;     // во вкладке видно, сколько сейчас выгодных рынков
   }
-  function setFilter(patch) { Object.assign(state, patch); smooth(applyFilter); }
+  function setFilter(patch) { Object.assign(state, patch); smooth(applyFilter, $(".top:not([hidden])") || $(".match:not([hidden])")); }
   function resetFilters() { const q = $("#q"); if (q) q.value = ""; setFilter({ min: 0, grp: "", only: false, q: "" }); }
-  function toggleMatch(m) { if (m) smooth(() => { m.classList.toggle("open"); applyFilter(); }); }
+  function toggleMatch(m) { if (m) smooth(() => { m.classList.toggle("open"); applyFilter(); }, m); }
 
   // ---------- раскрытие строки: откуда берется перевес ----------
   function buildDetail(li) {
@@ -194,7 +209,7 @@
     const b = t => el("b", "", t), money = Math.round(ev * 1000);
     const txt = el("div");
     txt.append(par("Winline платит ", b(odds.toFixed(2)), ", справедливая цена ", b(fair.toFixed(2)), "."),
-               par("Ставка 1000 в среднем дает ", b((money > 0 ? "+" : "") + money), "."));
+               par("Оценка модели на 1 000 виртуальных единиц: ", b((money > 0 ? "+" : "") + money), ". Это не гарантия результата."));
     if (d.prev && +d.prev !== odds) txt.append(par("На прошлом снимке было ", b((+d.prev).toFixed(2)), odds > +d.prev ? ": цена выросла." : ": цена упала."));
     txt.append(d.tact ? par("Проходит пороги тактик: ", b(d.tact.split(",").join(", ")), ".") : par("Пороги тактик не пройдены."));
     inner.append(cmp, txt); box.append(inner); wrap.append(box);
@@ -203,7 +218,27 @@
   function toggleRow(li, instant) {
     let dt = $(".detail", li);
     if (!dt) { dt = buildDetail(li); li.append(dt); if (!instant) dt.getBoundingClientRect(); }   // расчет раскладки, чтобы раскрытие было плавным
-    li.classList.toggle("open");
+    const open = li.classList.toggle("open"), toggle = $(".row-toggle", li);
+    if (toggle) {
+      dt.id = toggle.id + "-detail";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-controls", dt.id);
+    }
+    dt.setAttribute("aria-hidden", String(!open));
+    dt.toggleAttribute("inert", !open);
+  }
+  // Нативная кнопка оставляет ссылку на матч независимой и работает по Enter/пробелу.
+  function bindRows() {
+    $$(".row[data-p]").forEach((li, index) => {
+      const label = $(".label > b", li);
+      if (!label || $(".row-toggle", label)) return;
+      const button = el("button", "row-toggle", label.textContent);
+      button.id = "market-toggle-" + index;
+      button.type = "button";
+      button.setAttribute("aria-expanded", "false");
+      button.onclick = () => toggleRow(li);
+      label.replaceChildren(button);
+    });
   }
   const rowId = li => {
     const m = li.closest(".match"), from = $(".from", li);
@@ -217,7 +252,7 @@
     const sel = Math.max(0, Math.min(ms.length - 1, i));
     $$(".match.sel").forEach(m => m.classList.remove("sel"));
     ms[sel].classList.add("sel");
-    if (!quiet) ms[sel].scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+    if (!quiet) ms[sel].scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
   }
   const selected = () => $(".match.sel");
 
@@ -230,7 +265,7 @@
     const close = () => { if (gone) return; gone = true; t.classList.add("out"); setTimeout(() => t.remove(), 320); };
     t.onclick = () => {
       const m = targetId && document.getElementById(targetId);
-      if (m) { m.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" }); select(matches().indexOf(m), true); }
+      if (m) { m.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" }); select(matches().indexOf(m), true); }
       close();
     };
     box.append(t);
@@ -311,29 +346,59 @@
     });
     return changed;
   }
+  // Обновляются все виртуальные банки, включая добавленные и исчезнувшие.
+  // Сравниваем исходные числа, а не промежуточный текст анимированного счетчика.
+  function updateHeader(doc) {
+    const key = bar => $$(".bank", bar).map(a => {
+      const balance = $("[data-count]", a);
+      return [balance?.dataset.countKey, balance?.dataset.count, $("small", a)?.textContent,
+              $("em", a)?.textContent, a.getAttribute("title"), a.getAttribute("href")];
+    });
+    let changes = 0;
+    const a = $(".bar-right"), b = $(".bar-right", doc);
+    if (a && b && JSON.stringify(key(a)) !== JSON.stringify(key(b))) {
+      const focus = document.activeElement;
+      const focused = a.contains(focus) ? $("[data-count]", focus)?.dataset.countKey : null;
+      const focusTheme = focus?.matches(".tbtn");
+      $$(".bank", a).forEach(item => item.remove());
+      a.prepend(...$$(".bank", b));
+      if (focused && !focusTheme) {
+        const match = $$("[data-count-key]", a).find(x => x.dataset.countKey === focused);
+        (match?.closest(".bank") || $(".bank", a))?.focus({ preventScroll: true });
+      }
+      changes++;
+    }
+    const live = $(".bar .live"), next = $(".bar .live", doc);
+    if (live && next) live.replaceWith(next);
+    return changes;
+  }
+  let refreshing = false;
   async function refresh(manual) {
-    if (!manual && (document.hidden || $("dialog[open]"))) return;
+    if (refreshing || (!manual && (document.hidden || $("dialog[open]")))) return;
+    refreshing = true;
     const r = ring(); if (r) { r.classList.remove("run"); r.classList.add("busy"); }
     try {
-      const res = await fetch(location.href, { cache: "no-store" });
+      const res = await fetch(location.href, { cache: "no-store", signal: window.AbortSignal?.timeout?.(20000) });
       if (!res.ok) throw new Error(String(res.status));
       const doc = new DOMParser().parseFromString(await res.text(), "text/html"), fresh = $("#main", doc);
       if (!fresh) throw new Error("no main");
       let changed = 0;
-      if (doc.body.dataset.built !== document.body.dataset.built) {
+      if (doc.body.dataset.built !== document.body.dataset.built || doc.body.dataset.hb !== document.body.dataset.hb) {
         const before = capture(), y = scrollY, open = $$(".match.open").map(m => m.id), openRows = $$(".row.open").map(rowId),
               s = selected() && selected().id, q = $("#q") && $("#q").value;
         document.body.classList.add("no-anim");
         $("#main").replaceChildren(...fresh.childNodes);
-        [".live", ".bank"].forEach(c => { const a = $(".bar " + c), b = $(".bar " + c, doc); if (a && b) a.replaceWith(b); });
+        changed += updateHeader(doc);
+        baseTitle = doc.title;
         document.body.dataset.built = doc.body.dataset.built;
+        document.body.dataset.hb = doc.body.dataset.hb || "";
         open.forEach(id => { const m = document.getElementById(id); if (m) m.classList.add("open"); });
         if (s && document.getElementById(s)) document.getElementById(s).classList.add("sel");
         if (q && $("#q")) $("#q").value = q;
         bind();
         $$(".row").forEach(li => { if (openRows.includes(rowId(li))) toggleRow(li, true); });
         scrollTo({ top: y, behavior: "instant" });
-        changed = diff(before);
+        changed += diff(before);
         countUp(true);
       }
       lastOk = Date.now(); ringRestart();
@@ -341,13 +406,13 @@
       const old = $("#stale") && !$("#stale").hidden;
       if (manual) {
         ringFlash("ok");
-        if (old) toast("Mac еще не прислал новые данные. Если он только что открыт, они придут в течение пары минут, страница подхватит их сама", null, "bad", 5000);
-        else toast(changed ? "Данные обновлены" : "Данные свежие, изменений нет", null, "good", 2600);
+        if (old) toast("Свежей отметки запуска пока нет. Время снимков можно проверить отдельно.", null, "bad", 4500);
+        else toast(changed ? "Данные обновлены" : "Версия страницы проверена, изменений нет", null, "good", 2600);
       }
     } catch (e) {
       ringRestart(); ringFlash("fail");
-      if (manual) toast("Не удалось обновить: нет связи с сайтом", null, "bad", 4000);
-    }
+      if (manual) toast("Не удалось получить новую версию страницы. Показаны прежние данные.", null, "bad", 4000);
+    } finally { refreshing = false; }
   }
 
   // ---------- кривая банка: значение под курсором ----------
@@ -372,8 +437,30 @@
 
   // ---------- привязка к странице (повторяется после автообновления) ----------
   function bind() {
+    bindRows();
+    // Совместимость с более ранними статическими выгрузками без пометки «Архив».
+    const day = $(".head[data-day]")?.dataset.day || $(".days [aria-current]")?.dataset.dayLink ||
+      location.pathname.match(/[/]day[/](\d{4}-\d{2}-\d{2})/)?.[1];
+    if (day && day < (document.body.dataset.built || "").slice(0, 10)) {
+      const over = $(".head .over");
+      if (over && !$(".archive-tag", over)) over.append(" · ", el("span", "archive-tag", "Архив"));
+      if ($("#top-h") && !$(".arena-board")) {
+        setText($("#top-h"), "Снимки за " + day.slice(8) + "." + day.slice(5, 7));
+        const subtitle = $(".top .sec-h p");
+        if (subtitle) setText(subtitle, "Исторические значения по последнему снимку каждого матча.");
+      }
+      baseTitle = "Архив · " + day.split("-").reverse().join(".") + " — dreamwinwin";
+      document.title = baseTitle;
+    }
     const f = $("#filter");
     if (f) {
+      if (!$("#filter-summary")) {
+        const summary = el("p", "filter-summary");
+        summary.id = "filter-summary";
+        summary.setAttribute("role", "status");
+        summary.setAttribute("aria-atomic", "true");
+        f.after(summary);
+      }
       f.onsubmit = e => e.preventDefault();
       $$("button[data-min]", f).forEach(b => { b.onclick = () => setFilter({ min: +b.dataset.min }); });
       $$("button[data-grp]", f).forEach(b => { b.onclick = () => setFilter({ grp: b.dataset.grp }); });
@@ -389,7 +476,7 @@
     if (rf) $$("button", rf).forEach(b => { b.onclick = () => smooth(() => {
       $$("button", rf).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
       $$("#done .bet").forEach(li => { li.hidden = !!b.dataset.res && li.dataset.res !== b.dataset.res; });
-    }); });
+    }, $("#done")); });
     $$("[data-act]").forEach(b => { b.onclick = () => ({ theme: () => toggleTheme(b), keys: () => $("#keys").showModal(), palette: openPal, refresh: () => refresh(true) })[b.dataset.act](); });
     bindCurve(); applyFilter(); tickTime();
   }
@@ -417,6 +504,7 @@
       return;
     }
     if (typing || $("dialog[open]")) return;
+    if (e.key === "Enter" && e.target.closest("button, a[href], summary")) return;
     // у части клавиатур и эмуляторов e.code пустой: тогда берем символ
     const FALLBACK = { "]": "BracketRight", "[": "BracketLeft", "/": "Slash", "?": "Slash" };
     const code = e.code || FALLBACK[e.key] || (/^[0-9]$/.test(e.key) ? "Digit" + e.key : /^[a-z]$/i.test(e.key) ? "Key" + e.key.toUpperCase() : e.key);

@@ -3,5 +3,5 @@
 {% block title %}Отчет{% endblock %}
 {% block body %}
 <p class="back"><a class="btn ghost" href="/reports">{{ icon("left") }} Все отчеты</a></p>
-<article class="report">{{ body|safe }}</article>
+<article class="report">{{ body|replace('<div class="scroll">', '<div class="scroll" tabindex="0" role="region" aria-label="Таблица отчета">')|safe }}</article>
 {% endblock %}
