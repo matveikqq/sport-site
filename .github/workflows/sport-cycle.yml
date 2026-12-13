@@ -56,7 +56,7 @@ jobs:
           SHIFT_FAILED=0
           declare -A FAILS=(
             [git_sync]=0 [wake]=0 [morning]=0 [night_nba]=0
-            [tick]=0 [closing]=0 [settle]=0 [export_web]=0 [export_bot]=0 [git_push]=0
+            [tick]=0 [closing]=0 [settle]=0 [export_web]=0 [export_bot]=0 [git_save]=0 [git_push]=0
           )
 
           tg_note() {
@@ -94,6 +94,57 @@ jobs:
             fi
           }
 
+          # После сбоя экспорта сначала завершаем ту же публикацию БЕЗ повторного
+          # вызова сборщика. Не делаем pull с незаписанными данными и не отправляем
+          # в main частично собранные файлы сайта/бота.
+          pending_export=0
+          pending_push=0
+
+          save_pair() {
+            local out="$1"
+            [ -s "$out/index.html" ] && [ -s "$out/_bot/screens.json" ] || return 1
+            cp -R "$out"/. . || return 1
+            git add -A -- _data _bot/screens.json .nojekyll index.html bets day reports static status tactics ':!*.tmp' || return 1
+            if ! git diff --cached --quiet; then
+              git commit -m "auto: $(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M MSK')" || return 1
+              pending_push=1
+            fi
+          }
+
+          export_pair() {
+            local out rc=0
+            out=$(mktemp -d "$RUNNER_TEMP/sport-views.XXXXXXXX") || return 1
+            run_stage export_web 1 python -W ignore -m sport.web.export "$out" --base /sport-site &&
+              run_stage export_bot 1 python -W ignore -m sport.bot.export_screens "$out/_bot/screens.json" &&
+              run_stage git_save 1 save_pair "$out" || rc=$?
+            case "$out" in
+              "$RUNNER_TEMP"/sport-views.????????) rm -rf -- "$out" || echo "::warning::Не удалось очистить временный экспорт" ;;
+            esac
+            if (( rc != 0 )); then return "$rc"; fi
+            pending_export=0
+          }
+
+          sync_pending() {
+            local before
+            if (( pending_export )); then
+              export_pair || return 1
+            fi
+            before=$(git rev-parse HEAD) || return 1
+            if ! run_stage git_sync 1 git pull --rebase origin main; then
+              git rebase --abort 2>/dev/null || true
+              return 1
+            fi
+            if (( pending_push )); then
+              # За время сборки могли измениться шаблоны, код или данные.
+              if ! git diff --quiet "$before" HEAD -- _platform _data; then
+                pending_export=1
+                export_pair || return 1
+              fi
+              run_stage git_push 1 git push origin main || return 1
+              pending_push=0
+            fi
+          }
+
           # Пара проходов за 10 минут. На втором снимаем только В, без ставок и расчёта.
           for i in $(seq 1 60); do
             if (( i % 2 == 1 )); then
@@ -108,12 +159,8 @@ jobs:
             now_msk=$(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M:%S')
             echo "=== Pass $i/60 | MSK: $now_msk (hour=$hh) ==="
 
-            # Синхронизируем ветку перед тиком; при конфликте не перезаписываем принудительно
             sync_ok=1
-            if ! run_stage git_sync 1 git pull --rebase origin main; then
-              git rebase --abort 2>/dev/null || true
-              sync_ok=0
-            fi
+            sync_pending || sync_ok=0
 
             did_work=0
             if (( i % 2 == 0 )); then
@@ -157,27 +204,8 @@ jobs:
             fi
 
             if [ "$did_work" -eq 1 ]; then
-              export_ok=1
-              run_stage export_web 1 python -W ignore -m sport.web.export . --base /sport-site || export_ok=0
-              run_stage export_bot 1 python -W ignore -m sport.bot.export_screens _bot/screens.json || export_ok=0
-
-              if [ "$export_ok" -eq 1 ] && [ "$sync_ok" -eq 1 ]; then
-                git add -A
-                if [ -n "$(git status --porcelain)" ]; then
-                  git commit -m "auto: $(TZ=Europe/Moscow date '+%Y-%m-%d %H:%M MSK')"
-                  if run_stage git_sync 1 git pull --rebase origin main; then
-                    run_stage git_push 1 git push origin main || true
-                  else
-                    git rebase --abort 2>/dev/null || true
-                  fi
-                else
-                  echo "No changes to commit"
-                fi
-              elif [ "$export_ok" -eq 0 ]; then
-                echo "::error::Экспорт не прошел — публикация этого тика пропущена"
-              fi
-            else
-              echo "No work this pass ($hh MSK), skipping export/push"
+              pending_export=1
+              sync_pending || echo "::warning::Публикация отложена до повторной попытки"
             fi
 
             if [ "$i" -lt 60 ]; then
@@ -189,6 +217,10 @@ jobs:
             fi
           done
 
+          # У последнего прохода нет следующего тика: одна попытка перед выходом.
+          if (( pending_export || pending_push )); then
+            sync_pending || { echo "::error::Смена завершена с неопубликованными данными"; exit 1; }
+          fi
           if [ "$SHIFT_FAILED" -ne 0 ]; then
             echo "::error::В ходе 5-часовой смены были зафиксированы сбои"
             exit 1

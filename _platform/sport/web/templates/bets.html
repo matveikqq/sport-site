@@ -53,7 +53,7 @@
 </section>
 {% endif %}
 
-<div class="sec-h" id="open-bets" tabindex="-1"><h2>Открытые</h2><p>Ждут окончания матча и утреннего расчета</p></div>
+<div class="sec-h" id="open-bets" tabindex="-1"><h2>Открытые</h2><p>Для расчета нужен итоговый счет ESPN</p></div>
 {% if open %}<ul class="rows bets">{% for b in open %}{{ bet(b) }}{% endfor %}</ul>
 {% else %}<div class="empty small"><p>Открытых ставок нет. Новые появляются после снимка Б, за 8–40 минут до начала матча.</p></div>{% endif %}
 
@@ -65,6 +65,6 @@
 {% if done %}
 <div class="cols bets" aria-hidden="true"><span>Рынок и матч</span><span>Коэф.</span><span>Обгон</span><span>Прибыль</span></div>
 <ul class="rows bets" id="done">{% for b in done %}{{ bet(b) }}{% endfor %}</ul>
-{% else %}<div class="empty small"><p>Рассчитанных ставок пока нет. Расчет идет каждое утро в 10:00 по счетам ESPN.</p></div>{% endif %}
+{% else %}<div class="empty small"><p>Рассчитанных ставок пока нет. Результаты обновляются после подтверждения счета ESPN.</p></div>{% endif %}
 {% if paper %}<p class="meta">Бумажных ставок вне банка: {{ paper }}.</p>{% endif %}
 {% endblock %}

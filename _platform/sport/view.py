@@ -128,6 +128,63 @@ def summary(view):
     return dict(matches=len(view["matches"]), snaps_done=sum(1 for it in view["matches"] for _, d, _ in it["snaps"] if d),
                 snaps_total=3 * len(view["matches"]), bets=len(bets))
 
+def day_activity(day, bets):
+    """Итоги по дате матча (МСК); не путать с датой записи результата в журнал."""
+    groups = {"bank": "Виртуальные банки", "control": "Контроль вне банка", "other": "Прочие вне банка"}
+    counts = {key: [0, 0] for key in groups}  # рассчитано, ждут результата
+    pending = 0
+    for b in bets:
+        d = b.get("day")
+        if not d: continue
+        waiting = b.get("result") is None
+        if d < day and waiting: pending += 1
+        if d != day: continue
+        key = "control" if b.get("control") else ("bank" if b.get("bank") else "other")
+        counts[key][int(waiting)] += 1
+    lines = []
+    for key, (done, waiting) in counts.items():
+        total = done + waiting
+        if key == "other" and not total: continue
+        if total:
+            lines.append(f"{groups[key]}: рассчитано {done} из {total}, в ожидании {waiting}.")
+        elif key == "bank":
+            lines.append("Виртуальные банки: ставок 0.")
+        else:
+            lines.append("Контроль вне банка: записей 0.")
+    if pending:
+        lines.append(f"Еще ждут результата по матчам прошлых дней: {pending}.")
+    return lines
+
+def settlement_text(r):
+    """Не приписываем старые итоги виртуальным банкам без разбивки в журнале."""
+    if r.get("error"): return "Расчет: сбой запуска"
+    fields = ("settled_bank", "settled_control", "settled_paper")
+    if all(r.get(k) is not None for k in fields):
+        text = (f"Расчет: в банках {r['settled_bank']}, контроль {r['settled_control']}, "
+                f"прочие вне банка {r['settled_paper']}")
+    else:
+        text = f"Расчет: записей с результатом — {r.get('settled', 0)} (все категории)"
+    if r.get("missing"):
+        text += f". Без результата: записей в журнале {len(r['missing'])}"
+    return text
+
+def plan_summary(plan):
+    """В журнал не попадают все матчи за пределами плана. Не угадываем данные старых дней."""
+    if plan.get("retry"):
+        return "План пока не подтвержден. Ждем повторной проверки источников."
+    matches = plan.get("matches") or []
+    excluded = len(plan.get("unmatched") or [])
+    funnel = plan.get("funnel") or {}
+    groups = [funnel.get(key) or {} for key in ("football", "nba")]
+    if all(isinstance(g.get("espn"), int) and isinstance(g.get("planned"), int)
+           and 0 <= g["planned"] <= g["espn"] for g in groups):
+        total = sum(g["espn"] for g in groups)
+        outside = total - len(matches)
+        if sum(g["planned"] for g in groups) == len(matches) and outside >= excluded:
+            return (f"В плане {len(matches)} из {total} матчей ESPN. Вне плана: {outside}. "
+                    f"С указанной причиной: {excluded}, без разбивки: {outside - excluded}.")
+    return f"В плане матчей: {len(matches)}. Записей с причиной исключения: {excluded}."
+
 # ---------- связь с сервисом ----------
 FRESH_MIN, WORK_FROM, HELLO_FROM = 20, 10, 9     # единый порог свежести 20 мин (2 цикла Actions по 10 мин); в 9:00 утренний wake
 

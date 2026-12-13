@@ -1,4 +1,6 @@
 """Отчеты: день, период, статистика по тактикам и группам рынков."""
+from datetime import date, timedelta
+
 from .. import store
 from .bank import bank_state, all_books, book_short
 from .why import why_lost
@@ -94,7 +96,11 @@ def calibration_stats(bets):
 
 def _tactic_table(bets):
     out = ["| Тактика | Ставок | Выигр./возвр./проигр. | Прибыль на 1000 | ROI | Ср. перевес | Ср. обгон закрытия |", "|---|---|---|---|---|---|---|"]
-    for s in tactic_stats(bets):
+    stats = tactic_stats(bets)
+    clean = [b for b in bets if b.get("control_kind") == "clean" or "К0" in (b.get("tactics") or [])]
+    if clean:
+        stats.append(_stats("К0", "К0 Контроль (разрешенные рынки, вне банка)", [b for b in clean if b.get("result")]))
+    for s in stats:
         if not s["n"]: out.append(f"| {s['name']} | 0 | — | — | — | — | — |"); continue
         out.append(f"| {s['name']} | {s['n']} | {s['w']}/{s['p']}/{s['l']} | {fmt_money(s['profit'])} | {pct(s['roi'])} | {pct(s['ev'])} | {pct(s['clv'])} ({s['clv_n']}) |")
     return out
@@ -168,6 +174,43 @@ def day_report(day_key):
     L += ["", NOTE]
     return _write(day_key, L)
 
+def _calendar_row(day_key, entries):
+    """Покрытие плана независимо от наличия ставок. В прибыль входят только расчеты банков."""
+    plan, state = store.load_day(day_key)
+    title = (plan or {}).get("title") or day_key
+    matches = (plan or {}).get("matches") or []
+    planned = {str(m["n"]) for m in matches if not m.get("skip")}
+    snapshots = state.get("B") or {}
+    captured = planned.intersection(snapshots)
+    bank = [b for b in entries if b.get("bank")]
+    done = [b for b in bank if b.get("result")]
+    waiting = len(bank) - len(done)
+    notes = []
+    if plan is None:
+        notes.append("Нет файла плана")
+    elif not matches:
+        notes.append("План пуст" if not plan.get("retry") else "План не получен")
+    elif not planned:
+        notes.append("Все матчи исключены")
+    elif not captured:
+        notes.append("Нет снимков Б")
+    elif len(captured) < len(planned):
+        notes.append("Не все снимки Б")
+    if waiting:
+        notes.append(f"Ждут расчета: {waiting}")
+    if not bank and captured:
+        if any(not b.get("control") for b in entries):
+            notes.append("Отбор вне банка")
+        elif any((snapshots[n] or {}).get("picks") for n in captured):
+            notes.append("Нет записей по отбору")
+        else:
+            notes.append("Отбор не пройден")
+    status = "; ".join(notes) or "Рассчитано"
+    coverage = f"{len(captured)}/{len(planned)}" if planned else "—"
+    wins = sum(b["result"] == "выигрыш" for b in done)
+    profit = fmt_money(sum(b["profit"] for b in done)) if done else "—"
+    return f"| {title} | {status} | {coverage} | {len(done)} | {wins} | {profit} |"
+
 def period_report(start, end, title, name):
     """Итог за дни от start до end включительно (ключи ГГГГ-ММ-ДД)."""
     all_bets = store.load_bets(); cfg = store.load_cfg()
@@ -180,11 +223,16 @@ def period_report(start, end, title, name):
         head = f"**Прибыль за период: {fmt_money(total)}** (ставок из банков {len(real)}). По способам: {books_line(all_bets, cfg)}.{arch}"
     else:
         head = f"**Прибыль за период: {fmt_money(total)}** (ставок из банка {len(real)}). Банк сейчас: {bank['balance']:.0f} (старт {bank['start']}, пополнения {bank['topups']})."
-    L = [f"# {title}", "", head, "", "## По дням", "", "| День | Ставок из банка | Выигрышей | Прибыль |", "|---|---|---|---|"]
-    for d in sorted({b["day"] for b in bets}):
-        xs = [b for b in real if b["day"] == d]
-        t = (store.load_day(d)[0] or {}).get("title", d)
-        L.append(f"| {t} | {len(xs)} | {sum(b['result'] == 'выигрыш' for b in xs)} | {fmt_money(sum(b['profit'] for b in xs))} |")
+    L = [f"# {title}", "", head, "", "## По дням", "",
+         "Б / план — матчи со снимком Б из всех запланированных. Контрольные записи не меняют банки.",
+         "", "| День | Статус | Б / план | Рассчитано из банка | Выигрышей | Прибыль |", "|---|---|---|---|---|---|"]
+    by_day = {}
+    for bet in bets:
+        by_day.setdefault(bet["day"], []).append(bet)
+    first, last = date.fromisoformat(start), date.fromisoformat(end)
+    for offset in range((last - first).days + 1):
+        key = (first + timedelta(days=offset)).isoformat()
+        L.append(_calendar_row(key, by_day.get(key, [])))
     L += ["", "## Тактики", ""] + _tactic_table(bets) + ["", "## Группы рынков", ""] + _group_table(bets)
     L += ["", "Небольшая выборка: прибыль за неделю во многом случайна, надежнее смотреть на обгон закрытия.", "", NOTE]
     return _write(name, L)

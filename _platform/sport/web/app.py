@@ -209,4 +209,6 @@ def status(request: Request):
     n = now_msk(); today = n.strftime("%Y-%m-%d")
     plan, _ = store.load_day(today); sh = shell()
     return page(request, "status.html", stale=sh["hb_state"] == "stale", runs=store.last_runs(40), unmatched=(plan or {}).get("unmatched", []),
-                weak=[m for m in (plan or {}).get("matches", []) if m.get("weak")], mode_ru=MODE_RU, funnel=view.day_funnel(today, n))
+                weak=[m for m in (plan or {}).get("matches", []) if m.get("weak")], mode_ru=MODE_RU, funnel=view.day_funnel(today, n),
+                plan_summary=view.plan_summary(plan) if plan else "",
+                activity=view.day_activity(today, store.load_bets()), activity_day=n.strftime("%d.%m"), settlement_text=view.settlement_text)

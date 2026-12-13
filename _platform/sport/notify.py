@@ -164,8 +164,8 @@ def _icon(bets):
     return "✅" if s > 0 else ("❌" if s < 0 else "↩️")
 
 def _full(score):
-    """«1:0 / 2:1» (первый тайм / матч) -> ("2:1", "1:0")."""
-    h1, ft = (score or " / ").split(" / ")
+    """Итог и первый тайм; у НБА записан только итог."""
+    h1, _, ft = (score or "").rpartition(" / ")
     return ft, h1
 
 def _banks(books): return "Банки: " + " · ".join(f"{bk['short']} {bk['balance']:,.0f}".replace(",", " ") for bk in books)
@@ -179,7 +179,8 @@ def match_result(bets, books):
     """Одно сообщение о завершенном матче: счет, ставки с итогом, банки способов."""
     cfg = store.load_cfg()
     ft, h1 = _full(bets[0].get("score"))
-    L = [f"{_icon(bets)} {bets[0]['match']} {ft} (первый тайм {h1})"]
+    halftime = f" (первый тайм {h1})" if h1 else ""
+    L = [f"{_icon(bets)} {bets[0]['match']} {ft}{halftime}"]
     L += [f"{_who(b, cfg)}{b['label']} за {b['odds']} — {b['result']} {_money(b.get('profit', 0))}" for b in bets]
     if books: L.append(_banks(books))
     return "\n".join(L)

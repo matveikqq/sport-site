@@ -4,32 +4,37 @@
 <div class="head"><div><p class="over">Работа сервиса</p><h1>Состояние</h1></div><nav class="section-jumps" aria-label="Разделы состояния">{% if funnel %}<a href="#funnel">Воронка</a>{% endif %}<a href="#runs">Журнал</a><a href="#checks">Сверка</a></nav></div>
 <section class="health health-{{ hb_state }}">
   <i></i>
-  {% if not hb %}<div><h2>Сервис еще не запускался</h2><p>Первый запуск по расписанию будет в ближайшие 10 минут по Москве.</p></div>
+  {% if not hb %}<div><h2>Сервис еще не запускался</h2><p>Ждем первую отметку автосборщика.</p></div>
   {% elif hb_state == "morning" %}<div><h2>Доброе утро!</h2><p>Сайт обновлен в {{ hb[11:16] }}. План на сегодня составится в 10:00, после него начнутся дневные снимки.</p></div>
   {% elif hb_state == "night" %}<div><h2>Тихий час до 10:00</h2><p>Последняя проверка была {{ hb[8:10] }}.{{ hb[5:7] }} в {{ hb[11:16] }}. Ночной НБА собирается с 00:00 до 08:30, дневной план составляется в 10:00.</p></div>
   {% elif stale %}<div><h2>Сервис не выходил на связь с {{ hb[11:16] }}</h2><p>Последняя проверка была {{ hb[8:10] }}.{{ hb[5:7] }}. Автосборщик на сервере не обновлял данные больше 20 минут.</p></div>
-  {% else %}<div><h2>Сервис на связи</h2><p>Последняя проверка в {{ hb[11:16] }}. Автосборщик проверяет снимки каждые 10 минут (ночной НБА 00:00–08:30, день с 10:00).</p></div>{% endif %}
+  {% else %}<div><h2>Сервис на связи</h2><p>Последняя проверка в {{ hb[11:16] }}. Основные проверки каждые 10 минут (ночной НБА 00:00–08:30, день с 10:00). Снимок В дополнительно проверяется между ними, только до старта.</p></div>{% endif %}
 </section>
 
+<section class="service-funnel" aria-label="Расчеты по матчам">
+<div class="sec-h"><h2>Расчеты по матчам {{ activity_day }}</h2><p>Дата матча по Москве</p></div>
+<ul class="log">{% for line in activity %}<li><span>{{ line }}</span></li>{% endfor %}</ul>
+</section>
 {% if funnel %}
 <section id="funnel" class="service-funnel" tabindex="-1" aria-label="Путь от расписания до ставки">
-<div class="sec-h"><h2>Путь от расписания до ставки</h2><p>Сколько уникальных матчей прошло каждый этап сегодня</p></div>
+<div class="sec-h"><h2>Путь от расписания до ставки</h2><p>{{ plan_summary }}</p></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Путь от расписания до ставки"><table class="data">
-  <thead><tr><th>Спорт</th><th>ESPN</th><th>На Winline</th><th>Лиги</th><th>В плане</th><th>Есть Б</th><th>Без Б</th><th>С меткой</th><th>В банк</th></tr></thead>
+  <thead><tr><th>Спорт</th><th>ESPN</th><th>На Winline</th><th>Лиги</th><th>В плане</th><th>Есть Б</th><th>Б пропущен</th><th>С меткой</th><th>Ставок в банках</th></tr></thead>
   <tbody>{% for f in funnel %}<tr><td><b>{{ f.label }}</b></td><td>{{ f.espn if f.espn is not none else "—" }}</td><td>{{ f.matched if f.matched is not none else "—" }}</td><td>{{ f.allowed if f.allowed is not none else "—" }}</td><td>{{ f.planned }}</td><td>{{ f.b_done }}</td><td>{{ f.b_missed }}</td><td>{{ f.candidates }}</td><td>{{ f.bank_bets }}</td></tr>{% endfor %}</tbody>
 </table></div>
 </section>
 {% endif %}
 
 <section id="runs" class="service-history" tabindex="-1" aria-label="Последние запуски">
-<div class="sec-h"><h2>Последние запуски</h2><p>Снимки, утренние расчеты и сбои</p></div>
+<div class="sec-h"><h2>Последние запуски</h2><p>Снимки, расчеты и сбои</p></div>
 {% if runs %}
 <ol class="runs">
 {% for r in runs %}
 <li class="{{ 'bad' if r.error or r.kind == 'alert' else r.kind }}"><time>{{ r.ts[8:10] }}.{{ r.ts[5:7] }} {{ r.ts[11:16] }}</time>
-<span>{% if r.kind == "tick" %}<b>Снимки</b>{% if r.idle %}: задач нет{% else %}{% for x in r.results %}{{ ": " if loop.first else "; " }}{{ mode_ru[x.mode] }}{{ x.n }} {{ "готов" if x.status == "ok" else x.note or x.status }}{% if x.bets %}, ставок {{ x.bets }}{% endif %}{% endfor %}{% endif %}
-{% elif r.kind == "morning" %}<b>Утро</b>: рассчитано ставок {{ r.settled|default(0) }}, в плане матчей {{ r.planned|default(0) }}, не сопоставлено {{ r.unmatched|default(0) }}
-{% elif r.kind == "alert" %}<b>Сбой</b>: {{ r.text }}{% else %}{{ r.kind }}{% endif %}{% if r.error %}<small>{{ r.error[-300:] }}</small>{% endif %}</span></li>
+<span>{% if r.kind == "tick" %}<b>Снимки</b>{% if r.idle %}: задач нет{% else %}{% for x in r.results %}{{ ": " if loop.first else "; " }}{{ mode_ru[x.mode] }}{{ x.n }} {{ "готов" if x.status == "ok" else x.note or x.status }}{% if x.bets is defined and x.bets is not none %}, ставок {{ x.bets }}{% endif %}{% endfor %}{% endif %}
+{% elif r.kind == "settle" %}{{ settlement_text(r) }}
+{% elif r.kind == "morning" %}<b>Утро</b>: рассчитано записей {{ r.settled|default(0) }}, в плане матчей {{ r.planned|default(0) }}, исключено с указанием причины {{ r.unmatched|default(0) }}
+{% elif r.kind == "alert" %}<b>Сбой</b>: {{ r.text }}{% else %}{{ r.kind }}{% endif %}{% if r.error and r.kind != "settle" %}<small>{{ r.error[-300:] }}</small>{% endif %}</span></li>
 {% endfor %}
 </ol>
 {% else %}<div class="empty small"><p>Запусков со снимками пока не было.</p></div>{% endif %}
@@ -40,8 +45,8 @@
 <ul class="plain">{% for m in weak %}<li><time>{{ m.time }}</time><span><b>{{ m.match }}</b><small>у ESPN: {{ m.espn_names }}</small></span></li>{% endfor %}</ul>
 {% endif %}
 
-<div class="sec-h"><h2>Не попали в план</h2><p>Отклонено при сопоставлении и фильтрации — {{ unmatched|length }}{% if unmatched|length > 40 %}. Показаны первые 40{% endif %}</p></div>
+<div class="sec-h"><h2>Причины исключения из плана</h2><p>Записей с указанной причиной: {{ unmatched|length }}{% if unmatched|length > 40 %}. Показаны первые 40{% endif %}</p></div>
 {% if unmatched %}<ul class="plain">{% for u in unmatched[:40] %}<li><time>{{ u.time }}</time><span><b>{{ u.match }}</b><small>{{ u.reason }}{% if u.league %} · {{ u.league }}{% endif %}{% if u.odds %}, есть внешние цены{% endif %}</small></span></li>{% endfor %}</ul>
-{% else %}<div class="empty small"><p>Таких матчей сегодня нет.</p></div>{% endif %}
+{% else %}<div class="empty small"><p>Записей о причинах исключения пока нет.</p></div>{% endif %}
 </section>
 {% endblock %}

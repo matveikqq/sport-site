@@ -45,7 +45,7 @@ def _today(now): return now.strftime("%Y-%m-%d")
 def _next_line(v):
     nx = view.next_snapshot(v)
     if not nx: return None
-    when = "в ближайшие 5 минут" if nx["wait"] == 0 else "через " + dur(nx["wait"])
+    when = "окно открыто, ждем проверки" if nx["wait"] == 0 else "окно откроется через " + dur(nx["wait"])
     return f"Следующий снимок: {nx['mode_ru']}, {esc(nx['match'])}, {when}."
 
 def _row(r, fair=False):
@@ -231,7 +231,7 @@ def bets(now, args):
     src = open_ if f == "o" else [b for b in done if f == "a" or (f == "w" and b["result"] == "выигрыш") or (f == "l" and b["result"] == "проигрыш")]
     items, page, pages = _page(src, _int(args[1]) if len(args) > 1 else 1, PAGE_BETS)
     if not src:
-        L += ["", {"o": "Открытых ставок нет. Новые появляются после снимка Б.", "a": "Рассчитанных ставок пока нет: расчет идет каждое утро в 10:00.",
+        L += ["", {"o": "Открытых ставок нет. Новые появляются после снимка Б.", "a": "Рассчитанных ставок пока нет. Для расчета нужен итоговый счет ESPN.",
                    "w": "Выигрышей пока нет.", "l": "Проигрышей пока нет."}[f]]
     for b in items:
         where = f"{esc(b['match'])}, {dm(b['day'])}"
@@ -268,7 +268,7 @@ def bank(now, args):
             xs = [x for x in done if x["day"] == d]; pr = sum(x["profit"] for x in xs)
             L.append(f"{mark(pr)} {dm(d)}  {fmt_money(pr)}  (ставок {len(xs)})")
     else:
-        L += ["", "Рассчитанных ставок пока нет: расчет идет каждое утро в 10:00."]
+        L += ["", "Рассчитанных ставок пока нет. Для расчета нужен итоговый счет ESPN."]
     return "\n".join(L), [[("🎯 Мои ставки", "bets"), ("📊 Тактики", "tac")], [("🔄 Обновить", "bank"), MENU_ROW]]
 
 def _bank_books(allb, cfg):
@@ -321,16 +321,17 @@ def status(now, args):
         else:
             L.append(f"🟢 Сервис на связи, проверка в {hb[11:16]}.")
     if v["plan"]:
-        L.append(f"План на сегодня: матчей {len(v['matches'])}, не попало в план {len(v['plan'].get('unmatched', []))}.")
+        L.append(view.plan_summary(v["plan"]))
         nl = _next_line(v)
         if nl: L.append(nl)
     else:
         L.append("Плана на сегодня пока нет, он составляется в 10:00 по Москве.")
+    L += ["", f"<b>Расчеты по матчам {dm(today)}</b>", *view.day_activity(today, store.load_bets())]
     bh = store.jload(store.root() / "bot_health.json", None)
     if bh and bh.get("ok_at"):
         L.append(f"Кнопки бота: нет связи с Telegram с {bh['ok_at'][11:16]}, сервис пробует снова каждую минуту." if bh.get("error")
                  else f"Кнопки бота: на связи, последний опрос в {bh['ok_at'][11:16]}.")
-    runs = [r for r in store.last_runs(30) if r.get("kind") in ("tick", "morning", "alert")][:6]
+    runs = [r for r in store.last_runs(30) if r.get("kind") in ("tick", "morning", "alert", "settle")][:6]
     if runs: L += ["", "<b>Последние запуски</b>"]
     for r in runs:
         t = f"{dm(r['ts'][:10])} {r['ts'][11:16]}"
@@ -339,10 +340,12 @@ def status(now, args):
                 L.append(f"{t} Снимки: задач нет")
                 continue
             parts = [f"{view.MODE_RU.get(x.get('mode'), '')}{x.get('n', '')} {'готов' if x.get('status') == 'ok' else x.get('note') or x.get('status')}"
-                     + (f", ставок {x['bets']}" if x.get("bets") else "") for x in r.get("results", [])]
+                     + (f", ставок {x['bets']}" if x.get("bets") is not None else "") for x in r.get("results", [])]
             L.append(f"{t} Снимки: {esc('; '.join(parts))}" + (" (сбой запуска)" if r.get("error") else ""))
+        elif r["kind"] == "settle":
+            L.append(f"{t} {esc(view.settlement_text(r))}")
         elif r["kind"] == "morning":
-            L.append(f"{t} Утро: рассчитано ставок {r.get('settled', 0)}, в плане матчей {r.get('planned', 0)}" + (" (сбой запуска)" if r.get("error") else ""))
+            L.append(f"{t} Утро: рассчитано записей {r.get('settled', 0)}, в плане матчей {r.get('planned', 0)}" + (" (сбой запуска)" if r.get("error") else ""))
         else:
             L.append(f"{t} Сбой: {esc(str(r.get('text', ''))[:160])}")
     kb = [[("⚽ Матчи дня", "day")], [("🔄 Обновить", "st"), MENU_ROW]]
@@ -371,7 +374,7 @@ def report(now, args):
     done = [b for b in real if b.get("result")]
     L = [f"<b>Отчет за {esc(_day_title(d))}</b>",
          f"Итог дня: {fmt_money(sum(b.get('profit', 0) for b in done))}, ставок {len(real)}, выигрышей {sum(b['result'] == 'выигрыш' for b in done)}."]
-    if len(real) > len(done): L.append(f"Не рассчитано: {len(real) - len(done)}, счета появятся к следующему утру.")
+    if len(real) > len(done): L.append(f"Не рассчитано: {len(real) - len(done)}, ждем подтвержденный результат ESPN.")
     for b in real[:15]:
         head = f"{ICON.get(b['result'], '•')} <b>{fmt_money(b.get('profit', 0))}</b>" if b.get("result") else "⏳"
         L += ["", f"{head}  {esc(b['label'])} за {odds(b['odds'])}", f"<i>{esc(b['match'])}" + (f", счет {esc(b['score'])}" if b.get("score") else "") + "</i>"]

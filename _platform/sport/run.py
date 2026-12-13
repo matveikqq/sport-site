@@ -9,6 +9,7 @@
   python -m sport.run chatid | testmsg  настройка Telegram
 """
 import datetime, os, shutil, sys, time, traceback
+from collections import Counter
 from contextlib import contextmanager
 from . import notify, settings, store
 from .core import espn, report
@@ -19,26 +20,44 @@ from .core.windows import due, mins, last_try
 LOCK_STALE_MIN = 20
 MODE_RU = {"A": "А", "B": "Б", "V": "В"}
 MISSED_RU = {"A": "Не страшно: главный снимок Б еще впереди.",
-             "B": "Ставок по матчу не будет.",
-             "V": "Ставки по матчу в силе, но обгон закрытия для них не посчитается."}
+             "B": "Ставок по матчу не будет."}
 MISSED_MANY_RU = {"A": "Не страшно: главные снимки Б еще впереди.",
-                  "B": "Ставок по этим матчам не будет.",
-                  "V": "Ставки по этим матчам в силе, но обгон закрытия для них не посчитается."}
+                  "B": "Ставок по этим матчам не будет."}
 
-def _missed_alerts(missed, tag):
+def _closing_counts(day_key):
+    """Только виртуальные банки. В picks бывают и записи без списания."""
+    try:
+        return Counter(str(b["n"]) for b in _bank_bets(store.load_bets()) if b["day"] == day_key)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return None  # Не выдаём ошибку журнала за ноль ставок.
+
+def _missed_alerts(missed, tag, day_key):
     """Пропущенные снимки одного круга: одно сообщение на снимок и причину, сколько бы матчей ни было.
     Пауза 30 минут между сбоями тут не действует: пропуск снимка Б значит, что ставок не будет."""
     from .markets import _plural
     groups = {}
     for x in missed: groups.setdefault((x["mode"], x["why"]), []).append(x)
+    counts = _closing_counts(day_key) if any(mode == "V" for mode, _ in groups) else None
     for (mode, why), xs in groups.items():
         tries = max(x["tries"] for x in xs)
-        if len(xs) == 1:
-            text = f"{tag}{xs[0]['title']}, снимок {MODE_RU[mode]} пропущен: {why}. Попыток в окне: {tries}. {MISSED_RU[mode]}"
+        titles = [x["title"] for x in xs]
+        if mode != "V":
+            tail = (MISSED_RU if len(xs) == 1 else MISSED_MANY_RU)[mode]
+        elif counts is None:
+            tail = "Не удалось проверить журнал виртуальных ставок. Сравнение с линией закрытия недоступно."
         else:
-            names = "; ".join(x["title"] for x in xs)
+            numbers = [counts[str(x["n"])] for x in xs]
+            if len(xs) > 1:
+                titles = [f"{title} [в банках: {count}]" for title, count in zip(titles, numbers)]
+            total = sum(numbers)
+            tail = (f"Виртуальных ставок: {total}. Пропуск не влияет на их расчёт, но сравнения с линией закрытия не будет."
+                    if total else "Виртуальных ставок нет. Сравнение с линией закрытия недоступно.")
+        if len(xs) == 1:
+            text = f"{tag}{titles[0]}, снимок {MODE_RU[mode]} пропущен: {why}. Попыток в окне: {tries}. {tail}"
+        else:
+            names = "; ".join(titles)
             text = (f"{tag}снимок {MODE_RU[mode]} пропущен у {len(xs)} {_plural(len(xs), 'матча', 'матчей', 'матчей')}: {names}. "
-                    f"Причина: {why}. Попыток в окне: {tries}. {MISSED_MANY_RU[mode]}")
+                    f"Причина: {why}. Попыток в окне: {tries}. {tail}")
         notify.alert(text, force=True)
 
 # ---------- блокировка и сухой режим ----------
@@ -252,7 +271,7 @@ def tick(now=None, dry=False, read_factory=None, ref_fn=None, closing_only=False
                                 if mode == "V":
                                     fails[k + "_warned"] = 1
                                     why = f"{at:%H:%M} МСК, " + why.removesuffix(" (возможно, уже начался)")
-                                missed.append(dict(mode=mode, title=f"{m['match']} ({m['time']})", tries=fails[k],
+                                missed.append(dict(mode=mode, n=n, title=f"{m['match']} ({m['time']})", tries=fails[k],
                                                    why=why))
                         else:
                             fails.pop(k, None)
@@ -263,7 +282,7 @@ def tick(now=None, dry=False, read_factory=None, ref_fn=None, closing_only=False
                                         buttons=[[("⚽ Матч", f"x:m:{day_key}:{n}"), ("🎯 Мои ставки", "x:bets")]])
             store.jsave(fails_p, fails)
             store.log_run("tick", {"results": results})
-            _missed_alerts(missed, tag)
+            _missed_alerts(missed, tag, day_key)
             if not closing_only and results and not missed and all(r["status"] not in ("unread", "suspect", "error") for r in results):
                 notify.clear_alerts()
             has_err = any(r["status"] == "error" for r in results) or any(x["mode"] == "B" for x in missed)
@@ -278,23 +297,34 @@ def tick(now=None, dry=False, read_factory=None, ref_fn=None, closing_only=False
 # ---------- расчет сразу после матча ----------
 def _bank_bets(bets): return [b for b in bets if b.get("bank") and not b.get("control")]
 
+def _settlement_info(r):
+    """Записи расчета, не число матчей. Контроль не относится к банку."""
+    n_bank = len(_bank_bets(r["bets"]))
+    n_control = sum(1 for b in r["bets"] if b.get("control"))
+    return dict(settled=r["settled"], missing=r["missing"], settled_bank=n_bank,
+                settled_control=n_control, settled_paper=r["settled"] - n_bank - n_control)
+
 def settle(now=None, dry=False, score_fn=None):
     """Рассчитывает матчи, которые уже закончились, и шлет по сообщению на каждый матч с настоящими ставками."""
     now = now or settings.now_msk()
     with _mode(dry, now.strftime("%Y-%m-%d")) as tag:
         if not _acquire(wait_s=60): return
+        info = {}
         try:
             r = settle_open(score_fn=score_fn, now=now)
-            if not r["settled"]: return
+            info = _settlement_info(r)
+            if not r["settled"]:
+                if r["missing"]: store.log_run("settle", info)
+                return
             from .core.bank import all_books
             books = all_books(store.load_bets(), store.load_cfg())
             for g in notify._by_match(_bank_bets(r["bets"])):
                 notify.send(tag + notify.match_result(g, books),
                             buttons=[[("⚽ Матч", f"x:m:{g[0]['day']}:{g[0]['n']}"), ("🎯 Мои ставки", "x:bets")]])
-            store.log_run("settle", {"settled": r["settled"], "missing": r["missing"]})
+            store.log_run("settle", info)
             return True
         except Exception as e:
-            store.log_run("settle", {"error": traceback.format_exc()[-1500:]})
+            store.log_run("settle", dict(info, error=traceback.format_exc()[-1500:]))
             notify.alert(f"{tag}расчет ставок упал: {type(e).__name__}: {e}"[:300], now=now)
             return False
         finally:
@@ -318,7 +348,7 @@ def morning(now=None, dry=False, scan_fn=None, plan_fn=None, score_fn=None):
         info = {}
         try:
             cfg = store.load_cfg(); rep, plan, blocks = [], [], []
-            st = settle_open(score_fn=score_fn); info["settled"] = st["settled"]; info["missing"] = st["missing"]
+            st = settle_open(score_fn=score_fn); info.update(_settlement_info(st))
             from .core.bank import bank_state, all_books
             missed = _bank_bets(st["bets"])
             if missed:   # Mac спал, когда матчи закончились: включаем в общее утреннее сообщение
