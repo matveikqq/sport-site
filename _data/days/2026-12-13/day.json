@@ -4,61 +4,284 @@
  "matches": [],
  "unmatched": [
   {
-   "match": "Memphis Grizzlies – Milwaukee Bucks",
-   "time": "01:00",
-   "espn": "nba:401910090",
+   "match": "Kocaelispor – Genclerbirligi",
+   "time": "13:30",
+   "espn": "all:401888222",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "Washington Wizards – Charlotte Hornets",
-   "time": "03:00",
-   "espn": "nba:401910091",
+   "match": "Granada – Athletic Club",
+   "time": "14:00",
+   "espn": "all:401882432",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "Philadelphia 76ers – Orlando Magic",
-   "time": "03:30",
-   "espn": "nba:401910092",
+   "match": "Real Sociedad – Atlético Madrid",
+   "time": "14:00",
+   "espn": "all:401882430",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "Cleveland Cavaliers – Golden State Warriors",
-   "time": "04:00",
-   "espn": "nba:401910093",
+   "match": "PSV Eindhoven – Telstar",
+   "time": "14:15",
+   "espn": "all:401875514",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Lazio – AS Roma",
+   "time": "14:30",
+   "espn": "all:401875007",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Mumbai City FC – East Bengal FC",
+   "time": "14:30",
+   "espn": "all:401925390",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Crystal Palace – Manchester City",
+   "time": "15:00",
+   "espn": "all:401902847",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Manchester United – Brighton & Hove Albion",
+   "time": "15:00",
+   "espn": "all:401902850",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Anderlecht – Royal Charleroi SC",
+   "time": "15:30",
+   "espn": "all:401878919",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "SpVgg Greuther Fürth – VfL Wolfsburg",
+   "time": "15:30",
+   "espn": "all:401885022",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "VfL Bochum – 1. FC Heidenheim 1846",
+   "time": "15:30",
+   "espn": "all:401885028",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "VfL Osnabruck – St. Pauli",
+   "time": "15:30",
+   "espn": "all:401885021",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Tampere United – FC Haka",
+   "time": "15:45",
+   "espn": "all:401933124",
    "odds": true,
    "reason": "не найден на Winline"
   },
   {
-   "match": "Miami Heat – New York Knicks",
-   "time": "04:30",
-   "espn": "nba:401910094",
+   "match": "Atlético Madrid – Valencia",
+   "time": "16:00",
+   "espn": "all:401882776",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Sheffield United – Burnley",
+   "time": "16:00",
+   "espn": "all:401934672",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Caykur Rizespor – Istanbul Basaksehir",
+   "time": "16:00",
+   "espn": "all:401888225",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Eibar – Sporting Gijón",
+   "time": "16:00",
+   "espn": "all:401883091",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "FC Groningen – Feyenoord Rotterdam",
+   "time": "16:30",
+   "espn": "all:401875518",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Willem II – ADO Den Haag",
+   "time": "16:30",
+   "espn": "all:401875512",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Grazer AK – SK Sturm Graz",
+   "time": "16:30",
+   "espn": "all:401881728",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "RB Salzburg – Wolfsberger",
+   "time": "16:30",
+   "espn": "all:401881731",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Internazionale – Torino",
+   "time": "17:00",
+   "espn": "all:401874766",
    "odds": true,
    "reason": "не найден на Winline"
   },
   {
-   "match": "Phoenix Suns – Minnesota Timberwolves",
-   "time": "05:00",
-   "espn": "nba:401910095",
+   "match": "Arsenal – AFC Bournemouth",
+   "time": "17:00",
+   "espn": "all:401878746",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "Utah Jazz – Denver Nuggets",
-   "time": "05:30",
-   "espn": "nba:401910096",
+   "match": "Brighton & Hove Albion – Everton",
+   "time": "17:00",
+   "espn": "all:401878745",
    "odds": true,
    "reason": "турнир вне списка"
   },
   {
-   "match": "Portland Trail Blazers – Atlanta Hawks",
-   "time": "06:00",
-   "espn": "nba:401910097",
+   "match": "Sunderland – Nottingham Forest",
+   "time": "17:00",
+   "espn": "all:401878741",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Birmingham City – Liverpool",
+   "time": "17:00",
+   "espn": "all:401902849",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "West Ham United – Aston Villa",
+   "time": "17:00",
+   "espn": "all:401902845",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Lorient – Lille",
+   "time": "17:00",
+   "espn": "all:401876372",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Lincoln City – Norwich City",
+   "time": "17:00",
+   "espn": "all:401880096",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Cremonese – Carrarese",
+   "time": "17:00",
+   "espn": "all:401899497",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Sudtirol – Hellas Verona",
+   "time": "17:00",
+   "espn": "all:401899491",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Virtus Entella – Arezzo",
+   "time": "17:00",
+   "espn": "all:401899490",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Churchill Brothers – FC GOA",
+   "time": "17:00",
+   "espn": "all:401925389",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Mainz – SC Freiburg",
+   "time": "17:30",
+   "espn": "all:401884706",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Hibernian – Rangers",
+   "time": "18:00",
+   "espn": "all:401920022",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Espanyol – Sevilla",
+   "time": "18:00",
+   "espn": "all:401882433",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Heart of Midlothian – Motherwell",
+   "time": "18:00",
+   "espn": "all:401878311",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Club Brugge – KVC Westerlo",
+   "time": "18:00",
+   "espn": "all:401878918",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Atromitos – Olympiacos",
+   "time": "18:00",
+   "espn": "all:401896712",
+   "odds": true,
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Deportivo – Athletic Club",
+   "time": "18:15",
+   "espn": "all:401882774",
    "odds": true,
    "reason": "турнир вне списка"
   }
- ],
- "nba_only": true
+ ]
 }
