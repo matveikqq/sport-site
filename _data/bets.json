@@ -8757,5 +8757,61 @@
   "control": true,
   "control_kind": "clean",
   "sport": "nba"
+ },
+ {
+  "id": "2026-12-14-2-CTRL-tot:ot:all:u:227.5",
+  "day": "2026-12-14",
+  "n": 2,
+  "match": "Чикаго – Хьюстон",
+  "league": "США: NBA",
+  "kickoff": "02:00",
+  "espn": "nba:401910101",
+  "key": "tot:ot:all:u:227.5",
+  "label": "ТМ 227.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.93,
+  "p": 0.50654,
+  "push": 0.0,
+  "fair": 1.974,
+  "ev": -0.0224,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "01:22",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-14-2-CLEAN-tot:ot:all:u:227.5",
+  "day": "2026-12-14",
+  "n": 2,
+  "match": "Чикаго – Хьюстон",
+  "league": "США: NBA",
+  "kickoff": "02:00",
+  "espn": "nba:401910101",
+  "key": "tot:ot:all:u:227.5",
+  "label": "ТМ 227.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.93,
+  "p": 0.50654,
+  "push": 0.0,
+  "fair": 1.974,
+  "ev": -0.0224,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "01:22",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]

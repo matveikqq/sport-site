@@ -106,3 +106,5 @@
 {"ts": "2026-12-14 01:02:58", "kind": "settle", "settled": 0, "missing": ["Бруклин – Бостон (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-14 01:12:57", "kind": "tick", "idle": true}
 {"ts": "2026-12-14 01:12:58", "kind": "settle", "settled": 0, "missing": ["Бруклин – Бостон (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-14 01:22:59", "kind": "tick", "results": [{"n": 2, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
+{"ts": "2026-12-14 01:23:00", "kind": "settle", "settled": 0, "missing": ["Бруклин – Бостон (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
