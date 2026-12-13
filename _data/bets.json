@@ -8829,5 +8829,61 @@
   "close_fair": 2.017,
   "clv_fair": -0.0433,
   "clv_wl": -0.0052
+ },
+ {
+  "id": "2026-12-14-3-CTRL-ml:ot:П2",
+  "day": "2026-12-14",
+  "n": 3,
+  "match": "Сан-Антонио – Л-А Клипперс",
+  "league": "США: NBA",
+  "kickoff": "03:00",
+  "espn": "nba:401910102",
+  "key": "ml:ot:П2",
+  "label": "П2 (с ОТ)",
+  "grp": "main",
+  "odds": 4.15,
+  "p": 0.26104,
+  "push": 0.0,
+  "fair": 3.831,
+  "ev": 0.0833,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "02:22",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-14-3-CLEAN-hcp:ot:away:9.5",
+  "day": "2026-12-14",
+  "n": 3,
+  "match": "Сан-Антонио – Л-А Клипперс",
+  "league": "США: NBA",
+  "kickoff": "03:00",
+  "espn": "nba:401910102",
+  "key": "hcp:ot:away:9.5",
+  "label": "Ф2 (+9.5) с ОТ",
+  "grp": "line",
+  "odds": 1.92,
+  "p": 0.5225,
+  "push": 0.0,
+  "fair": 1.914,
+  "ev": 0.0032,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "02:22",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
