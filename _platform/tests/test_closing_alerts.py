@@ -65,3 +65,12 @@ class ClosingAlerts(unittest.TestCase):
         text = self.replay([dict(day=DAY, bank=True)])
         self.assertIn("Не удалось проверить журнал", text)
         self.assertNotIn("Виртуальных ставок нет", text)
+
+    def test_closing_window_catches_13_min_before_kickoff(self):
+        from sport.core.windows import due, mins
+        day = {"matches": [{"n": 1, "time": "01:00"}]}
+        st = {"A": {}, "B": {"1": {}}, "V": {}}
+        self.assertEqual(due(day, st, mins("00:43"))["V"], [])
+        self.assertEqual(due(day, st, mins("00:44"))["V"], [1])
+        self.assertEqual(due(day, st, mins("00:47"))["V"], [1])
+        self.assertEqual(due(day, st, mins("01:00"))["V"], [])
