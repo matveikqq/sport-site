@@ -7733,5 +7733,61 @@
   "control": true,
   "control_kind": "clean",
   "sport": "football"
+ },
+ {
+  "id": "2026-12-13-2-CTRL-tot:ft:all:u:4.0",
+  "day": "2026-12-13",
+  "n": 2,
+  "match": "Лацио – Рома",
+  "league": "Италия: Серия A",
+  "kickoff": "14:30",
+  "espn": "all:401875007",
+  "key": "tot:ft:all:u:4.0",
+  "label": "ТМ 4.0",
+  "grp": "line",
+  "odds": 1.32,
+  "p": 0.61821,
+  "push": 0.17482,
+  "fair": 1.335,
+  "ev": -0.0091,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "13:51",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-13-2-CLEAN-tot:ft:all:u:4.0",
+  "day": "2026-12-13",
+  "n": 2,
+  "match": "Лацио – Рома",
+  "league": "Италия: Серия A",
+  "kickoff": "14:30",
+  "espn": "all:401875007",
+  "key": "tot:ft:all:u:4.0",
+  "label": "ТМ 4.0",
+  "grp": "line",
+  "odds": 1.32,
+  "p": 0.61821,
+  "push": 0.17482,
+  "fair": 1.335,
+  "ev": -0.0091,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "13:51",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
