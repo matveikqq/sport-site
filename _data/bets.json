@@ -8309,5 +8309,61 @@
   "control": true,
   "control_kind": "clean",
   "sport": "football"
+ },
+ {
+  "id": "2026-12-13-11-CTRL-oe:ft:all:Чет",
+  "day": "2026-12-13",
+  "n": 11,
+  "match": "Хоффенхайм – Бавария",
+  "league": "Германия: Бундеслига",
+  "kickoff": "19:30",
+  "espn": "all:401884707",
+  "key": "oe:ft:all:Чет",
+  "label": "Чет",
+  "grp": "exotic",
+  "odds": 1.85,
+  "p": 0.52616,
+  "push": 0.0,
+  "fair": 1.901,
+  "ev": -0.0266,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "18:51",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-13-11-CLEAN-tot:ft:all:u:5.0",
+  "day": "2026-12-13",
+  "n": 11,
+  "match": "Хоффенхайм – Бавария",
+  "league": "Германия: Бундеслига",
+  "kickoff": "19:30",
+  "espn": "all:401884707",
+  "key": "tot:ft:all:u:5.0",
+  "label": "ТМ 5.0",
+  "grp": "line",
+  "odds": 1.28,
+  "p": 0.6398,
+  "push": 0.15405,
+  "fair": 1.322,
+  "ev": -0.027,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "18:51",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
