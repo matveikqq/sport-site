@@ -102,3 +102,5 @@
 {"ts": "2026-12-14 00:52:59", "kind": "tick", "results": [{"n": 1, "mode": "V", "status": "unread", "note": "Winline не прочитан: матч не найден в прематч-линии (возможно, уже начался)", "checked_at": "2026-12-14 00:52:59", "kickoff": "01:00", "error": "матч не найден в прематч-линии (возможно, уже начался)"}]}
 {"ts": "2026-12-14 00:53:00", "kind": "settle", "settled": 0, "missing": ["Бруклин – Бостон (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-14 00:58:03", "kind": "tick", "results": [{"n": 1, "mode": "V", "status": "unread", "note": "Winline не прочитан: матч не найден в прематч-линии (возможно, уже начался)", "checked_at": "2026-12-14 00:58:03", "kickoff": "01:00", "error": "матч не найден в прематч-линии (возможно, уже начался)"}]}
+{"ts": "2026-12-14 01:02:58", "kind": "tick", "idle": true}
+{"ts": "2026-12-14 01:02:58", "kind": "settle", "settled": 0, "missing": ["Бруклин – Бостон (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
