@@ -66,3 +66,4 @@
 {"ts": "2026-12-13 20:32:24", "kind": "settle", "settled": 2, "missing": []}
 {"ts": "2026-12-13 20:42:23", "kind": "tick", "idle": true}
 {"ts": "2026-12-13 20:52:28", "kind": "tick", "results": [{"n": 13, "mode": "V", "status": "ok", "note": ""}, {"n": 14, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
+{"ts": "2026-12-13 21:02:23", "kind": "tick", "idle": true}
