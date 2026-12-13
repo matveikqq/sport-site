@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b0e12">
 <title>{% block title %}Линия{% endblock %} — dreamwinwin</title>
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="/static/theme-clock.js?v={{ ver }}"></script>
 <link rel="icon" href="/static/icon.svg?v={{ ver }}" type="image/svg+xml">
 <link rel="preload" href="/static/arena-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/style.css?v={{ ver }}">
@@ -33,7 +33,7 @@
   </nav>
   <div class="side-foot">
     <button type="button" data-act="palette" aria-label="Команды" title="Команды">{{ icon("search") }}<span>Команды</span><kbd>⌘K</kbd></button>
-    <button type="button" data-act="theme" aria-label="Тема" title="Тема">{{ icon("theme") }}<span>Тема</span><kbd>T</kbd></button>
+    <button type="button" data-act="theme" aria-label="Тема" title="Сменить тему до следующего периода (T)">{{ icon("theme") }}<span>Тема</span><kbd>T</kbd></button>
     <button type="button" data-act="keys" aria-label="Клавиши" title="Клавиши">{{ icon("keys") }}<span>Клавиши</span><kbd>?</kbd></button>
   </div>
 </aside>
@@ -52,7 +52,7 @@
     <div class="bar-right" role="group" aria-label="Виртуальные счета">
       {% if books %}{% for k in books %}<a class="bank" href="/bets" title="{{ k.name }}"><small>{{ k.short }}</small><b data-count="{{ k.balance|int }}" data-count-key="bank-{{ k.id }}">{{ k.balance|plain }}</b>{% if k.settled_profit %}<em class="{{ 'pos' if k.settled_profit > 0 else 'neg' }}">{{ k.settled_profit|money }}</em>{% endif %}</a>{% endfor %}
       {% elif bank %}<a class="bank" href="/bets"><small>Банк</small><b data-count="{{ bank.balance|int }}" data-count-key="bank">{{ bank.balance|plain }}</b>{% if bank.settled_profit %}<em class="{{ 'pos' if bank.settled_profit > 0 else 'neg' }}">{{ bank.settled_profit|money }}</em>{% endif %}</a>{% endif %}
-      <button type="button" class="tbtn" data-act="theme" aria-label="Сменить тему" title="Сменить тему (T)">{{ icon("theme") }}</button>
+      <button type="button" class="tbtn" data-act="theme" aria-label="Сменить тему" title="Сменить тему до следующего периода (T)">{{ icon("theme") }}</button>
     </div>
   </header>
   <div class="stale" id="stale" role="status" hidden><i></i><p><b></b> <span></span></p><button type="button" class="btn-sm" data-act="refresh" title="Проверить, появилась ли новая версия страницы (R)">Обновить</button></div>
