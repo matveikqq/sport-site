@@ -7677,5 +7677,61 @@
   "score": "2:0 / 4:2",
   "profit": 0,
   "paper_profit": -1000
+ },
+ {
+  "id": "2026-12-13-1-CTRL-tot:ft:home:u:3.5",
+  "day": "2026-12-13",
+  "n": 1,
+  "match": "ПСВ Эйндховен – Телстар",
+  "league": "Нидерланды: Высшая Лига",
+  "kickoff": "14:15",
+  "espn": "all:401875514",
+  "key": "tot:ft:home:u:3.5",
+  "label": "ИТ1 М 3.5",
+  "grp": "line",
+  "odds": 1.7,
+  "p": 0.56814,
+  "push": 0.0,
+  "fair": 1.76,
+  "ev": -0.0342,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "13:41",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-13-1-CLEAN-tot:ft:home:u:3.5",
+  "day": "2026-12-13",
+  "n": 1,
+  "match": "ПСВ Эйндховен – Телстар",
+  "league": "Нидерланды: Высшая Лига",
+  "kickoff": "14:15",
+  "espn": "all:401875514",
+  "key": "tot:ft:home:u:3.5",
+  "label": "ИТ1 М 3.5",
+  "grp": "line",
+  "odds": 1.7,
+  "p": 0.56814,
+  "push": 0.0,
+  "fair": 1.76,
+  "ev": -0.0342,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "13:41",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
