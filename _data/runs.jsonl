@@ -121,3 +121,5 @@
 {"ts": "2026-12-14 02:48:00", "kind": "tick", "results": [{"n": 3, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-14 02:48:00", "kickoff": "03:00"}]}
 {"ts": "2026-12-14 02:52:58", "kind": "tick", "idle": true}
 {"ts": "2026-12-14 02:52:58", "kind": "settle", "settled": 0, "missing": ["Индиана – Детройт (End of Period)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-14 03:02:58", "kind": "tick", "idle": true}
+{"ts": "2026-12-14 03:02:58", "kind": "settle", "settled": 0, "missing": ["Индиана – Детройт (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
