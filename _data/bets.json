@@ -8798,12 +8798,16 @@
   "stake": 0,
   "bank": false,
   "placed": "01:22",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "close_odds": 1.94,
   "close_fair": 2.017,
   "clv_fair": -0.0433,
-  "clv_wl": -0.0052
+  "clv_wl": -0.0052,
+  "settled_at": "2026-12-14 04:22:59",
+  "score": "115:107",
+  "profit": 0,
+  "paper_profit": 930.0
  },
  {
   "id": "2026-12-14-2-CLEAN-tot:ot:all:u:227.5",
@@ -8829,14 +8833,18 @@
   "stake": 0,
   "bank": false,
   "placed": "01:22",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "nba",
   "close_odds": 1.94,
   "close_fair": 2.017,
   "clv_fair": -0.0433,
-  "clv_wl": -0.0052
+  "clv_wl": -0.0052,
+  "settled_at": "2026-12-14 04:22:59",
+  "score": "115:107",
+  "profit": 0,
+  "paper_profit": 930.0
  },
  {
   "id": "2026-12-14-3-CTRL-ml:ot:П2",
@@ -8901,5 +8909,61 @@
   "close_fair": 2.063,
   "clv_fair": -0.0691,
   "clv_wl": -0.0052
+ },
+ {
+  "id": "2026-12-14-4-CTRL-ml:ot:П1",
+  "day": "2026-12-14",
+  "n": 4,
+  "match": "Сакраменто – Нью-Орлеан",
+  "league": "США: NBA",
+  "kickoff": "05:00",
+  "espn": "nba:401910103",
+  "key": "ml:ot:П1",
+  "label": "П1 (с ОТ)",
+  "grp": "main",
+  "odds": 2.75,
+  "p": 0.36954,
+  "push": 0.0,
+  "fair": 2.706,
+  "ev": 0.0162,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "04:22",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-14-4-CLEAN-tot:ot:all:o:230.5",
+  "day": "2026-12-14",
+  "n": 4,
+  "match": "Сакраменто – Нью-Орлеан",
+  "league": "США: NBA",
+  "kickoff": "05:00",
+  "espn": "nba:401910103",
+  "key": "tot:ot:all:o:230.5",
+  "label": "ТБ 230.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.89,
+  "p": 0.51073,
+  "push": 0.0,
+  "fair": 1.958,
+  "ev": -0.0347,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "04:22",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
