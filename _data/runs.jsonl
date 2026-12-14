@@ -227,3 +227,4 @@
 {"ts": "2026-12-14 22:14:40", "kind": "tick", "results": [{"n": 6, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-14 22:24:41", "kind": "tick", "results": [{"n": 7, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 8, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-14 22:29:40", "kind": "tick", "results": [{"n": 6, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-14 22:29:40", "kickoff": "22:45"}]}
+{"ts": "2026-12-14 22:34:37", "kind": "tick", "idle": true}
