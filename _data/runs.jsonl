@@ -243,3 +243,5 @@
 {"ts": "2026-12-15 00:24:37", "kind": "tick", "idle": true}
 {"ts": "2026-12-15 00:34:37", "kind": "tick", "idle": true}
 {"ts": "2026-12-15 00:34:37", "kind": "settle", "settled": 0, "missing": ["Ювентус – Монца (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-15 00:44:37", "kind": "tick", "idle": true}
+{"ts": "2026-12-15 00:44:38", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
