@@ -65,15 +65,154 @@
     "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png"
    ],
    "sport": "nba"
+  },
+  {
+   "n": 5,
+   "match": "Аталанта – Дженоа",
+   "league": "Италия: Серия A",
+   "time": "20:30",
+   "url": "https://winline.ru/stavki/event/17287590",
+   "espn": "all:401875032",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Atalanta – Genoa",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png"
+   ]
+  },
+  {
+   "n": 6,
+   "match": "Ювентус – Монца",
+   "league": "Италия: Серия A",
+   "time": "22:45",
+   "url": "https://winline.ru/stavki/event/17287803",
+   "espn": "all:401874783",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Juventus – Monza",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png"
+   ]
+  },
+  {
+   "n": 7,
+   "match": "Халл Сити – Тоттенхэм",
+   "league": "Англия: АПЛ",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17288016",
+   "espn": "all:401879205",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Hull City – Tottenham Hotspur",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/367.png"
+   ]
+  },
+  {
+   "n": 8,
+   "match": "Эспаньол – Сельта",
+   "league": "Испания: Ла Лига",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17287278",
+   "espn": "all:401882772",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Espanyol – Celta Vigo",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/85.png"
+   ]
+  },
+  {
+   "n": 9,
+   "match": "Бенфика – Брага",
+   "league": "Португалия: Премьер Лига",
+   "time": "23:15",
+   "url": "https://winline.ru/stavki/event/17349661",
+   "espn": "all:401885368",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Benfica – Braga",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png"
+   ]
   }
  ],
- "unmatched": [],
+ "unmatched": [
+  {
+   "match": "Kerala Blasters FC – Punjab FC",
+   "time": "17:00",
+   "espn": "all:401925388",
+   "odds": true,
+   "league": "Индия: Суперлига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Gaziantep FK – Besiktas",
+   "time": "20:00",
+   "espn": "all:401888228",
+   "odds": true,
+   "league": "Турция: Суперлига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Kifisia – OFI Crete",
+   "time": "20:00",
+   "espn": "all:401896711",
+   "odds": true,
+   "league": "Греция: Суперлига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "FC Emmen – Helmond Sport",
+   "time": "22:00",
+   "espn": "all:401875828",
+   "odds": true,
+   "league": "Нидерланды: 1-й Дивизион",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "FC Volendam – FC Eindhoven",
+   "time": "22:00",
+   "espn": "all:401876062",
+   "odds": true,
+   "league": "Нидерланды: 1-й Дивизион",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Eldense – FC Andorra",
+   "time": "22:30",
+   "espn": "all:401882289",
+   "odds": true,
+   "league": "Испания: Сегунда",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Sochaux – Montpellier",
+   "time": "22:45",
+   "espn": "all:401876665",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Rajasthan United FC – Bengaluru United FC",
+   "time": "12:30",
+   "espn": "all:401930673",
+   "odds": false,
+   "league": "Индия: I-Лига",
+   "reason": "турнир вне списка"
+  }
+ ],
  "funnel": {
   "football": {
-   "espn": 0,
-   "matched": 0,
-   "allowed": 0,
-   "planned": 0
+   "espn": 13,
+   "matched": 12,
+   "allowed": 5,
+   "planned": 5
   },
   "nba": {
    "espn": 4,
@@ -81,6 +220,5 @@
    "allowed": 4,
    "planned": 4
   }
- },
- "nba_only": true
+ }
 }
