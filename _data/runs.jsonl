@@ -143,3 +143,5 @@
 {"ts": "2026-12-14 04:47:59", "kind": "tick", "results": [{"n": 4, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-14 04:47:59", "kickoff": "05:00"}]}
 {"ts": "2026-12-14 04:52:58", "kind": "tick", "idle": true}
 {"ts": "2026-12-14 04:52:58", "kind": "settle", "settled": 0, "missing": ["Сан-Антонио – Л-А Клипперс (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-14 05:02:58", "kind": "tick", "idle": true}
+{"ts": "2026-12-14 05:02:58", "kind": "settle", "settled": 0, "missing": ["Сан-Антонио – Л-А Клипперс (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
