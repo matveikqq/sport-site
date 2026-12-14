@@ -127,3 +127,5 @@
 {"ts": "2026-12-14 03:12:58", "kind": "settle", "settled": 0, "missing": ["Индиана – Детройт (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-14 03:22:57", "kind": "tick", "idle": true}
 {"ts": "2026-12-14 03:22:58", "kind": "settle", "settled": 0, "missing": ["Индиана – Детройт (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-14 03:32:57", "kind": "tick", "idle": true}
+{"ts": "2026-12-14 03:32:57", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
