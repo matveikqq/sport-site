@@ -8989,5 +8989,61 @@
   "score": "110:122",
   "profit": 0,
   "paper_profit": 890.0
+ },
+ {
+  "id": "2026-12-14-6-CTRL-ah:1h:away:1.0",
+  "day": "2026-12-14",
+  "n": 6,
+  "match": "Ювентус – Монца",
+  "league": "Италия: Серия A",
+  "kickoff": "22:45",
+  "espn": "all:401874783",
+  "key": "ah:1h:away:1.0",
+  "label": "1т Ф2 (+1.0)",
+  "grp": "half",
+  "odds": 1.34,
+  "p": 0.50919,
+  "push": 0.29926,
+  "fair": 1.376,
+  "ev": -0.0184,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "22:14",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-14-6-CLEAN-tot:ft:all:o:2.0",
+  "day": "2026-12-14",
+  "n": 6,
+  "match": "Ювентус – Монца",
+  "league": "Италия: Серия A",
+  "kickoff": "22:45",
+  "espn": "all:401874783",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.3,
+  "p": 0.57553,
+  "push": 0.22805,
+  "fair": 1.341,
+  "ev": -0.0238,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "22:14",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
