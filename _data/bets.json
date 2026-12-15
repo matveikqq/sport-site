@@ -9494,5 +9494,61 @@
   "control": true,
   "control_kind": "clean",
   "sport": "nba"
+ },
+ {
+  "id": "2026-12-15-4-CTRL-ml:ot:П2",
+  "day": "2026-12-15",
+  "n": 4,
+  "match": "Бостон – Вашингтон",
+  "league": "США: NBA",
+  "kickoff": "03:30",
+  "espn": "nba:401910107",
+  "key": "ml:ot:П2",
+  "label": "П2 (с ОТ)",
+  "grp": "main",
+  "odds": 3.37,
+  "p": 0.29452,
+  "push": 0.0,
+  "fair": 3.395,
+  "ev": -0.0075,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "02:59",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-15-4-CLEAN-tot:ot:all:u:212.5",
+  "day": "2026-12-15",
+  "n": 4,
+  "match": "Бостон – Вашингтон",
+  "league": "США: NBA",
+  "kickoff": "03:30",
+  "espn": "nba:401910107",
+  "key": "tot:ot:all:u:212.5",
+  "label": "ТМ 212.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.50432,
+  "push": 0.0,
+  "fair": 1.983,
+  "ev": -0.0367,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "02:59",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
