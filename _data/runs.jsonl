@@ -284,3 +284,5 @@
 {"ts": "2026-12-15 05:09:50", "kind": "settle", "settled": 0, "missing": ["Детройт – Бруклин (In Progress)", "Орландо – Филадельфия (In Progress)", "Шарлотт – Торонто (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-15 05:19:49", "kind": "tick", "idle": true}
 {"ts": "2026-12-15 05:19:49", "kind": "settle", "settled": 0, "missing": ["Бостон – Вашингтон (In Progress)", "Детройт – Бруклин (In Progress)", "Орландо – Филадельфия (In Progress)", "Шарлотт – Торонто (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-15 05:29:49", "kind": "tick", "idle": true}
+{"ts": "2026-12-15 05:29:50", "kind": "settle", "settled": 2, "missing": ["Бостон – Вашингтон (In Progress)", "Детройт – Бруклин (In Progress)", "Шарлотт – Торонто (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}

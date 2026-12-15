@@ -9463,8 +9463,12 @@
   "stake": 0,
   "bank": false,
   "placed": "02:29",
-  "result": null,
-  "control": true
+  "result": "проигрыш",
+  "control": true,
+  "settled_at": "2026-12-15 05:29:49",
+  "score": "133:101",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-15-3-CLEAN-hcp:ot:away:1.5",
@@ -9490,10 +9494,14 @@
   "stake": 0,
   "bank": false,
   "placed": "02:29",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "control_kind": "clean",
-  "sport": "nba"
+  "sport": "nba",
+  "settled_at": "2026-12-15 05:29:49",
+  "score": "133:101",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-15-4-CTRL-ml:ot:П2",
