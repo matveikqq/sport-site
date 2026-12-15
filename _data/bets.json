@@ -10232,12 +10232,16 @@
   "stake": 0,
   "bank": false,
   "placed": "22:22",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "close_odds": 1.92,
   "close_fair": 2.006,
   "clv_fair": -0.0878,
-  "clv_wl": -0.0729
+  "clv_wl": -0.0729,
+  "settled_at": "2026-12-16 02:12:32",
+  "score": "0:1 / 1:1",
+  "profit": 0,
+  "paper_profit": 780.0
  },
  {
   "id": "2026-12-15-13-CLEAN-ah:ft:home:1.0",
@@ -10263,14 +10267,18 @@
   "stake": 0,
   "bank": false,
   "placed": "22:22",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "football",
   "close_odds": 1.92,
   "close_fair": 2.006,
   "clv_fair": -0.0878,
-  "clv_wl": -0.0729
+  "clv_wl": -0.0729,
+  "settled_at": "2026-12-16 02:12:32",
+  "score": "0:1 / 1:1",
+  "profit": 0,
+  "paper_profit": 780.0
  },
  {
   "id": "2026-12-15-14-CTRL-ah:ft:home:3.0",
