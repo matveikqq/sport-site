@@ -300,3 +300,5 @@
 {"ts": "2026-12-15 06:29:50", "kind": "settle", "settled": 2, "missing": ["Мемфис – Голден Стэйт (In Progress)", "Хьюстон – Нью-Йорк (In Progress)", "Чикаго – Майами (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
 {"ts": "2026-12-15 07:01:01", "kind": "tick", "idle": true}
 {"ts": "2026-12-15 07:01:01", "kind": "settle", "settled": 4, "missing": ["Хьюстон – Нью-Йорк (In Progress)"], "settled_bank": 0, "settled_control": 4, "settled_paper": 0}
+{"ts": "2026-12-15 07:11:00", "kind": "tick", "idle": true}
+{"ts": "2026-12-15 07:11:01", "kind": "settle", "settled": 3, "missing": [], "settled_bank": 1, "settled_control": 2, "settled_paper": 0}
