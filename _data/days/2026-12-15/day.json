@@ -129,15 +129,233 @@
     "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png"
    ],
    "sport": "nba"
+  },
+  {
+   "n": 9,
+   "match": "Европа – Малага",
+   "league": "Испания: Кубок",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/event/17399263",
+   "espn": "all:401938086",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "CE Europa – Málaga",
+   "logos": [
+    null,
+    "https://a.espncdn.com/i/teamlogos/soccer/500/99.png"
+   ]
+  },
+  {
+   "n": 10,
+   "match": "Замора – Бетис",
+   "league": "Испания: Кубок",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/event/17399264",
+   "espn": "all:401938071",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Zamora CF – Real Betis",
+   "logos": [
+    null,
+    "https://a.espncdn.com/i/teamlogos/soccer/500/244.png"
+   ]
+  },
+  {
+   "n": 11,
+   "match": "Болонья – Палермо",
+   "league": "Италия: Кубок",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17355081",
+   "espn": "all:401912258",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Bologna – Palermo",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2923.png"
+   ]
+  },
+  {
+   "n": 12,
+   "match": "Антекера – Вильярреал",
+   "league": "Испания: Кубок",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17399285",
+   "espn": "all:401938087",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Antequera CF – Villarreal",
+   "logos": [
+    null,
+    "https://a.espncdn.com/i/teamlogos/soccer/500/102.png"
+   ]
+  },
+  {
+   "n": 13,
+   "match": "Картахена – Севилья",
+   "league": "Испания: Кубок",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17399287",
+   "espn": "all:401938072",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "FC Cartagena – Sevilla",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/5419.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/243.png"
+   ]
+  },
+  {
+   "n": 14,
+   "match": "Сарагоса – Барселона",
+   "league": "Испания: Кубок",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17380616",
+   "espn": "all:401938080",
+   "ref": "DK",
+   "weak": true,
+   "espn_names": "Real Zaragoza – Barcelona",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/91.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/83.png"
+   ]
   }
  ],
- "unmatched": [],
+ "unmatched": [
+  {
+   "match": "Al Hazem – Al Qadsiah",
+   "time": "17:50",
+   "espn": "all:401900851",
+   "odds": true,
+   "league": "Саудовская Аравия: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Ahli – Al Ettifaq",
+   "time": "20:00",
+   "espn": "all:401900854",
+   "odds": true,
+   "league": "Саудовская Аравия: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Chippa United – AmaZulu",
+   "time": "20:30",
+   "espn": "all:401901992",
+   "odds": true,
+   "league": "Южная Африка: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Durban City – Marumo Gallants",
+   "time": "20:30",
+   "espn": "all:401901988",
+   "odds": true,
+   "league": "Южная Африка: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Kaizer Chiefs – TS Galaxy FC",
+   "time": "20:30",
+   "espn": "all:401901987",
+   "odds": true,
+   "league": "Южная Африка: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Kruger United – Siwelele",
+   "time": "20:30",
+   "espn": "all:401901991",
+   "odds": true,
+   "league": "Южная Африка: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Stellenbosch – Milford FC",
+   "time": "20:30",
+   "espn": "all:401901989",
+   "odds": true,
+   "league": "Южная Африка: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Barnsley – Milton Keynes Dons",
+   "time": "22:45",
+   "espn": "all:401880825",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Doncaster Rovers – Oxford United",
+   "time": "22:45",
+   "espn": "all:401880836",
+   "odds": true,
+   "league": "Англия: Лига 1",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Peterborough United – Notts County",
+   "time": "22:45",
+   "espn": "all:401880818",
+   "odds": true,
+   "league": "Англия: Лига 1",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Colchester United – Port Vale",
+   "time": "22:45",
+   "espn": "all:401881345",
+   "odds": true,
+   "league": "Англия: Лига 2",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Barrow – Forest Green Rovers",
+   "time": "22:45",
+   "espn": "all:401889241",
+   "odds": true,
+   "league": "Англия: Национальная Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Dunfermline Athletic – Greenock Morton",
+   "time": "22:45",
+   "espn": "all:401878520",
+   "odds": true,
+   "league": "Шотландия: Чемпионшип",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Manchester City – Bradford City",
+   "time": "23:00",
+   "espn": "all:401932185",
+   "odds": true,
+   "league": "Англия: Кубок Лиги",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Chanmari FC – Gokulam Kerala FC",
+   "time": "13:30",
+   "espn": "all:401930671",
+   "odds": false,
+   "league": "Индия: I-Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Nagaland United SC – Sreenidi Deccan FC",
+   "time": "16:00",
+   "espn": "all:401930670",
+   "odds": false,
+   "league": "Индия: I-Лига",
+   "reason": "турнир вне списка"
+  }
+ ],
  "funnel": {
   "football": {
-   "espn": 0,
-   "matched": 0,
-   "allowed": 0,
-   "planned": 0
+   "espn": 22,
+   "matched": 21,
+   "allowed": 6,
+   "planned": 6
   },
   "nba": {
    "espn": 11,
@@ -145,6 +363,5 @@
    "allowed": 11,
    "planned": 8
   }
- },
- "nba_only": true
+ }
 }
