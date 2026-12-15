@@ -1,0 +1,54 @@
+{
+ "date": "16.12.2026",
+ "title": "16 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Кливленд – Сан-Антонио",
+   "league": "США: NBA",
+   "time": "04:00",
+   "url": "https://winline.ru/stavki/event/17405922",
+   "espn": "nba:401910115",
+   "ref": "DK",
+   "weak": true,
+   "espn_names": "Cleveland Cavaliers – San Antonio Spurs",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 2,
+   "match": "Портленд – Денвер",
+   "league": "США: NBA",
+   "time": "07:00",
+   "url": "https://winline.ru/stavki/event/17406284",
+   "espn": "nba:401910116",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Portland Trail Blazers – Denver Nuggets",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
+   ],
+   "sport": "nba"
+  }
+ ],
+ "unmatched": [],
+ "funnel": {
+  "football": {
+   "espn": 0,
+   "matched": 0,
+   "allowed": 0,
+   "planned": 0
+  },
+  "nba": {
+   "espn": 2,
+   "matched": 2,
+   "allowed": 2,
+   "planned": 2
+  }
+ },
+ "nba_only": true
+}
