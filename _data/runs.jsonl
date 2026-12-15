@@ -395,3 +395,5 @@
 {"ts": "2026-12-16 01:42:32", "kind": "settle", "settled": 2, "missing": ["Картахена – Севилья (Shootout)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
 {"ts": "2026-12-16 01:52:31", "kind": "tick", "idle": true}
 {"ts": "2026-12-16 01:52:32", "kind": "settle", "settled": 0, "missing": ["Картахена – Севилья (Shootout)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-16 02:02:34", "kind": "tick", "results": [{"n": 2, "mode": "A", "status": "ok", "note": ""}]}
+{"ts": "2026-12-16 02:02:34", "kind": "settle", "settled": 0, "missing": ["Картахена – Севилья (Shootout)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
