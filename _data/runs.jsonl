@@ -276,3 +276,5 @@
 {"ts": "2026-12-15 04:19:50", "kind": "tick", "idle": true}
 {"ts": "2026-12-15 04:29:49", "kind": "tick", "idle": true}
 {"ts": "2026-12-15 04:39:49", "kind": "tick", "idle": true}
+{"ts": "2026-12-15 04:49:50", "kind": "tick", "idle": true}
+{"ts": "2026-12-15 04:49:50", "kind": "settle", "settled": 0, "missing": ["Детройт – Бруклин (In Progress)", "Орландо – Филадельфия (In Progress)", "Шарлотт – Торонто (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
