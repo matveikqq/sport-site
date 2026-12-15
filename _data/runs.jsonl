@@ -302,3 +302,4 @@
 {"ts": "2026-12-15 07:01:01", "kind": "settle", "settled": 4, "missing": ["Хьюстон – Нью-Йорк (In Progress)"], "settled_bank": 0, "settled_control": 4, "settled_paper": 0}
 {"ts": "2026-12-15 07:11:00", "kind": "tick", "idle": true}
 {"ts": "2026-12-15 07:11:01", "kind": "settle", "settled": 3, "missing": [], "settled_bank": 1, "settled_control": 2, "settled_paper": 0}
+{"ts": "2026-12-15 07:21:00", "kind": "tick", "idle": true}
