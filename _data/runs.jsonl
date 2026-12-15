@@ -377,3 +377,4 @@
 {"ts": "2026-12-15 23:52:31", "kind": "tick", "idle": true}
 {"ts": "2026-12-16 00:02:34", "kind": "night_nba", "planned": 2}
 {"ts": "2026-12-16 00:02:37", "kind": "tick", "results": [{"n": 1, "mode": "A", "status": "ok", "note": ""}]}
+{"ts": "2026-12-16 00:12:31", "kind": "tick", "idle": true}
