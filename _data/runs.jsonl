@@ -385,3 +385,5 @@
 {"ts": "2026-12-16 00:52:32", "kind": "settle", "settled": 2, "missing": ["Антекера – Вильярреал (End of Regulation)", "Болонья – Палермо (Shootout)", "Картахена – Севилья (Second Half)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
 {"ts": "2026-12-16 01:02:32", "kind": "tick", "idle": true}
 {"ts": "2026-12-16 01:02:32", "kind": "settle", "settled": 0, "missing": ["Антекера – Вильярреал (Overtime)", "Болонья – Палермо (Shootout)", "Картахена – Севилья (Overtime)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-16 01:12:31", "kind": "tick", "idle": true}
+{"ts": "2026-12-16 01:12:35", "kind": "settle", "settled": 2, "missing": ["Антекера – Вильярреал (Extra Time Halftime)", "Картахена – Севилья (Overtime)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
