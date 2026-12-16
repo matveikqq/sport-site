@@ -92,5 +92,74 @@
    "picks": []
   }
  },
- "V": {}
+ "V": {
+  "1": {
+   "time": "03:47",
+   "probs": {
+    "tot:ot:all:u:223.5": 0.53482,
+    "tot:ot:all:u:224.5": 0.55746,
+    "tot:ot:all:u:222.5": 0.51207,
+    "tot:ot:all:u:218.5": 0.4214,
+    "tot:ot:all:u:219.5": 0.44386,
+    "tot:ot:all:u:220.5": 0.46651,
+    "tot:ot:all:u:221.5": 0.48927,
+    "hcp:ot:away:-3.5": 0.51308,
+    "ml:ot:П2": 0.60681,
+    "hcp:ot:away:-1.5": 0.57904,
+    "hcp:ot:away:-2.5": 0.54622,
+    "hcp:ot:away:-4.5": 0.47984,
+    "hcp:ot:away:-5.5": 0.44675,
+    "hcp:ot:home:3.5": 0.48692,
+    "hcp:ot:home:6.5": 0.58598,
+    "hcp:ot:home:5.5": 0.55325,
+    "hcp:ot:away:-6.5": 0.41402,
+    "ml:ot:П1": 0.39319,
+    "hcp:ot:home:4.5": 0.52016,
+    "hcp:ot:home:2.5": 0.45378,
+    "hcp:ot:home:1.5": 0.42096,
+    "tot:ot:all:o:223.5": 0.46518,
+    "tot:ot:all:o:221.5": 0.51073,
+    "tot:ot:all:o:218.5": 0.5786,
+    "tot:ot:all:o:219.5": 0.55614,
+    "tot:ot:all:o:220.5": 0.53349,
+    "tot:ot:all:o:222.5": 0.48793,
+    "tot:ot:all:o:224.5": 0.44254
+   },
+   "odds": {
+    "tot:ot:all:u:223.5": 1.94,
+    "tot:ot:all:u:224.5": 1.83,
+    "tot:ot:all:u:222.5": 1.98,
+    "tot:ot:all:u:218.5": 2.4,
+    "tot:ot:all:u:219.5": 2.27,
+    "tot:ot:all:u:220.5": 2.15,
+    "tot:ot:all:u:221.5": 2.05,
+    "hcp:ot:away:-3.5": 1.91,
+    "ml:ot:П2": 1.6,
+    "hcp:ot:away:-1.5": 1.67,
+    "hcp:ot:away:-2.5": 1.76,
+    "hcp:ot:away:-4.5": 1.99,
+    "hcp:ot:away:-5.5": 2.11,
+    "hcp:ot:home:3.5": 1.91,
+    "hcp:ot:home:6.5": 1.58,
+    "hcp:ot:home:5.5": 1.67,
+    "hcp:ot:away:-6.5": 2.23,
+    "ml:ot:П1": 2.34,
+    "hcp:ot:home:4.5": 1.76,
+    "hcp:ot:home:2.5": 1.99,
+    "hcp:ot:home:1.5": 2.11,
+    "tot:ot:all:o:223.5": 1.88,
+    "tot:ot:all:o:221.5": 1.71,
+    "tot:ot:all:o:218.5": 1.5,
+    "tot:ot:all:o:219.5": 1.56,
+    "tot:ot:all:o:220.5": 1.62,
+    "tot:ot:all:o:222.5": 1.76,
+    "tot:ot:all:o:224.5": 1.9
+   },
+   "px": [
+    0.3932,
+    0.0,
+    0.6068
+   ]
+  }
+ }
 }
