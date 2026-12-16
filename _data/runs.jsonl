@@ -536,3 +536,4 @@
 {"ts": "2026-12-17 01:14:14", "kind": "settle", "settled": 0, "missing": ["Наполи – Фиорентина (Shootout)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-17 01:24:13", "kind": "tick", "idle": true}
 {"ts": "2026-12-17 01:24:14", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
+{"ts": "2026-12-17 01:34:13", "kind": "tick", "idle": true}
