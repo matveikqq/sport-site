@@ -431,3 +431,5 @@
 {"ts": "2026-12-16 06:42:08", "kind": "tick", "idle": true}
 {"ts": "2026-12-16 06:42:08", "kind": "settle", "settled": 0, "missing": ["Кливленд – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-16 06:47:11", "kind": "tick", "results": [{"n": 2, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-16 06:47:11", "kickoff": "07:00"}]}
+{"ts": "2026-12-16 06:52:07", "kind": "tick", "idle": true}
+{"ts": "2026-12-16 06:52:07", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
