@@ -1,0 +1,46 @@
+{
+ "mode": "B",
+ "n": 1,
+ "time": "03:32",
+ "ref_kind": "внутренний",
+ "px": [
+  0.3787,
+  0.0,
+  0.6213
+ ],
+ "lam": [
+  0.0,
+  0.0
+ ],
+ "resid": 0.0,
+ "steam": null,
+ "wl_margin": 0.052,
+ "n_markets": 46,
+ "model_low": true,
+ "rows": [
+  {
+   "key": "ml:ot:П1",
+   "label": "П1 (с ОТ)",
+   "grp": "main",
+   "odds": 2.51,
+   "fair": 2.641,
+   "ev": -0.0494,
+   "p": 0.37871,
+   "tactics": [],
+   "drift": -0.1034,
+   "picked": false
+  },
+  {
+   "key": "ml:ot:П2",
+   "label": "П2 (с ОТ)",
+   "grp": "main",
+   "odds": 1.53,
+   "fair": 1.61,
+   "ev": -0.0494,
+   "p": 0.62129,
+   "tactics": [],
+   "drift": 0.063,
+   "picked": false
+  }
+ ]
+}

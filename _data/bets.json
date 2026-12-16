@@ -10351,5 +10351,61 @@
   "score": "0:3 / 0:3",
   "profit": 0,
   "paper_profit": 0
+ },
+ {
+  "id": "2026-12-16-1-CTRL-ml:ot:П1",
+  "day": "2026-12-16",
+  "n": 1,
+  "match": "Кливленд – Сан-Антонио",
+  "league": "США: NBA",
+  "kickoff": "04:00",
+  "espn": "nba:401910115",
+  "key": "ml:ot:П1",
+  "label": "П1 (с ОТ)",
+  "grp": "main",
+  "odds": 2.51,
+  "p": 0.37871,
+  "push": 0.0,
+  "fair": 2.641,
+  "ev": -0.0494,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внутренний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:32",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-16-1-CLEAN-ml:ot:П2",
+  "day": "2026-12-16",
+  "n": 1,
+  "match": "Кливленд – Сан-Антонио",
+  "league": "США: NBA",
+  "kickoff": "04:00",
+  "espn": "nba:401910115",
+  "key": "ml:ot:П2",
+  "label": "П2 (с ОТ)",
+  "grp": "main",
+  "odds": 1.53,
+  "p": 0.62129,
+  "push": 0.0,
+  "fair": 1.61,
+  "ev": -0.0494,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внутренний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:32",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
