@@ -4,5 +4,5 @@
  "sent": [
   "запуск снимков упал: TimeoutError: _ssl.c:1001: The handshake operation timed out"
  ],
- "active": true
+ "active": false
 }
