@@ -10415,5 +10415,61 @@
   "close_fair": 1.648,
   "clv_fair": -0.0716,
   "clv_wl": -0.0438
+ },
+ {
+  "id": "2026-12-16-2-CTRL-hcp:ot:away:-2.5",
+  "day": "2026-12-16",
+  "n": 2,
+  "match": "Портленд – Денвер",
+  "league": "США: NBA",
+  "kickoff": "07:00",
+  "espn": "nba:401910116",
+  "key": "hcp:ot:away:-2.5",
+  "label": "Ф2 (-2.5) с ОТ",
+  "grp": "line",
+  "odds": 1.93,
+  "p": 0.50654,
+  "push": 0.0,
+  "fair": 1.974,
+  "ev": -0.0224,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "06:22",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-16-2-CLEAN-hcp:ot:away:-2.5",
+  "day": "2026-12-16",
+  "n": 2,
+  "match": "Портленд – Денвер",
+  "league": "США: NBA",
+  "kickoff": "07:00",
+  "espn": "nba:401910116",
+  "key": "hcp:ot:away:-2.5",
+  "label": "Ф2 (-2.5) с ОТ",
+  "grp": "line",
+  "odds": 1.93,
+  "p": 0.50654,
+  "push": 0.0,
+  "fair": 1.974,
+  "ev": -0.0224,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "06:22",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
