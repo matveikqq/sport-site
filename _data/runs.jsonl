@@ -528,3 +528,5 @@
 {"ts": "2026-12-17 00:24:13", "kind": "tick", "idle": true}
 {"ts": "2026-12-17 00:34:13", "kind": "tick", "idle": true}
 {"ts": "2026-12-17 00:44:13", "kind": "tick", "idle": true}
+{"ts": "2026-12-17 00:54:13", "kind": "tick", "idle": true}
+{"ts": "2026-12-17 00:54:15", "kind": "settle", "settled": 5, "missing": ["Мирандес – Депортиво Ла-Корунья (Second Half)", "Наполи – Фиорентина (Second Half)", "Сант-Андреу – Валенсия (Second Half)"], "settled_bank": 1, "settled_control": 4, "settled_paper": 0}

@@ -10584,14 +10584,18 @@
   "stake": 1000,
   "bank": true,
   "placed": "22:24",
-  "result": null,
+  "result": "проигрыш",
   "book": "s1",
   "avail_at_decision": 6180.0,
   "day_count_at_decision": 0,
   "close_odds": 1.79,
   "close_fair": 1.693,
   "clv_fair": 0.0461,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-17 00:54:13",
+  "score": "0:1 / 0:5",
+  "profit": -1000,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-16-7-CTRL-bt:Да:o:2.5",
@@ -10617,12 +10621,16 @@
   "stake": 0,
   "bank": false,
   "placed": "22:24",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "close_odds": 2.6,
   "close_fair": 2.452,
   "clv_fair": 0.0603,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-17 00:54:13",
+  "score": "0:1 / 0:5",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-16-7-CLEAN-ah:ft:home:3.0",
@@ -10648,14 +10656,18 @@
   "stake": 0,
   "bank": false,
   "placed": "22:24",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "football",
   "close_odds": 1.79,
   "close_fair": 1.693,
   "clv_fair": 0.0461,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-17 00:54:13",
+  "score": "0:1 / 0:5",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-16-8-CTRL-ah:ft:away:0.0",
@@ -10745,12 +10757,16 @@
   "stake": 0,
   "bank": false,
   "placed": "22:24",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "close_odds": 2.1,
   "close_fair": 2.171,
   "clv_fair": -0.0328,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-17 00:54:13",
+  "score": "0:0 / 2:1",
+  "profit": 0,
+  "paper_profit": 1100.0
  },
  {
   "id": "2026-12-16-9-CLEAN-tot:ft:away:u:1.5",
@@ -10776,14 +10792,18 @@
   "stake": 0,
   "bank": false,
   "placed": "22:24",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "football",
   "close_odds": 2.1,
   "close_fair": 2.171,
   "clv_fair": -0.0328,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-17 00:54:13",
+  "score": "0:0 / 2:1",
+  "profit": 0,
+  "paper_profit": 1100.0
  },
  {
   "id": "2026-12-16-10-s1-btts:ft:Нет",
