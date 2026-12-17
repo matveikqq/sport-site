@@ -1,0 +1,70 @@
+{
+ "date": "18.12.2026",
+ "title": "18 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Индиана – Портленд",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/event/17421492",
+   "espn": "nba:401910130",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Indiana Pacers – Portland Trail Blazers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 2,
+   "match": "Филадельфия – Даллас",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/event/17420856",
+   "espn": "nba:401910131",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Philadelphia 76ers – Dallas Mavericks",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 3,
+   "match": "Денвер – Атланта",
+   "league": "США: NBA",
+   "time": "05:00",
+   "url": "https://winline.ru/stavki/event/17420870",
+   "espn": "nba:401910132",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Denver Nuggets – Atlanta Hawks",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png"
+   ],
+   "sport": "nba"
+  }
+ ],
+ "unmatched": [],
+ "funnel": {
+  "football": {
+   "espn": 0,
+   "matched": 0,
+   "allowed": 0,
+   "planned": 0
+  },
+  "nba": {
+   "espn": 3,
+   "matched": 3,
+   "allowed": 3,
+   "planned": 3
+  }
+ },
+ "nba_only": true
+}
