@@ -11495,14 +11495,18 @@
   "stake": 1000,
   "bank": true,
   "placed": "03:29",
-  "result": null,
+  "result": "проигрыш",
   "book": "nba_s1",
   "avail_at_decision": 7880.0,
   "day_count_at_decision": 1,
   "close_odds": 1.86,
   "close_fair": 1.735,
   "clv_fair": 0.0723,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-17 06:29:25",
+  "score": "131:96",
+  "profit": -1000,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-17-8-CTRL-hcp:ot:away:1.5",
@@ -11528,12 +11532,16 @@
   "stake": 0,
   "bank": false,
   "placed": "03:29",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "close_odds": 1.86,
   "close_fair": 1.735,
   "clv_fair": 0.0723,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-17 06:29:25",
+  "score": "131:96",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-17-8-CLEAN-hcp:ot:away:1.5",
@@ -11559,13 +11567,17 @@
   "stake": 0,
   "bank": false,
   "placed": "03:29",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "nba",
   "close_odds": 1.86,
   "close_fair": 1.735,
   "clv_fair": 0.0723,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-17 06:29:25",
+  "score": "131:96",
+  "profit": 0,
+  "paper_profit": -1000
  }
 ]
