@@ -129,15 +129,228 @@
     "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png"
    ],
    "sport": "nba"
+  },
+  {
+   "n": 9,
+   "match": "Кадис – Спортинг Хихон",
+   "league": "Испания: Кубок",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/event/17414275",
+   "espn": "all:401938068",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Cádiz – Sporting Gijón",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3788.png"
+   ]
+  },
+  {
+   "n": 10,
+   "match": "Андорра – Тенерифе",
+   "league": "Испания: Кубок",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/event/17414276",
+   "espn": "all:401938073",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "FC Andorra – Tenerife",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/20179.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/245.png"
+   ]
+  },
+  {
+   "n": 11,
+   "match": "Аякс – Хетафе",
+   "league": "Международные (клубы): Лига Конференций",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17375864",
+   "espn": "all:401915731",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Ajax Amsterdam – Getafe",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png"
+   ]
+  },
+  {
+   "n": 12,
+   "match": "Монако – Линкольн",
+   "league": "Международные (клубы): Лига Конференций",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17375862",
+   "espn": "all:401915627",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "AS Monaco – Lincoln Red Imps",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/17856.png"
+   ]
+  },
+  {
+   "n": 13,
+   "match": "Аталанта – Мьельбю",
+   "league": "Международные (клубы): Лига Конференций",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17375863",
+   "espn": "all:401915626",
+   "ref": "DK",
+   "weak": true,
+   "espn_names": "Atalanta – Mjällby AIF",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/20301.png"
+   ]
+  },
+  {
+   "n": 14,
+   "match": "Гранада – Атлетик Бильбао",
+   "league": "Испания: Кубок",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17414274",
+   "espn": "all:401938070",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Granada – Athletic Club",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3747.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/93.png"
+   ]
+  },
+  {
+   "n": 15,
+   "match": "Реал Авила – Реал М",
+   "league": "Испания: Кубок",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17414953",
+   "espn": "all:401938083",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Real Ávila – Real Madrid",
+   "logos": [
+    null,
+    "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
+   ]
   }
  ],
- "unmatched": [],
+ "unmatched": [
+  {
+   "match": "Mumbai City FC – Mohun Bagan Super Giant",
+   "time": "14:30",
+   "espn": "all:401925385",
+   "odds": true,
+   "league": "Индия: Суперлига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Bengaluru FC – East Bengal FC",
+   "time": "17:00",
+   "espn": "all:401925384",
+   "odds": true,
+   "league": "Индия: Суперлига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Riyadh – Al Ittihad",
+   "time": "17:45",
+   "espn": "all:401900848",
+   "odds": true,
+   "league": "Саудовская Аравия: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Hilal – Abha",
+   "time": "19:00",
+   "espn": "all:401900850",
+   "odds": true,
+   "league": "Саудовская Аравия: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Kongsvinger – Hamarkameratene",
+   "time": "20:00",
+   "espn": "all:401933619",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Excelsior '31 – NEC Nijmegen",
+   "time": "20:45",
+   "espn": "all:401932627",
+   "odds": true,
+   "league": "Нидерланды: Кубок",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Uniao Leiria – FC Porto",
+   "time": "22:00",
+   "espn": "all:401931828",
+   "odds": true,
+   "league": "Португалия: Кубок",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Braga – Egnatia",
+   "time": "23:00",
+   "espn": "all:401915614",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Inter D'Escaldes – AGF",
+   "time": "23:00",
+   "espn": "all:401915619",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Red Star Belgrade – Trabzonspor",
+   "time": "23:00",
+   "espn": "all:401915622",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Universitatea Craiova – F.C. København",
+   "time": "23:00",
+   "espn": "all:401915613",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Fleetwood Town – Everton",
+   "time": "23:00",
+   "espn": "all:401932186",
+   "odds": true,
+   "league": "Англия: Кубок Лиги",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Crewe Alexandra – Salford City",
+   "time": "23:00",
+   "espn": "all:401881214",
+   "odds": true,
+   "league": "Англия: Лига 2",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Benfica – Tondela",
+   "time": "23:45",
+   "espn": "all:401931837",
+   "odds": true,
+   "league": "Португалия: Кубок",
+   "reason": "турнир вне списка"
+  }
+ ],
  "funnel": {
   "football": {
-   "espn": 0,
-   "matched": 0,
-   "allowed": 0,
-   "planned": 0
+   "espn": 32,
+   "matched": 27,
+   "allowed": 18,
+   "planned": 7
   },
   "nba": {
    "espn": 13,
@@ -145,6 +358,5 @@
    "allowed": 13,
    "planned": 8
   }
- },
- "nba_only": true
+ }
 }
