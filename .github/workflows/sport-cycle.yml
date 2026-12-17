@@ -73,24 +73,34 @@ jobs:
           # run_stage <stage> <critical:0|1> <cmd...>
           run_stage() {
             local st="$1" crit="$2"; shift 2
-            local rc=0
-            if "$@"; then
-              if [ "${FAILS[$st]}" -ge 2 ] || { [ "$crit" -eq 1 ] && [ "${FAILS[$st]}" -ge 1 ]; }; then
+            local rc=0 err_log err_tail msg
+            err_log=$(mktemp "${RUNNER_TEMP:-/tmp}/stage-err.XXXXXX")
+            if "$@" >"$err_log" 2>&1; then
+              cat "$err_log"
+              rm -f "$err_log"
+              if [ "${FAILS[$st]}" -ge 1 ]; then
                 tg_note "✅ Этап ${st} восстановился (было сбоев подряд: ${FAILS[$st]})."
               fi
               FAILS[$st]=0
               return 0
             else
               rc=$?
+              cat "$err_log"
+              err_tail=$(tail -n 20 "$err_log" | tr -d '\r' | head -c 2500)
+              rm -f "$err_log"
               FAILS[$st]=$(( FAILS[$st] + 1 ))
               if [ "$crit" -eq 1 ] || [ "${FAILS[$st]}" -ge 2 ]; then
                 SHIFT_FAILED=1
                 echo "::error::Этап ${st} завершился с кодом ${rc} (сбоев подряд: ${FAILS[$st]})"
-                if [ "${FAILS[$st]}" -eq 1 ] || [ "${FAILS[$st]}" -eq 2 ]; then
-                  tg_note "⚠️ Сбой этапа ${st} (код ${rc}, подряд: ${FAILS[$st]}). Цикл продолжается."
-                fi
               else
                 echo "::warning::Разовый сбой этапа ${st} (код ${rc}), следующая попытка через 10 мин"
+              fi
+              if [ "${FAILS[$st]}" -le 2 ] || [ $(( FAILS[$st] % 6 )) -eq 0 ]; then
+                msg="⚠️ Сбой этапа ${st} (код ${rc}, подряд: ${FAILS[$st]}). Цикл продолжается."
+                if [ -n "$err_tail" ]; then
+                  msg="${msg}"$'\n\n'"${err_tail}"
+                fi
+                tg_note "$msg"
               fi
               return "$rc"
             fi
@@ -221,7 +231,11 @@ jobs:
 
           # У последнего прохода нет следующего тика: одна попытка перед выходом.
           if (( pending_export || pending_push )); then
-            sync_pending || { echo "::error::Смена завершена с неопубликованными данными"; exit 1; }
+            sync_pending || {
+              echo "::error::Смена завершена с неопубликованными данными"
+              tg_note "⚠️ Смена на GitHub завершена с неопубликованными данными — проверь логи."
+              exit 1
+            }
           fi
           if [ "$SHIFT_FAILED" -ne 0 ]; then
             echo "::error::В ходе 5-часовой смены были зафиксированы сбои"

@@ -35,7 +35,7 @@ def _page(items, page, size):
 def _pager(prefix, page, pages):
     if pages <= 1: return []
     row = []
-    if page > 1: row.append(("‹", f"{prefix}:{page - 1}"))
+    if page > 1: row.append(("‹", prefix if page - 1 == 1 else f"{prefix}:{page - 1}"))
     row.append((f"{page}/{pages}", "noop"))
     if page < pages: row.append(("›", f"{prefix}:{page + 1}"))
     return [row]
@@ -105,7 +105,7 @@ def _list_screen(now, args, name, title, lead, rows_fn, none_text, other):
     if pages > 1:
         a = (page - 1) * PAGE + 1
         L += ["", f"Показаны {a}–{a + len(items) - 1} из {len(rows)}."]
-    kb = _pager(name, page, pages) + [[other, ("⚽ Матчи", "day")], [("🔄 Обновить", f"{name}:{page}"), MENU_ROW]]
+    kb = _pager(name, page, pages) + [[other, ("⚽ Матчи", "day")], [("🔄 Обновить", f"{name}:{page}" if page > 1 else name), MENU_ROW]]
     return "\n".join(L), kb
 
 def top(now, args):
@@ -197,8 +197,9 @@ def match(now, args):
             L.append(f"<b>Все рынки</b> ({len(it['rows'])})")
             L += [_row(r, fair=True) for r in items]
             pager = _pager(f"m:{d}:{n}:a", page, pages)
-    tabs = [(("• " if tab == t else "") + name, f"m:{d}:{n}:{t}") for t, name in (("v", "Выгодные"), ("k", "Основные"), ("a", "Все"))]
-    act = [("🔄 Обновить", f"m:{d}:{n}:{tab}:{page}")]
+    tabs = [(("• " if tab == t else "") + name, f"m:{d}:{n}" if t == "v" else f"m:{d}:{n}:{t}") for t, name in (("v", "Выгодные"), ("k", "Основные"), ("a", "Все"))]
+    refresh = f"m:{d}:{n}:a:{page}" if tab == "a" and page > 1 else (f"m:{d}:{n}" if tab == "v" else f"m:{d}:{n}:{tab}")
+    act = [("🔄 Обновить", refresh)]
     if str(m.get("url", "")).startswith("http"): act.append(("Winline", m["url"]))
     return "\n".join(L), [tabs] + pager + [act, [("‹ Матчи", f"day:{d}"), MENU_ROW]]
 
@@ -243,7 +244,7 @@ def bets(now, args):
             if b.get("clv_fair") is not None: L.append(f"обгон закрытия {mark(b['clv_fair'])} {pct(b['clv_fair'])}")
     on = lambda key, name: (("• " if f == key else "") + name, f"bets:{key}")
     kb = [[on("o", "⏳ Открытые"), on("a", "Все")], [on("w", "✅ Выигрыши"), on("l", "❌ Проигрыши")]] + _pager(f"bets:{f}", page, pages)
-    kb.append([("🔄 Обновить", f"bets:{f}:{page}"), MENU_ROW])
+    kb.append([("🔄 Обновить", f"bets:{f}:{page}" if page > 1 else f"bets:{f}"), MENU_ROW])
     return "\n".join(L), kb
 
 def bank(now, args):
