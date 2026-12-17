@@ -575,3 +575,5 @@
 {"ts": "2026-12-17 05:49:26", "kind": "settle", "settled": 2, "missing": ["Бруклин – Даллас (In Progress)", "Торонто – Сан-Антонио (In Progress)", "Чикаго – Юта (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
 {"ts": "2026-12-17 05:59:25", "kind": "tick", "idle": true}
 {"ts": "2026-12-17 05:59:26", "kind": "settle", "settled": 2, "missing": ["Бруклин – Даллас (In Progress)", "Чикаго – Юта (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
+{"ts": "2026-12-17 06:09:25", "kind": "tick", "idle": true}
+{"ts": "2026-12-17 06:09:26", "kind": "settle", "settled": 2, "missing": ["Чикаго – Юта (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
