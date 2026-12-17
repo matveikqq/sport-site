@@ -565,3 +565,5 @@
 {"ts": "2026-12-17 04:59:26", "kind": "settle", "settled": 0, "missing": ["Бостон – Вашингтон (In Progress)", "Детройт – Финикс (In Progress)", "Индиана – Голден Стэйт (In Progress)", "Орландо – Кливленд (In Progress)", "Шарлотт – Л-А Клипперс (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-17 05:09:25", "kind": "tick", "idle": true}
 {"ts": "2026-12-17 05:09:27", "kind": "settle", "settled": 0, "missing": ["Бостон – Вашингтон (In Progress)", "Детройт – Финикс (In Progress)", "Индиана – Голден Стэйт (In Progress)", "Орландо – Кливленд (In Progress)", "Шарлотт – Л-А Клипперс (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-17 05:19:26", "kind": "tick", "idle": true}
+{"ts": "2026-12-17 05:19:28", "kind": "settle", "settled": 2, "missing": ["Бостон – Вашингтон (In Progress)", "Бруклин – Даллас (In Progress)", "Детройт – Финикс (In Progress)", "Индиана – Голден Стэйт (In Progress)", "Орландо – Кливленд (In Progress)", "Торонто – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
