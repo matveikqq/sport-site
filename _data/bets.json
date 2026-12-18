@@ -11788,5 +11788,61 @@
   "close_fair": 1.966,
   "clv_fair": -0.059,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-18-3-CTRL-ml:ot:П2",
+  "day": "2026-12-18",
+  "n": 3,
+  "match": "Денвер – Атланта",
+  "league": "США: NBA",
+  "kickoff": "05:00",
+  "espn": "nba:401910132",
+  "key": "ml:ot:П2",
+  "label": "П2 (с ОТ)",
+  "grp": "main",
+  "odds": 2.5,
+  "p": 0.38549,
+  "push": 0.0,
+  "fair": 2.594,
+  "ev": -0.0363,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "04:25",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-18-3-CLEAN-hcp:ot:away:4.5",
+  "day": "2026-12-18",
+  "n": 3,
+  "match": "Денвер – Атланта",
+  "league": "США: NBA",
+  "kickoff": "05:00",
+  "espn": "nba:401910132",
+  "key": "hcp:ot:away:4.5",
+  "label": "Ф2 (+4.5) с ОТ",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.50432,
+  "push": 0.0,
+  "fair": 1.983,
+  "ev": -0.0367,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "04:25",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
