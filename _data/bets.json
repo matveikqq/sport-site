@@ -11876,5 +11876,61 @@
   "score": "115:122",
   "profit": 0,
   "paper_profit": 910.0
+ },
+ {
+  "id": "2026-12-18-4-CTRL-tot:ft:all:o:3.0",
+  "day": "2026-12-18",
+  "n": 4,
+  "match": "Фрозиноне – Лацио",
+  "league": "Италия: Серия A",
+  "kickoff": "20:30",
+  "espn": "all:401875016",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.55,
+  "p": 0.49742,
+  "push": 0.21028,
+  "fair": 1.588,
+  "ev": -0.0187,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "19:51",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-18-4-CLEAN-tot:ft:all:o:3.0",
+  "day": "2026-12-18",
+  "n": 4,
+  "match": "Фрозиноне – Лацио",
+  "league": "Италия: Серия A",
+  "kickoff": "20:30",
+  "espn": "all:401875016",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.55,
+  "p": 0.49742,
+  "push": 0.21028,
+  "fair": 1.588,
+  "ev": -0.0187,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "19:51",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
