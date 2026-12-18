@@ -12004,5 +12004,61 @@
   "close_fair": 1.741,
   "clv_fair": -0.0183,
   "clv_wl": 0.018
+ },
+ {
+  "id": "2026-12-18-6-CTRL-ah:ft:away:2.0",
+  "day": "2026-12-18",
+  "n": 6,
+  "match": "Бавария – Вердер Бремен",
+  "league": "Германия: Бундеслига",
+  "kickoff": "22:30",
+  "espn": "all:401884700",
+  "key": "ah:ft:away:2.0",
+  "label": "Ф2 (+2.0)",
+  "grp": "line",
+  "odds": 1.89,
+  "p": 0.42718,
+  "push": 0.1941,
+  "fair": 1.887,
+  "ev": 0.0015,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "21:57",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-18-6-CLEAN-ah:ft:away:2.0",
+  "day": "2026-12-18",
+  "n": 6,
+  "match": "Бавария – Вердер Бремен",
+  "league": "Германия: Бундеслига",
+  "kickoff": "22:30",
+  "espn": "all:401884700",
+  "key": "ah:ft:away:2.0",
+  "label": "Ф2 (+2.0)",
+  "grp": "line",
+  "odds": 1.89,
+  "p": 0.42718,
+  "push": 0.1941,
+  "fair": 1.887,
+  "ev": 0.0015,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "21:57",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
