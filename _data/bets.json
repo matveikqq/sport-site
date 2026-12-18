@@ -11940,5 +11940,61 @@
   "close_fair": 1.52,
   "clv_fair": 0.0155,
   "clv_wl": 0.0544
+ },
+ {
+  "id": "2026-12-18-5-CTRL-tot:ft:all:u:3.0",
+  "day": "2026-12-18",
+  "n": 5,
+  "match": "Телстар – Виллем 2",
+  "league": "Нидерланды: Высшая Лига",
+  "kickoff": "22:00",
+  "espn": "all:401875503",
+  "key": "tot:ft:all:u:3.0",
+  "label": "ТМ 3.0",
+  "grp": "line",
+  "odds": 1.7,
+  "p": 0.44591,
+  "push": 0.22366,
+  "fair": 1.741,
+  "ev": -0.0183,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "21:27",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-18-5-CLEAN-tot:ft:all:u:3.0",
+  "day": "2026-12-18",
+  "n": 5,
+  "match": "Телстар – Виллем 2",
+  "league": "Нидерланды: Высшая Лига",
+  "kickoff": "22:00",
+  "espn": "all:401875503",
+  "key": "tot:ft:all:u:3.0",
+  "label": "ТМ 3.0",
+  "grp": "line",
+  "odds": 1.7,
+  "p": 0.44591,
+  "push": 0.22366,
+  "fair": 1.741,
+  "ev": -0.0183,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "21:27",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
