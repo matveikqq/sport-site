@@ -1,0 +1,150 @@
+{
+ "date": "19.12.2026",
+ "title": "19 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Шарлотт – Оклахома",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/event/17427226",
+   "espn": "nba:401910133",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Charlotte Hornets – Oklahoma City Thunder",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 2,
+   "match": "Вашингтон – Нью-Йорк",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/event/17427081",
+   "espn": "nba:401910135",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Washington Wizards – New York Knicks",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 3,
+   "match": "Торонто – Голден Стэйт",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/event/17428412",
+   "espn": "nba:401910139",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Toronto Raptors – Golden State Warriors",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 4,
+   "match": "Бостон – Юта",
+   "league": "США: NBA",
+   "time": "03:30",
+   "url": "https://winline.ru/stavki/event/17428179",
+   "espn": "nba:401910136",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Boston Celtics – Utah Jazz",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 5,
+   "match": "Бруклин – Орландо",
+   "league": "США: NBA",
+   "time": "03:30",
+   "url": "https://winline.ru/stavki/event/17421978",
+   "espn": "nba:401910137",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Brooklyn Nets – Orlando Magic",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 6,
+   "match": "Детройт – Кливленд",
+   "league": "США: NBA",
+   "time": "03:30",
+   "url": "https://winline.ru/stavki/event/17428140",
+   "espn": "nba:401910138",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Detroit Pistons – Cleveland Cavaliers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 7,
+   "match": "Майами – Л-А Клипперс",
+   "league": "США: NBA",
+   "time": "04:00",
+   "url": "https://winline.ru/stavki/event/17428061",
+   "espn": "nba:401910134",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Miami Heat – LA Clippers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png"
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 8,
+   "match": "Мемфис – Хьюстон",
+   "league": "США: NBA",
+   "time": "04:00",
+   "url": "https://winline.ru/stavki/event/17427403",
+   "espn": "nba:401910140",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Memphis Grizzlies – Houston Rockets",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png"
+   ],
+   "sport": "nba"
+  }
+ ],
+ "unmatched": [],
+ "funnel": {
+  "football": {
+   "espn": 0,
+   "matched": 0,
+   "allowed": 0,
+   "planned": 0
+  },
+  "nba": {
+   "espn": 12,
+   "matched": 12,
+   "allowed": 12,
+   "planned": 8
+  }
+ },
+ "nba_only": true
+}
