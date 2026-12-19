@@ -12803,7 +12803,11 @@
   "bank": false,
   "placed": "14:53",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.87,
+  "close_fair": 1.91,
+  "clv_fair": -0.0244,
+  "clv_wl": -0.0107
  },
  {
   "id": "2026-12-19-9-CLEAN-tot:ft:all:u:4.0",
@@ -12832,7 +12836,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 1.29,
+  "close_fair": 1.314,
+  "clv_fair": -0.0212,
+  "clv_wl": -0.0078
  },
  {
   "id": "2026-12-19-10-CTRL-x12:2h:X",
@@ -12859,7 +12867,11 @@
   "bank": false,
   "placed": "14:53",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 2.55,
+  "close_fair": 2.64,
+  "clv_fair": -0.0152,
+  "clv_wl": 0.0196
  },
  {
   "id": "2026-12-19-10-CLEAN-btts:ft:Нет",
@@ -12888,7 +12900,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 2.15,
+  "close_fair": 2.208,
+  "clv_fair": -0.0174,
+  "clv_wl": 0.0093
  },
  {
   "id": "2026-12-19-11-CTRL-ah:ft:away:0.0",
@@ -12915,7 +12931,11 @@
   "bank": false,
   "placed": "14:53",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.75,
+  "close_fair": 1.801,
+  "clv_fair": -0.0048,
+  "clv_wl": 0.0229
  },
  {
   "id": "2026-12-19-11-CLEAN-ah:ft:away:0.0",
@@ -12944,7 +12964,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 1.75,
+  "close_fair": 1.801,
+  "clv_fair": -0.0048,
+  "clv_wl": 0.0229
  },
  {
   "id": "2026-12-19-12-CTRL-tot:ft:home:u:1.5",
@@ -12971,7 +12995,11 @@
   "bank": false,
   "placed": "14:53",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.8,
+  "close_fair": 1.902,
+  "clv_fair": 0.0303,
+  "clv_wl": 0.0889
  },
  {
   "id": "2026-12-19-12-CLEAN-tot:ft:home:u:1.5",
@@ -13000,6 +13028,10 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 1.8,
+  "close_fair": 1.902,
+  "clv_fair": 0.0303,
+  "clv_wl": 0.0889
  }
 ]
