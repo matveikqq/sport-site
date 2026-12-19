@@ -13298,12 +13298,16 @@
   "stake": 0,
   "bank": false,
   "placed": "16:56",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "close_odds": 4.9,
   "close_fair": 4.999,
   "clv_fair": -0.0198,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-19 19:26:31",
+  "score": "0:1 / 3:2",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-19-16-CLEAN-tot:ft:all:o:3.0",
@@ -13329,14 +13333,18 @@
   "stake": 0,
   "bank": false,
   "placed": "16:56",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "football",
   "close_odds": 1.6,
   "close_fair": 1.665,
   "clv_fair": -0.0119,
-  "clv_wl": 0.025
+  "clv_wl": 0.025,
+  "settled_at": "2026-12-19 19:26:31",
+  "score": "0:1 / 3:2",
+  "profit": 0,
+  "paper_profit": 640.0
  },
  {
   "id": "2026-12-19-17-CTRL-x12:ft:X",
@@ -13362,12 +13370,16 @@
   "stake": 0,
   "bank": false,
   "placed": "16:56",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "close_odds": 4.3,
   "close_fair": 4.451,
   "clv_fair": -0.034,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-19 19:26:31",
+  "score": "0:0 / 1:1",
+  "profit": 0,
+  "paper_profit": 3300.0
  },
  {
   "id": "2026-12-19-17-CLEAN-tot:ft:all:o:3.0",
@@ -13393,14 +13405,18 @@
   "stake": 0,
   "bank": false,
   "placed": "16:56",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "football",
   "close_odds": 1.75,
   "close_fair": 1.816,
   "clv_fair": -0.0285,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-19 19:26:31",
+  "score": "0:0 / 1:1",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-19-18-CTRL-x12:ft:X",
@@ -13593,5 +13609,61 @@
   "close_fair": 1.627,
   "clv_fair": -0.0121,
   "clv_wl": -0.0184
+ },
+ {
+  "id": "2026-12-19-21-CTRL-x12:ft:П1",
+  "day": "2026-12-19",
+  "n": 21,
+  "match": "Милан – Комо",
+  "league": "Италия: Серия A",
+  "kickoff": "20:00",
+  "espn": "all:401875044",
+  "key": "x12:ft:П1",
+  "label": "П1",
+  "grp": "main",
+  "odds": 2.7,
+  "p": 0.36401,
+  "push": 0.0,
+  "fair": 2.747,
+  "ev": -0.0172,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "19:26",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-19-21-CLEAN-tot:ft:all:o:2.0",
+  "day": "2026-12-19",
+  "n": 21,
+  "match": "Милан – Комо",
+  "league": "Италия: Серия A",
+  "kickoff": "20:00",
+  "espn": "all:401875044",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.32,
+  "p": 0.55797,
+  "push": 0.24354,
+  "fair": 1.356,
+  "ev": -0.0199,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "19:26",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
