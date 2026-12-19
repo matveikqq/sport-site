@@ -13921,5 +13921,61 @@
   "close_fair": 1.992,
   "clv_fair": -0.0259,
   "clv_wl": 0.0543
+ },
+ {
+  "id": "2026-12-20-2-CTRL-tot:ot:all:o:216.5",
+  "day": "2026-12-20",
+  "n": 2,
+  "match": "Атланта – Орландо",
+  "league": "США: NBA",
+  "kickoff": "03:00",
+  "espn": "nba:401910146",
+  "key": "tot:ot:all:o:216.5",
+  "label": "ТБ 216.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.52278,
+  "push": 0.0,
+  "fair": 1.913,
+  "ev": -0.0015,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "02:21",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-20-2-CLEAN-tot:ot:all:o:216.5",
+  "day": "2026-12-20",
+  "n": 2,
+  "match": "Атланта – Орландо",
+  "league": "США: NBA",
+  "kickoff": "03:00",
+  "espn": "nba:401910146",
+  "key": "tot:ot:all:o:216.5",
+  "label": "ТБ 216.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.52278,
+  "push": 0.0,
+  "fair": 1.913,
+  "ev": -0.0015,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "02:21",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
