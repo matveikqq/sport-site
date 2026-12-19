@@ -13849,5 +13849,61 @@
   "close_fair": 1.49,
   "clv_fair": -0.0199,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-20-1-CTRL-tot:ot:all:u:213.5",
+  "day": "2026-12-20",
+  "n": 1,
+  "match": "Шарлотт – Портленд",
+  "league": "США: NBA",
+  "kickoff": "02:00",
+  "espn": "nba:401910145",
+  "key": "tot:ot:all:u:213.5",
+  "label": "ТМ 213.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.94,
+  "p": 0.5021,
+  "push": 0.0,
+  "fair": 1.992,
+  "ev": -0.0259,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "01:21",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-20-1-CLEAN-tot:ot:all:u:213.5",
+  "day": "2026-12-20",
+  "n": 1,
+  "match": "Шарлотт – Портленд",
+  "league": "США: NBA",
+  "kickoff": "02:00",
+  "espn": "nba:401910145",
+  "key": "tot:ot:all:u:213.5",
+  "label": "ТМ 213.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.94,
+  "p": 0.5021,
+  "push": 0.0,
+  "fair": 1.992,
+  "ev": -0.0259,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "01:21",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
