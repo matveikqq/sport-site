@@ -13777,5 +13777,61 @@
   "close_fair": 1.947,
   "clv_fair": 0.0172,
   "clv_wl": 0.0476
+ },
+ {
+  "id": "2026-12-19-23-CTRL-tot:ft:all:o:2.0",
+  "day": "2026-12-19",
+  "n": 23,
+  "match": "Арока – Каса Пиа",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "23:30",
+  "espn": "all:401885364",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.45,
+  "p": 0.49492,
+  "push": 0.2626,
+  "fair": 1.49,
+  "ev": -0.0198,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "22:51",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-19-23-CLEAN-tot:ft:all:o:2.0",
+  "day": "2026-12-19",
+  "n": 23,
+  "match": "Арока – Каса Пиа",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "23:30",
+  "espn": "all:401885364",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.45,
+  "p": 0.49492,
+  "push": 0.2626,
+  "fair": 1.49,
+  "ev": -0.0198,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "22:51",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
