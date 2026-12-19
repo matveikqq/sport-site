@@ -13033,5 +13033,61 @@
   "close_fair": 1.902,
   "clv_fair": 0.0303,
   "clv_wl": 0.0889
+ },
+ {
+  "id": "2026-12-19-13-CTRL-ah:1h:away:1.0",
+  "day": "2026-12-19",
+  "n": 13,
+  "match": "Севилья – Расинг Сантандер",
+  "league": "Испания: Ла Лига",
+  "kickoff": "16:00",
+  "espn": "all:401882758",
+  "key": "ah:1h:away:1.0",
+  "label": "1т Ф2 (+1.0)",
+  "grp": "half",
+  "odds": 1.36,
+  "p": 0.50515,
+  "push": 0.2867,
+  "fair": 1.412,
+  "ev": -0.0263,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "15:23",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-19-13-CLEAN-ah:ft:away:2.0",
+  "day": "2026-12-19",
+  "n": 13,
+  "match": "Севилья – Расинг Сантандер",
+  "league": "Испания: Ла Лига",
+  "kickoff": "16:00",
+  "espn": "all:401882758",
+  "key": "ah:ft:away:2.0",
+  "label": "Ф2 (+2.0)",
+  "grp": "line",
+  "odds": 1.38,
+  "p": 0.56421,
+  "push": 0.19236,
+  "fair": 1.431,
+  "ev": -0.029,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "15:23",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
