@@ -13705,5 +13705,61 @@
   "close_fair": 1.362,
   "clv_fair": -0.0232,
   "clv_wl": -0.0075
+ },
+ {
+  "id": "2026-12-19-22-CTRL-btts:ft:Нет",
+  "day": "2026-12-19",
+  "n": 22,
+  "match": "Алверка – Жил Висенте",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "21:00",
+  "espn": "all:401885366",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 1.98,
+  "p": 0.5049,
+  "push": 0.0,
+  "fair": 1.981,
+  "ev": -0.0003,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:26",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-19-22-CLEAN-btts:ft:Нет",
+  "day": "2026-12-19",
+  "n": 22,
+  "match": "Алверка – Жил Висенте",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "21:00",
+  "espn": "all:401885366",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 1.98,
+  "p": 0.5049,
+  "push": 0.0,
+  "fair": 1.981,
+  "ev": -0.0003,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:26",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
