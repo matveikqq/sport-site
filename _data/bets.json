@@ -13097,5 +13097,61 @@
   "close_fair": 1.431,
   "clv_fair": -0.029,
   "clv_wl": 0.0073
+ },
+ {
+  "id": "2026-12-19-14-CTRL-x12:ft:X",
+  "day": "2026-12-19",
+  "n": 14,
+  "match": "Сассуоло – Парма",
+  "league": "Италия: Серия A",
+  "kickoff": "17:00",
+  "espn": "all:401874973",
+  "key": "x12:ft:X",
+  "label": "X",
+  "grp": "main",
+  "odds": 3.8,
+  "p": 0.25685,
+  "push": 0.0,
+  "fair": 3.893,
+  "ev": -0.024,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "16:36",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-19-14-CLEAN-tot:ft:home:u:1.5",
+  "day": "2026-12-19",
+  "n": 14,
+  "match": "Сассуоло – Парма",
+  "league": "Италия: Серия A",
+  "kickoff": "17:00",
+  "espn": "all:401874973",
+  "key": "tot:ft:home:u:1.5",
+  "label": "ИТ1 М 1.5",
+  "grp": "line",
+  "odds": 2.05,
+  "p": 0.47599,
+  "push": 0.0,
+  "fair": 2.101,
+  "ev": -0.0242,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "16:36",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
