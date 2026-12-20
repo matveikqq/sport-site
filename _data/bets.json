@@ -14699,7 +14699,11 @@
   "bank": false,
   "placed": "16:57",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 2.08,
+  "close_fair": 2.085,
+  "clv_fair": 0.0071,
+  "clv_wl": 0.0096
  },
  {
   "id": "2026-12-20-13-CLEAN-tot:ft:home:u:1.5",
@@ -14728,6 +14732,10 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 2.08,
+  "close_fair": 2.085,
+  "clv_fair": 0.0071,
+  "clv_wl": 0.0096
  }
 ]
