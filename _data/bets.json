@@ -14201,5 +14201,61 @@
   "control": true,
   "control_kind": "clean",
   "sport": "football"
+ },
+ {
+  "id": "2026-12-20-6-CTRL-btts:ft:Нет",
+  "day": "2026-12-20",
+  "n": 6,
+  "match": "Фиорентина – Болонья",
+  "league": "Италия: Серия A",
+  "kickoff": "14:30",
+  "espn": "all:401874836",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 2.38,
+  "p": 0.41979,
+  "push": 0.0,
+  "fair": 2.382,
+  "ev": -0.0009,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "13:57",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-20-6-CLEAN-btts:ft:Нет",
+  "day": "2026-12-20",
+  "n": 6,
+  "match": "Фиорентина – Болонья",
+  "league": "Италия: Серия A",
+  "kickoff": "14:30",
+  "espn": "all:401874836",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 2.38,
+  "p": 0.41979,
+  "push": 0.0,
+  "fair": 2.382,
+  "ev": -0.0009,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "13:57",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
