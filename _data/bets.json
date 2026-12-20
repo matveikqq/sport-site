@@ -14825,5 +14825,61 @@
   "close_fair": 1.905,
   "clv_fair": -0.0134,
   "clv_wl": 0.0053
+ },
+ {
+  "id": "2026-12-20-15-CTRL-tot:1h:all:o:1.0",
+  "day": "2026-12-20",
+  "n": 15,
+  "match": "Унион Берлин – Хоффенхайм",
+  "league": "Германия: Бундеслига",
+  "kickoff": "19:30",
+  "espn": "all:401884694",
+  "key": "tot:1h:all:o:1.0",
+  "label": "1т ТБ 1.0",
+  "grp": "half",
+  "odds": 1.41,
+  "p": 0.45955,
+  "push": 0.32634,
+  "fair": 1.466,
+  "ev": -0.0257,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "18:53",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-20-15-CLEAN-tot:ft:all:o:3.0",
+  "day": "2026-12-20",
+  "n": 15,
+  "match": "Унион Берлин – Хоффенхайм",
+  "league": "Германия: Бундеслига",
+  "kickoff": "19:30",
+  "espn": "all:401884694",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.67,
+  "p": 0.45037,
+  "push": 0.21755,
+  "fair": 1.737,
+  "ev": -0.0303,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "18:53",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
