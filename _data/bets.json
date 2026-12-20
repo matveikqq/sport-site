@@ -14145,5 +14145,61 @@
   "score": "106:114",
   "profit": 0,
   "paper_profit": -1000
+ },
+ {
+  "id": "2026-12-20-5-CTRL-ah:2h:home:0.0",
+  "day": "2026-12-20",
+  "n": 5,
+  "match": "НЕК Неймеген – Ден Хааг",
+  "league": "Нидерланды: Высшая Лига",
+  "kickoff": "14:15",
+  "espn": "all:401875506",
+  "key": "ah:2h:home:0.0",
+  "label": "2т Ф1 (+0.0)",
+  "grp": "half",
+  "odds": 1.31,
+  "p": 0.5132,
+  "push": 0.29378,
+  "fair": 1.376,
+  "ev": -0.0339,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "13:37",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-20-5-CLEAN-tot:ft:all:o:3.0",
+  "day": "2026-12-20",
+  "n": 5,
+  "match": "НЕК Неймеген – Ден Хааг",
+  "league": "Нидерланды: Высшая Лига",
+  "kickoff": "14:15",
+  "espn": "all:401875506",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.53,
+  "p": 0.48984,
+  "push": 0.21162,
+  "fair": 1.609,
+  "ev": -0.0389,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "13:37",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
