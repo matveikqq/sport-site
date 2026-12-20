@@ -15381,7 +15381,11 @@
   "result": null,
   "book": "nba_s1",
   "avail_at_decision": 7750.0,
-  "day_count_at_decision": 0
+  "day_count_at_decision": 0,
+  "close_odds": 1.81,
+  "close_fair": 1.728,
+  "clv_fair": 0.0474,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-21-3-CTRL-hcp:ot:home:1.5",
@@ -15408,7 +15412,11 @@
   "bank": false,
   "placed": "02:28",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.81,
+  "close_fair": 1.728,
+  "clv_fair": 0.0474,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-21-3-CLEAN-hcp:ot:home:1.5",
@@ -15437,7 +15445,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "nba"
+  "sport": "nba",
+  "close_odds": 1.81,
+  "close_fair": 1.728,
+  "clv_fair": 0.0474,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-21-4-CTRL-ml:ot:П1",
@@ -15464,7 +15476,11 @@
   "bank": false,
   "placed": "02:28",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 4.49,
+  "close_fair": 4.58,
+  "clv_fair": -0.0197,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-21-4-CLEAN-tot:ot:all:o:224.5",
@@ -15493,6 +15509,10 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "nba"
+  "sport": "nba",
+  "close_odds": 1.87,
+  "close_fair": 1.913,
+  "clv_fair": -0.0224,
+  "clv_wl": 0.0
  }
 ]
