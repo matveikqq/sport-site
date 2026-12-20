@@ -14049,5 +14049,61 @@
   "close_fair": 1.958,
   "clv_fair": -0.0245,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-20-4-CTRL-hcp:ot:home:-6.5",
+  "day": "2026-12-20",
+  "n": 4,
+  "match": "Денвер – Л-А Лейкерс",
+  "league": "США: NBA",
+  "kickoff": "05:00",
+  "espn": "nba:401910148",
+  "key": "hcp:ot:home:-6.5",
+  "label": "Ф1 (-6.5) с ОТ",
+  "grp": "line",
+  "odds": 1.89,
+  "p": 0.517,
+  "push": 0.0,
+  "fair": 1.934,
+  "ev": -0.0229,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "04:26",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-20-4-CLEAN-hcp:ot:home:-6.5",
+  "day": "2026-12-20",
+  "n": 4,
+  "match": "Денвер – Л-А Лейкерс",
+  "league": "США: NBA",
+  "kickoff": "05:00",
+  "espn": "nba:401910148",
+  "key": "hcp:ot:home:-6.5",
+  "label": "Ф1 (-6.5) с ОТ",
+  "grp": "line",
+  "odds": 1.89,
+  "p": 0.517,
+  "push": 0.0,
+  "fair": 1.934,
+  "ev": -0.0229,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "04:26",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
