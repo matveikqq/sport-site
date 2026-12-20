@@ -14737,5 +14737,61 @@
   "close_fair": 2.085,
   "clv_fair": 0.0071,
   "clv_wl": 0.0096
+ },
+ {
+  "id": "2026-12-20-14-CTRL-btts:ft:Нет",
+  "day": "2026-12-20",
+  "n": 14,
+  "match": "Сельта – Атлетико М",
+  "league": "Испания: Ла Лига",
+  "kickoff": "18:15",
+  "espn": "all:401882764",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 1.88,
+  "p": 0.52031,
+  "push": 0.0,
+  "fair": 1.922,
+  "ev": -0.0218,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "17:43",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-20-14-CLEAN-btts:ft:Нет",
+  "day": "2026-12-20",
+  "n": 14,
+  "match": "Сельта – Атлетико М",
+  "league": "Испания: Ла Лига",
+  "kickoff": "18:15",
+  "espn": "all:401882764",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 1.88,
+  "p": 0.52031,
+  "push": 0.0,
+  "fair": 1.922,
+  "ev": -0.0218,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "17:43",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
