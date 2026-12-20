@@ -14171,7 +14171,11 @@
   "bank": false,
   "placed": "13:37",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.29,
+  "close_fair": 1.376,
+  "clv_fair": -0.0339,
+  "clv_wl": 0.0155
  },
  {
   "id": "2026-12-20-5-CLEAN-tot:ft:all:o:3.0",
@@ -14200,7 +14204,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 1.52,
+  "close_fair": 1.609,
+  "clv_fair": -0.0389,
+  "clv_wl": 0.0066
  },
  {
   "id": "2026-12-20-6-CTRL-btts:ft:Нет",
