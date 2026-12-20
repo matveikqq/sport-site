@@ -14929,5 +14929,61 @@
   "close_fair": 1.658,
   "clv_fair": 0.0056,
   "clv_wl": 0.0373
+ },
+ {
+  "id": "2026-12-20-16-CTRL-tot:ft:all:o:2.0",
+  "day": "2026-12-20",
+  "n": 16,
+  "match": "Эштрела – Маритиму",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "21:00",
+  "espn": "all:401885365",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.53,
+  "p": 0.46532,
+  "push": 0.26773,
+  "fair": 1.574,
+  "ev": -0.0203,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:23",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-20-16-CLEAN-tot:ft:all:o:2.0",
+  "day": "2026-12-20",
+  "n": 16,
+  "match": "Эштрела – Маритиму",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "21:00",
+  "espn": "all:401885365",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.53,
+  "p": 0.46532,
+  "push": 0.26773,
+  "fair": 1.574,
+  "ev": -0.0203,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:23",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
