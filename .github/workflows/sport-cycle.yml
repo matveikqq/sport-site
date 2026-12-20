@@ -73,12 +73,13 @@ jobs:
           # run_stage <stage> <critical:0|1> <cmd...>
           run_stage() {
             local st="$1" crit="$2"; shift 2
-            local rc=0 err_log err_tail msg
+            local rc=0 err_log err_tail msg min_alert=1
+            if [ "$st" = "git_push" ]; then min_alert=2; fi
             err_log=$(mktemp "${RUNNER_TEMP:-/tmp}/stage-err.XXXXXX")
             if "$@" >"$err_log" 2>&1; then
               cat "$err_log"
               rm -f "$err_log"
-              if [ "${FAILS[$st]}" -ge 1 ]; then
+              if [ "${FAILS[$st]}" -ge "$min_alert" ]; then
                 tg_note "✅ Этап ${st} восстановился (было сбоев подряд: ${FAILS[$st]})."
               fi
               FAILS[$st]=0
@@ -93,9 +94,9 @@ jobs:
                 SHIFT_FAILED=1
                 echo "::error::Этап ${st} завершился с кодом ${rc} (сбоев подряд: ${FAILS[$st]})"
               else
-                echo "::warning::Разовый сбой этапа ${st} (код ${rc}), следующая попытка через 10 мин"
+                echo "::warning::Разовый сбой этапа ${st} (код ${rc}), следующая попытка в следующем тике"
               fi
-              if [ "${FAILS[$st]}" -le 2 ] || [ $(( FAILS[$st] % 6 )) -eq 0 ]; then
+              if { [ "${FAILS[$st]}" -ge "$min_alert" ] && [ "${FAILS[$st]}" -le 2 ]; } || [ $(( FAILS[$st] % 6 )) -eq 0 ]; then
                 msg="⚠️ Сбой этапа ${st} (код ${rc}, подряд: ${FAILS[$st]}). Цикл продолжается."
                 if [ -n "$err_tail" ]; then
                   msg="${msg}"$'\n\n'"${err_tail}"
@@ -136,6 +137,22 @@ jobs:
             pending_export=0
           }
 
+          git_push_retry() {
+            local attempt=1 delay rc=0
+            for delay in 5 15 30 0; do
+              if git push origin main; then
+                return 0
+              fi
+              rc=$?
+              if [ "$delay" -gt 0 ]; then
+                echo "git push не прошел (попытка ${attempt}/4, код ${rc}), повтор через ${delay}с..."
+                sleep "$delay"
+              fi
+              attempt=$(( attempt + 1 ))
+            done
+            return "$rc"
+          }
+
           sync_pending() {
             local before
             if (( pending_export )); then
@@ -152,7 +169,7 @@ jobs:
                 pending_export=1
                 export_pair || return 1
               fi
-              run_stage git_push 1 git push origin main || return 1
+              run_stage git_push 0 git_push_retry || return 1
               pending_push=0
             fi
           }
