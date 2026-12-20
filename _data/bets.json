@@ -15001,5 +15001,61 @@
   "close_fair": 1.586,
   "clv_fair": -0.0261,
   "clv_wl": 0.02
+ },
+ {
+  "id": "2026-12-20-17-CTRL-hcp:ot:away:1.5",
+  "day": "2026-12-20",
+  "n": 17,
+  "match": "Бруклин – Вашингтон",
+  "league": "США: NBA",
+  "kickoff": "23:00",
+  "espn": "nba:401910149",
+  "key": "hcp:ot:away:1.5",
+  "label": "Ф2 (+1.5) с ОТ",
+  "grp": "line",
+  "odds": 1.89,
+  "p": 0.51738,
+  "push": 0.0,
+  "fair": 1.933,
+  "ev": -0.0222,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "22:28",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-20-17-CLEAN-hcp:ot:away:1.5",
+  "day": "2026-12-20",
+  "n": 17,
+  "match": "Бруклин – Вашингтон",
+  "league": "США: NBA",
+  "kickoff": "23:00",
+  "espn": "nba:401910149",
+  "key": "hcp:ot:away:1.5",
+  "label": "Ф2 (+1.5) с ОТ",
+  "grp": "line",
+  "odds": 1.89,
+  "p": 0.51738,
+  "push": 0.0,
+  "fair": 1.933,
+  "ev": -0.0222,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "22:28",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
