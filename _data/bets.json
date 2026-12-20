@@ -13985,5 +13985,61 @@
   "close_fair": 1.874,
   "clv_fair": 0.019,
   "clv_wl": 0.1105
+ },
+ {
+  "id": "2026-12-20-3-CTRL-ml:ot:П2",
+  "day": "2026-12-20",
+  "n": 3,
+  "match": "Даллас – Чикаго",
+  "league": "США: NBA",
+  "kickoff": "04:00",
+  "espn": "nba:401910147",
+  "key": "ml:ot:П2",
+  "label": "П2 (с ОТ)",
+  "grp": "main",
+  "odds": 2.83,
+  "p": 0.35445,
+  "push": 0.0,
+  "fair": 2.821,
+  "ev": 0.0031,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:26",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-20-3-CLEAN-tot:ot:all:u:227.5",
+  "day": "2026-12-20",
+  "n": 3,
+  "match": "Даллас – Чикаго",
+  "league": "США: NBA",
+  "kickoff": "04:00",
+  "espn": "nba:401910147",
+  "key": "tot:ot:all:u:227.5",
+  "label": "ТМ 227.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.51073,
+  "push": 0.0,
+  "fair": 1.958,
+  "ev": -0.0245,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:26",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
