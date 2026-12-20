@@ -14673,5 +14673,61 @@
   "close_fair": 1.291,
   "clv_fair": -0.0087,
   "clv_wl": 0.0159
+ },
+ {
+  "id": "2026-12-20-13-CTRL-tot:ft:home:u:1.5",
+  "day": "2026-12-20",
+  "n": 13,
+  "match": "Фрайбург – Штутгарт",
+  "league": "Германия: Бундеслига",
+  "kickoff": "17:30",
+  "espn": "all:401884697",
+  "key": "tot:ft:home:u:1.5",
+  "label": "ИТ1 М 1.5",
+  "grp": "line",
+  "odds": 2.1,
+  "p": 0.4684,
+  "push": 0.0,
+  "fair": 2.135,
+  "ev": -0.0164,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "16:57",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-20-13-CLEAN-tot:ft:home:u:1.5",
+  "day": "2026-12-20",
+  "n": 13,
+  "match": "Фрайбург – Штутгарт",
+  "league": "Германия: Бундеслига",
+  "kickoff": "17:30",
+  "espn": "all:401884697",
+  "key": "tot:ft:home:u:1.5",
+  "label": "ИТ1 М 1.5",
+  "grp": "line",
+  "odds": 2.1,
+  "p": 0.4684,
+  "push": 0.0,
+  "fair": 2.135,
+  "ev": -0.0164,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "16:57",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
