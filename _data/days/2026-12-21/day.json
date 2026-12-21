@@ -113,23 +113,129 @@
     "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png"
    ],
    "sport": "nba"
+  },
+  {
+   "n": 8,
+   "match": "Риу Аве – Бенфика",
+   "league": "Португалия: Премьер Лига",
+   "time": "21:45",
+   "url": "https://winline.ru/stavki/event/17401564",
+   "espn": "all:401885360",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Rio Ave – Benfica",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png"
+   ]
+  },
+  {
+   "n": 9,
+   "match": "Челси – Астон Вилла",
+   "league": "Англия: АПЛ",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17336094",
+   "espn": "all:401879202",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Chelsea – Aston Villa",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/362.png"
+   ]
+  },
+  {
+   "n": 10,
+   "match": "Атлетик Бильбао – Бетис",
+   "league": "Испания: Ла Лига",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17344928",
+   "espn": "all:401882765",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Athletic Club – Real Betis",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/244.png"
+   ]
+  },
+  {
+   "n": 11,
+   "match": "Фамаликан – Порту",
+   "league": "Португалия: Премьер Лига",
+   "time": "23:45",
+   "url": "https://winline.ru/stavki/event/17401561",
+   "espn": "all:401885362",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "FC Famalicao – FC Porto",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/437.png"
+   ]
   }
  ],
  "unmatched": [
   {
-   "match": "Memphis Grizzlies – Phoenix Suns",
-   "time": "00:00",
-   "espn": "nba:401910151",
+   "match": "Al Riyadh – Al Hilal",
+   "time": "17:45",
+   "espn": "all:401900900",
    "odds": true,
+   "league": "Саудовская Аравия: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Ittihad – Al Shabab",
+   "time": "20:00",
+   "espn": "all:401900903",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Hamarkameratene – Kongsvinger",
+   "time": "20:00",
+   "espn": "all:401933657",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Trabzonspor – Kocaelispor",
+   "time": "20:00",
+   "espn": "all:401888220",
+   "odds": true,
+   "league": "Турция: Суперлига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Bengaluru United FC – Chanmari FC",
+   "time": "13:00",
+   "espn": "all:401930669",
+   "odds": false,
+   "league": "Индия: I-Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Mumbai City FC – Inter Kashi",
+   "time": "17:00",
+   "espn": "all:401925381",
+   "odds": false,
+   "league": "Индия: Суперлига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "RC Celta Fortuna – Eldense",
+   "time": "22:30",
+   "espn": "all:401883300",
+   "odds": false,
    "reason": "не найден на Winline"
   }
  ],
  "funnel": {
   "football": {
-   "espn": 0,
-   "matched": 0,
-   "allowed": 0,
-   "planned": 0
+   "espn": 11,
+   "matched": 8,
+   "allowed": 4,
+   "planned": 4
   },
   "nba": {
    "espn": 8,
@@ -137,6 +243,5 @@
    "allowed": 7,
    "planned": 7
   }
- },
- "nba_only": true
+ }
 }
