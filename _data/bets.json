@@ -15691,5 +15691,61 @@
   "close_fair": 1.974,
   "clv_fair": -0.0376,
   "clv_wl": -0.0306
+ },
+ {
+  "id": "2026-12-21-7-CTRL-hcp:ot:away:-4.5",
+  "day": "2026-12-21",
+  "n": 7,
+  "match": "Л-А Клипперс – Индиана",
+  "league": "США: NBA",
+  "kickoff": "06:00",
+  "espn": "nba:401910158",
+  "key": "hcp:ot:away:-4.5",
+  "label": "Ф2 (-4.5) с ОТ",
+  "grp": "line",
+  "odds": 1.9,
+  "p": 0.51073,
+  "push": 0.0,
+  "fair": 1.958,
+  "ev": -0.0296,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "05:23",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-21-7-CLEAN-hcp:ot:away:-4.5",
+  "day": "2026-12-21",
+  "n": 7,
+  "match": "Л-А Клипперс – Индиана",
+  "league": "США: NBA",
+  "kickoff": "06:00",
+  "espn": "nba:401910158",
+  "key": "hcp:ot:away:-4.5",
+  "label": "Ф2 (-4.5) с ОТ",
+  "grp": "line",
+  "odds": 1.9,
+  "p": 0.51073,
+  "push": 0.0,
+  "fair": 1.958,
+  "ev": -0.0296,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "05:23",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
