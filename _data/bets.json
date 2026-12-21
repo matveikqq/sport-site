@@ -16048,5 +16048,61 @@
   "close_fair": 1.608,
   "clv_fair": -0.0114,
   "clv_wl": 0.0127
+ },
+ {
+  "id": "2026-12-21-11-CTRL-x12:ft:X",
+  "day": "2026-12-21",
+  "n": 11,
+  "match": "Фамаликан – Порту",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "23:45",
+  "espn": "all:401885362",
+  "key": "x12:ft:X",
+  "label": "X",
+  "grp": "main",
+  "odds": 5.4,
+  "p": 0.1876,
+  "push": 0.0,
+  "fair": 5.331,
+  "ev": 0.013,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "23:05",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-21-11-CLEAN-ah:ft:home:2.5",
+  "day": "2026-12-21",
+  "n": 11,
+  "match": "Фамаликан – Порту",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "23:45",
+  "espn": "all:401885362",
+  "key": "ah:ft:home:2.5",
+  "label": "Ф1 (+2.5)",
+  "grp": "line",
+  "odds": 1.31,
+  "p": 0.7503,
+  "push": 0.0,
+  "fair": 1.333,
+  "ev": -0.0171,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "23:05",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
