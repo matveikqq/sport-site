@@ -13,9 +13,9 @@
 {% for s in books %}
 <section class="tcard">
   <header><h2>{{ s.name }}</h2><span class="state">банк {{ s.balance|plain }}</span></header>
-  <p class="meta">{% if s.id == "s1" %}Любой вероятный рынок: {{ rule }}{% else %}Сначала прогноз исхода, потом рынки, которые выигрывают при нем: {{ rule }}{% endif %}</p>
+  <p class="meta">{% if not s.id.endswith("s2") %}Любой вероятный рынок: {{ rule }}{% else %}Сначала прогноз исхода, потом рынки, которые выигрывают при нем: {{ rule }}{% endif %}</p>
   <dl>
-    <div><dt>Ставок</dt><dd>{{ s.n }}{% if s.n %}<small> {{ s.w }}/{{ s.p }}/{{ s.l }}</small>{% endif %}</dd></div>
+    <div><dt>Ставок</dt><dd>{{ s.n }}{% if s.n %}<small> {{ s.w }}/{{ s.p }}/{{ s.l }}{% if s.paper_n %} · {{ s.bank_n }} из банка, {{ s.paper_n }} бумажных{% endif %}</small>{% endif %}</dd></div>
     <div><dt>Прибыль на 1000</dt><dd class="{{ 'pos' if s.profit > 0 else ('neg' if s.profit < 0 else '') }}">{{ s.profit|money if s.n else "—" }}</dd></div>
     <div><dt>ROI</dt><dd>{{ s.roi|pct }}</dd></div>
     <div><dt>Обгон закрытия</dt><dd class="{{ 'pos' if s.clv and s.clv > 0 else ('neg' if s.clv and s.clv < 0 else '') }}">{{ s.clv|pct }}{% if s.clv_n %}<small> по {{ s.clv_n }}</small>{% endif %}</dd></div>

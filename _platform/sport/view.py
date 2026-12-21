@@ -5,7 +5,7 @@ from .markets import explain
 from .core.windows import WIN
 
 MODE_RU = {"A": "А", "B": "Б", "V": "В"}
-KEY_RE = re.compile(r"^(x12:ft:|dc:ft:|btts:ft:|tot:ft:all:[ou]:(1\.5|2\.5|3\.5)$)")
+KEY_RE = re.compile(r"^(x12:ft:|dc:ft:|btts:ft:|tot:ft:all:[ou]:(1\.5|2\.5|3\.5)$|ml:ot:)")
 WINDOWS = {k: hi for k, (_, hi) in WIN.items()}   # за сколько минут до начала открывается окно снимка
 
 def is_key_market(key):
@@ -18,11 +18,11 @@ def ago(minutes):
     return f"{minutes // 60} ч {minutes % 60} мин назад"
 
 def kick_text(minutes):
-    """Сколько до начала матча."""
+    """Сколько до начала матча. Без подтвержденного статуса источника не пишем «завершен»."""
     if minutes > 0:
         if minutes < 60: return f"через {minutes} мин"
         return f"через {minutes // 60} ч {minutes % 60} мин"
-    return "идет" if minutes > -115 else "завершен"
+    return "идет" if minutes > -115 else "итог не подтвержден"
 
 def _hm(t):
     h, m = map(int, t.split(":")); return h * 60 + m
@@ -188,16 +188,17 @@ def plan_summary(plan):
 # ---------- связь с сервисом ----------
 FRESH_MIN, WORK_FROM, HELLO_FROM = 20, 10, 9     # единый порог свежести 20 мин (2 цикла Actions по 10 мин); в 9:00 утренний wake
 
-def service_state(hb, now):
+def service_state(hb, now, active=None):
     """none — ни разу не запускался; ok — на связи; morning — с 9 до 10 после утреннего wake;
-    night — тихое окно (08:00–09:59 до wake или ночь без активных задач); stale — нет связи больше 20 минут."""
+    night — тихое окно (08:00–09:59 без активного плана); stale — нет связи больше 20 минут."""
     if not hb: return "none"
     try: age = (now.replace(tzinfo=None) - datetime.datetime.strptime(hb, "%Y-%m-%d %H:%M:%S")).total_seconds() / 60
     except ValueError: return "stale"
     hello = HELLO_FROM <= now.hour < WORK_FROM and hb[:10] == now.strftime("%Y-%m-%d") and int(hb[11:13]) >= HELLO_FROM
     if hello: return "morning"
     if age <= FRESH_MIN: return "ok"
-    return "night" if now.hour < WORK_FROM else "stale"
+    quiet = 8 <= now.hour < WORK_FROM and not active
+    return "night" if quiet else "stale"
 
 
 def plural(n):

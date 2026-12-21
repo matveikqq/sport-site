@@ -88,8 +88,33 @@ def now(request: Request, day: str = "", min_: str = Query("0", alias="min"), gr
     except ValueError: min_ev = 0
     grp = grp if grp in GROUPS else ""
     v = view.day_view(day, n)
-    bar = lambda r: dict(r, bar=round(min(r["ev"] / BAR_FULL, 1) * 100))
-    matches = [dict(it, rows=[bar(r) for r in it["rows"] if r["ev"] > min_ev and (not grp or r["grp"] == grp)][:40]) for it in v["matches"]]
+    bar = lambda r: dict(r, bar=round(min(max(r["ev"], 0) / BAR_FULL, 1) * 100))
+    day_bets = {}
+    for b in store.load_bets():
+        if b.get("day") == day and b.get("bank"):
+            day_bets.setdefault(b["n"], {})[b["key"]] = b
+    matches = []
+    for it in v["matches"]:
+        mb = day_bets.get(it["n"]) or {}
+        picked_rows, other_rows, seen_k = [], [], set()
+        for r in it["rows"]:
+            if r["key"] in mb:
+                seen_k.add(r["key"])
+                rr = dict(r, picked=True)
+                if not grp or rr["grp"] == grp:
+                    picked_rows.append(bar(rr))
+            elif r["ev"] > min_ev and (not grp or r["grp"] == grp):
+                other_rows.append(bar(r))
+        for k, b in mb.items():
+            if k in seen_k: continue
+            if grp and b.get("grp") != grp: continue
+            picked_rows.append(bar(dict(
+                key=k, label=b["label"], grp=b.get("grp", "line"), odds=b["odds"], fair=b.get("fair", b["odds"]),
+                p=b.get("p", 0), ev=b.get("ev", 0), tactics=b.get("tactics") or [], picked=True, prev=None, move=None,
+                ex=explain(k, it["home"], it["away"]),
+            )))
+        rows = picked_rows + other_rows[:max(0, 40 - len(picked_rows))]
+        matches.append(dict(it, rows=rows))
     top = [bar(r) for r in view.value_rows(v, min_ev, grp)[:6]]
     nxt = view.next_snapshot(v)
     if nxt:

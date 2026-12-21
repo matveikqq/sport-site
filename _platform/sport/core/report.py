@@ -27,8 +27,13 @@ def tactic_stats(bets):
 
 def book_stats(bets, cfg):
     """Сравнение способов: итоги всех рассчитанных ставок способа (на 1000) плюс состояние его банка."""
-    return [dict(_stats(bk["id"], bk["name"], [b for b in bets if b.get("book") == bk["id"] and b.get("result")]), short=bk["short"],
-                 bank=bk, balance=bk["balance"]) for bk in all_books(bets, cfg)]
+    out = []
+    for bk in all_books(bets, cfg):
+        xs = [b for b in bets if b.get("book") == bk["id"] and b.get("result")]
+        bank_n = sum(1 for b in xs if b.get("bank"))
+        out.append(dict(_stats(bk["id"], bk["name"], xs), short=bk["short"], bank=bk, balance=bk["balance"],
+                        bank_n=bank_n, paper_n=len(xs) - bank_n))
+    return out
 
 def bank_book_stats(bets, cfg):
     """Статистика только по реальным ставкам банка (bank=True): честный ROI = profit / stake."""
@@ -51,11 +56,13 @@ def bank_book_stats(bets, cfg):
         out.append(dict(st, short=bk["short"], bank=bk, balance=bk["balance"]))
     return out
 
-def books_line(bets, cfg, day_key=None):
-    """«С1: день +1 100, банк 11 100; С2: …» — для отчетов и утреннего сообщения. Пусто, если способов нет."""
+def books_line(bets, cfg, day_key=None, as_of_day=None):
+    """«С1: день +1 100, банк 11 100; С2: …» — для отчетов и утреннего сообщения.
+    Если задан as_of_day, остатки банков считаются по матчам до этой даты включительно."""
+    src = [b for b in bets if (b.get("day") or "") <= as_of_day] if as_of_day else bets
     out = []
-    for bk in all_books(bets, cfg):
-        day = sum(b.get("profit", 0) for b in bets if b.get("book") == bk["id"] and b.get("bank") and b.get("result") and b["day"] == day_key)
+    for bk in all_books(src, cfg):
+        day = sum(b.get("profit", 0) for b in src if b.get("book") == bk["id"] and b.get("bank") and b.get("result") and b["day"] == day_key)
         out.append((f"{bk['short']}: день {fmt_money(day)}, " if day_key else f"{bk['short']}: ") + f"банк {bk['balance']:,.0f}".replace(",", " "))
     return "; ".join(out)
 
@@ -159,7 +166,10 @@ def day_report(day_key):
                 if w["need"]: L.append(f"Что нужно было: {w['need']}.")
                 L += [f"Что случилось: {w['fact']}"] + ([f"Почему: {w['why']}"] if w["why"] else []) + [f"**Вывод: {w['verdict']}**"]
     if cfg.get("books"):   # с двумя способами итог старого банка ничего не говорит о дне
-        L[3] = f"**Итог дня: {fmt_money(sm['profit'])}** (ставок из банков {len(real)}, по {cfg['stake']}). По способам: {books_line(bets, cfg, day_key)}."
+        done_n = len([b for b in real if b.get("result")])
+        open_note = f", еще {sm['open']} ждут расчета" if sm["open"] else ""
+        L[3] = (f"**Итог дня: {fmt_money(sm['profit'])}** (рассчитано {done_n} из {len(real)}{open_note}, по {cfg['stake']}). "
+                f"По способам на конец дня: {books_line(bets, cfg, day_key, as_of_day=day_key)}.")
     if paper:
         L += ["", f"Бумажные (банк закончился или лимит дня): {len(paper)}, результат на 1000: {fmt_money(sum(b.get('paper_profit', 0) for b in paper if b.get('result')))}."]
     from .. import view
@@ -170,7 +180,12 @@ def day_report(day_key):
             fmt = lambda v: "—" if v is None else str(v)
             L.append(f"| {r['label']} | {fmt(r['espn'])} | {fmt(r['matched'])} | {fmt(r['allowed'])} | {r['planned']} | {r['b_done']} | {r['b_missed']} | {r['candidates']} | {r['bank_bets']} |")
     L += ["", "## Тактики (за день, на 1000 за ставку)", ""] + _tactic_table(bs) + ["", "## Группы рынков", ""] + _group_table(bs)
-    if sm["open"]: L += ["", f"Не рассчитано: {sm['open']} ставок (нет счета). Будут рассчитаны в следующем отчете."]
+    if sm["open"]:
+        no_b = [b for b in real if not b.get("result") and str(b["n"]) not in (st.get("B") or {})]
+        if no_b:
+            L += ["", f"Не рассчитано: {sm['open']} ставок (у {len(no_b)} отсутствует снимок Б — требуется проверка/резервный расчет)."]
+        else:
+            L += ["", f"Не рассчитано: {sm['open']} ставок (ждем подтвержденный счет ESPN)."]
     L += ["", NOTE]
     return _write(day_key, L)
 
@@ -215,14 +230,18 @@ def period_report(start, end, title, name):
     """Итог за дни от start до end включительно (ключи ГГГГ-ММ-ДД)."""
     all_bets = store.load_bets(); cfg = store.load_cfg()
     bets = [b for b in all_bets if start <= b["day"] <= end]
+    as_of_bets = [b for b in all_bets if b["day"] <= end]
     real = [b for b in bets if b.get("bank") and b.get("result")]
-    total = sum(b["profit"] for b in real); bank = bank_state(all_bets, cfg)
+    total = sum(b["profit"] for b in real); bank = bank_state(as_of_bets, cfg)
     if cfg.get("books"):
-        has_arch = any(b.get("bank") and not b.get("book") for b in all_bets)
+        has_arch = any(b.get("bank") and not b.get("book") for b in as_of_bets)
         arch = f" Архив до 16 ноября: {bank['balance']:.0f}." if has_arch else ""
-        head = f"**Прибыль за период: {fmt_money(total)}** (ставок из банков {len(real)}). По способам: {books_line(all_bets, cfg)}.{arch}"
+        period_books = books_line(all_bets, cfg, as_of_day=end)
+        now_books = books_line(all_bets, cfg)
+        now_tail = f" Сейчас: {now_books}." if now_books != period_books else ""
+        head = f"**Прибыль за период: {fmt_money(total)}** (ставок из банков {len(real)}). По способам на конец периода ({end}): {period_books}.{now_tail}{arch}"
     else:
-        head = f"**Прибыль за период: {fmt_money(total)}** (ставок из банка {len(real)}). Банк сейчас: {bank['balance']:.0f} (старт {bank['start']}, пополнения {bank['topups']})."
+        head = f"**Прибыль за период: {fmt_money(total)}** (ставок из банка {len(real)}). Банк на конец периода: {bank['balance']:.0f} (старт {bank['start']}, пополнения {bank['topups']})."
     L = [f"# {title}", "", head, "", "## По дням", "",
          "Б / план — матчи со снимком Б из всех запланированных. Контрольные записи не меняют банки.",
          "", "| День | Статус | Б / план | Рассчитано из банка | Выигрышей | Прибыль |", "|---|---|---|---|---|---|"]

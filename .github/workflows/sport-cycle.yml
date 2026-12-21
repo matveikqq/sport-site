@@ -62,11 +62,18 @@ jobs:
           )
 
           tg_note() {
-            local msg="$1"
+            local msg="$1" resp
             if [ -n "${TG_TOKEN:-}" ] && [ -n "${TG_CHAT:-}" ]; then
-              curl -sS --max-time 15 -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
-                -d "chat_id=${TG_CHAT}" --data-urlencode "text=${msg}" >/dev/null || \
-                echo "::warning::Не удалось отправить уведомление в Telegram"
+              resp=$(curl -sS --max-time 15 -w $'\n%{http_code}' -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+                -d "chat_id=${TG_CHAT}" --data-urlencode "text=${msg}" 2>/dev/null) || {
+                echo "::warning::Не удалось отправить уведомление в Telegram (сетевая ошибка)"
+                return 0
+              }
+              local code="${resp##*$'\n'}"
+              local body="${resp%$'\n'*}"
+              if [ "$code" != "200" ] || ! printf '%s' "$body" | grep -q '"ok":true'; then
+                echo "::warning::Telegram отклонил уведомление (HTTP ${code})"
+              fi
             fi
           }
 
@@ -142,8 +149,9 @@ jobs:
             for delay in 5 15 30 0; do
               if git push origin main; then
                 return 0
+              else
+                rc=$?
               fi
-              rc=$?
               if [ "$delay" -gt 0 ]; then
                 echo "git push не прошел (попытка ${attempt}/4, код ${rc}), повтор через ${delay}с..."
                 sleep "$delay"
@@ -192,8 +200,10 @@ jobs:
             sync_pending || sync_ok=0
 
             did_work=0
-            if (( i % 2 == 0 )); then
-              if [ "$sync_ok" -eq 1 ] && [ -f "$SPORT_DATA/days/$d/day.json" ]; then
+            if [ "$sync_ok" -ne 1 ]; then
+              echo "::warning::Пропуск тика: не удалось синхронизироваться с origin/main"
+            elif (( i % 2 == 0 )); then
+              if [ -f "$SPORT_DATA/days/$d/day.json" ]; then
                 run_stage closing 0 python -m sport.run tick --closing-only || true
                 # Если В не нужен, ничего не записывается и экспорт не запускается.
                 if [ -n "$(git status --porcelain -- _data)" ]; then did_work=1; fi
@@ -224,7 +234,7 @@ jobs:
               run_stage settle 0 python -m sport.run settle || true
               did_work=1
             elif [ "$hh" -lt 8 ]; then
-              if [ ! -f "$SPORT_DATA/days/$d/day.json" ]; then
+              if [ ! -f "$SPORT_DATA/days/$d/day.json" ] || grep -qE '"retry_nba": true' "$SPORT_DATA/days/$d/day.json" 2>/dev/null; then
                 run_stage night_nba 0 python -m sport.run night_nba || true
               fi
               run_stage tick 0 python -m sport.run tick || true
@@ -254,7 +264,20 @@ jobs:
               exit 1
             }
           fi
+          if ! git fetch origin main --quiet || ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::Последний локальный коммит не попал в origin/main"
+            tg_note "⚠️ Смена на GitHub завершена, но последний коммит не попал в origin/main — проверь логи."
+            exit 1
+          fi
           if [ "$SHIFT_FAILED" -ne 0 ]; then
             echo "::error::В ходе 5-часовой смены были зафиксированы сбои"
             exit 1
           fi
+
+      - name: Save _data artifact on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sport-data-rescue-${{ github.run_id }}
+          path: _data/
+          retention-days: 14

@@ -12,7 +12,8 @@ import textwrap
 
 Path = pathlib.Path
 workflow = Path(sys.argv[1] if len(sys.argv) > 1 else ".github/workflows/sport-cycle.yml")
-body = textwrap.dedent(workflow.read_text().split("      - name: Run 5-hour loop", 1)[1].split("run: |", 1)[1])
+body_raw = workflow.read_text().split("      - name: Run 5-hour loop", 1)[1].split("run: |", 1)[1]
+body = textwrap.dedent(re.split(r"\n      - name: ", body_raw, maxsplit=1)[0])
 # macOS ships Bash 3: emulate only the stage counter indices for the local test.
 if int(subprocess.check_output(["bash", "-c", 'echo "$BASH_VERSINFO"'])) < 4:
     counters = re.findall(r"\[(\w+)\]=0", body.split("tg_note()", 1)[0])

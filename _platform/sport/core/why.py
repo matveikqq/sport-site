@@ -46,8 +46,8 @@ def _fact(key, sc, home, away):
         if over:
             miss = math.floor(L) + 1 - g
             return _head(p, f"{who} {goals(g)} ({h}:{a}), нужно было больше {_num(L)}: не хватило {_gen(miss, 'гола', 'голов')}."), miss
-        extra = g - math.floor(L)
-        return _head(p, f"{who} {goals(g)} ({h}:{a}): это на {goals(extra)} больше, чем нужно для меньше {_num(L)}."), extra
+        extra = g - (math.ceil(L) - 1)
+        return _head(p, f"{who} {goals(g)} ({h}:{a}): это на {goals(extra)} больше, чем нужно для выигрыша по меньше {_num(L)}."), extra
     if fam == "btts":
         if k[2] == "Нет": return _head(p, f"забили обе команды, {h}:{a}."), min(h, a)
         zero = [t for t, x in ((home, h), (away, a)) if x == 0]
@@ -68,13 +68,35 @@ def _fact(key, sc, home, away):
 
 def _pct(x): return f"{x * 100:+.1f}%"
 
+def _fact_nba(key, score_str, home, away):
+    h, a = map(int, score_str.strip().split(":"))
+    k = key.split(":"); fam = k[0]
+    if fam == "ml" and len(k) == 3:
+        return f"Итог с ОТ {h}:{a}, победил {home if h > a else away}.", abs(h - a)
+    if fam == "tot" and len(k) == 5:
+        over, L = k[3] == "o", float(k[4]); pts = h + a
+        if over:
+            miss = math.floor(L) + 1 - pts
+            return f"Итог с ОТ {h}:{a}, всего {pts} очк.: до больше {_num(L)} не хватило {miss} очк.", miss
+        extra = pts - (math.ceil(L) - 1)
+        return f"Итог с ОТ {h}:{a}, всего {pts} очк.: на {extra} очк. больше, чем нужно для выигрыша по меньше {_num(L)}.", extra
+    if fam == "hcp" and len(k) == 4:
+        side, hv = k[2], float(k[3]); dd = (h - a) if side == "home" else (a - h); adj = dd + hv
+        miss = math.floor(-adj) + 1
+        return f"Итог с ОТ {h}:{a}. С форой {hv:+g} не хватило {miss} очк. до выигрыша.", miss
+    return f"Счет {h}:{a} (итог с ОТ), рынок не сыграл.", None
+
 def why_lost(b):
     if b.get("result") != "проигрыш" or not b.get("score"): return None
     home, away = ((b.get("match") or "").split(" – ", 1) + [""])[:2]
+    is_nba = str(b.get("espn", "")).startswith("nba:") or ("/" not in str(b.get("score", "")))
     try:
-        fact, miss = _fact(b["key"], _scores(b["score"]), home, away)
+        if is_nba:
+            fact, miss = _fact_nba(b["key"], b["score"], home, away)
+        else:
+            fact, miss = _fact(b["key"], _scores(b["score"]), home, away)
     except (KeyError, ValueError, IndexError, TypeError):
-        fact, miss = f"Счет {b['score']} (1-й тайм / итог), рынок не сыграл.", None
+        fact, miss = (f"Счет {b['score']} (итог с ОТ), рынок не сыграл." if is_nba else f"Счет {b['score']} (1-й тайм / итог), рынок не сыграл."), None
     fact = fact[:1].upper() + fact[1:]
     p = b.get("p"); push = b.get("push"); clv = b.get("clv_fair")
     odds = b.get("odds"); close_odds = b.get("close_odds")
@@ -106,7 +128,12 @@ def why_lost(b):
     if clv is not None and clv <= -MARKET_SIGNAL:
         verdict = "К закрытию оценка рынка была ниже нашей; по одному матчу вывод не делают, но стоит следить за серией."
     elif clv is not None and clv >= MARKET_SIGNAL:
-        verdict = "Цена была лучше закрытия, но исход не сыграл — обычный разброс на одном матче."
+        if odds and close_odds and abs(close_odds - odds) < 1e-6:
+            verdict = "Коэффициент Winline не изменился, но наша цена выше справедливой цены модели к закрытию — обычный разброс на одном матче."
+        elif odds and close_odds and close_odds < odds:
+            verdict = "Коэффициент Winline к старту упал и цена была выше модели закрытия — обычный разброс на одном матче."
+        else:
+            verdict = "Цена была выше справедливой цены модели к закрытию, но исход не сыграл — обычный разброс на одном матче."
     elif miss == 1:
         verdict = "Исход решил один мяч — обычный разброс на одном матче."
     elif p and p < 0.5:

@@ -79,7 +79,7 @@ def build_day(day_key, espn, cards, url_fn, limit=10, leagues=False, hmin="12:30
     """Пишет days/<день>/day.json. Готовый план не перезаписывает (кроме дописывания поверх ночного nba_only или после сбоя retry)."""
     path = store.day_dir(day_key) / "day.json"
     old = store.jload(path, None)
-    can_rebuild = old is not None and not nba_only and (old.get("nba_only") or old.get("retry"))
+    can_rebuild = old is not None and ((nba_only and old.get("retry_nba")) or (not nba_only and (old.get("nba_only") or old.get("retry"))))
     if old is not None and not can_rebuild: return old
     if old is not None and old.get("retry") and now_time:
         # При повторной сборке после сбоя берем только будущие матчи
@@ -133,21 +133,35 @@ def build_day(day_key, espn, cards, url_fn, limit=10, leagues=False, hmin="12:30
     unmatched.sort(key=lambda u: (not u["odds"], u["time"]))
     def _sp(x): return "nba" if x.get("sport") == "nba" or str(x.get("espn", "")).startswith("nba:") else "football"
     prev_f = (old or {}).get("funnel") or {}
+    prev_ids = (old or {}).get("funnel_ids") or {}
     funnel = {}
+    funnel_ids = {}
     for sp in ("football", "nba"):
-        e_ids = {e["espn"] for e in espn if _sp(e) == sp}
-        m_ids = {p["espn"]["espn"] for p in pairs if _sp(p["espn"]) == sp}
-        a_ids = {p["espn"]["espn"] for p in allowed_pairs if _sp(p["espn"]) == sp}
+        p_ids = prev_ids.get(sp) or {}
+        e_ids = set(p_ids.get("espn") or []) | {e["espn"] for e in espn if _sp(e) == sp}
+        m_ids = set(p_ids.get("matched") or []) | {p["espn"]["espn"] for p in pairs if _sp(p["espn"]) == sp}
+        a_ids = set(p_ids.get("allowed") or []) | {p["espn"]["espn"] for p in allowed_pairs if _sp(p["espn"]) == sp}
         pl_ids = {m["espn"] for m in matches if _sp(m) == sp}
+        # Если ранее наборов ID не было (старый day.json), берем максимум с предыдущими счетчиками при доборе НБА
         pf = prev_f.get(sp) or {}
-        if old and old.get("nba_only") and sp == "nba" and not e_ids and pf:
-            funnel[sp] = dict(pf, planned=len(pl_ids))
+        if not p_ids and old and old.get("nba_only") and sp == "nba" and pf:
+            if not e_ids:
+                funnel[sp] = dict(pf, planned=len(pl_ids))
+            else:
+                funnel[sp] = {"espn": max(len(e_ids), pf.get("espn", 0)), "matched": max(len(m_ids), pf.get("matched", 0)),
+                              "allowed": max(len(a_ids), pf.get("allowed", 0)), "planned": len(pl_ids)}
         else:
             funnel[sp] = {"espn": len(e_ids), "matched": len(m_ids), "allowed": len(a_ids), "planned": len(pl_ids)}
-    day = {"date": f"{d}.{mo}.{y}", "title": f"{int(d)} {MONTHS[int(mo) - 1]}", "matches": matches, "unmatched": unmatched, "funnel": funnel}
-    if nba_only: day["nba_only"] = True
-    # Если ESPN вернул матчи, а на Winline не нашлось ни одной пары — это сбой источника, помечаем для повторной попытки
-    if not nba_only and espn and not pairs and not matches:
+        funnel_ids[sp] = {"espn": sorted(e_ids), "matched": sorted(m_ids), "allowed": sorted(a_ids)}
+    day = {"date": f"{d}.{mo}.{y}", "title": f"{int(d)} {MONTHS[int(mo) - 1]}", "matches": matches, "unmatched": unmatched,
+           "funnel": funnel, "funnel_ids": funnel_ids}
+    if nba_only:
+        day["nba_only"] = True
+        if espn and not pairs and not matches:
+            day["retry_nba"] = True
+    # Если ESPN вернул матчи для дневного плана, а на Winline не нашлось ни одной пары — помечаем для повторной попытки
+    # (даже если в matches уже лежат ночные матчи НБА)
+    if not nba_only and espn and not pairs:
         day["retry"] = True
     store.jsave(path, day); store.jsave(store.root() / "teams.json", learned)
     return day

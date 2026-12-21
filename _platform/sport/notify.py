@@ -125,10 +125,11 @@ def alert(text, now=None, force=False):
     sent_today = list(st.get("sent") or []) if st.get("day") == day else []
     if text in sent_today: return False
     if not force and st.get("last") and (now.timestamp() - st["last"]) < ALERT_EVERY_MIN * 60: return False
-    sent_today.append(text)
-    store.jsave(p, {"last": now.timestamp(), "day": day, "sent": sent_today[-50:], "active": True})
-    send("Сбой: " + text, buttons=[[("⚙️ Состояние", "x:st")]], replace="alert")
-    return True
+    ok = send("Сбой: " + text, buttons=[[("⚙️ Состояние", "x:st")]], replace="alert")
+    if ok:
+        sent_today.append(text)
+        store.jsave(p, {"last": now.timestamp(), "day": day, "sent": sent_today[-50:], "active": True})
+    return bool(ok)
 
 def clear_alerts():
     """Удалить из чата висящее сообщение о сбое, когда работа восстановилась (без лишних запросов, если сбоев не было)."""

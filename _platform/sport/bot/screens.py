@@ -149,6 +149,7 @@ def day(now, args):
 
 def _key_order(key):
     p = key.split(":")
+    if p[0] == "ml": return (0, ["П1", "П2"].index(p[-1]) if p[-1] in ("П1", "П2") else 9, "")
     if p[0] == "x12": return (0, ["П1", "X", "П2"].index(p[-1]) if p[-1] in ("П1", "X", "П2") else 9, "")
     if p[0] == "dc": return (1, ["1X", "12", "X2"].index(p[-1]) if p[-1] in ("1X", "12", "X2") else 9, "")
     if p[0] == "tot": return (2, float(p[-1]), p[-2])
@@ -294,8 +295,12 @@ def tactics(now, args):
     L = ["<b>Тактики</b>", "Главный показатель: обгон закрытия. Выше нуля значит, что цены брались лучше рынка."]
     for k in book_stats(allb, cfg):
         L += ["", f"{mark(k['clv']) if k['n'] else '⚪'} <b>{esc(k['name'])}</b>, банк {plain(k['balance'])}"]
-        L.append("ставок нет" if not k["n"] else f"ставок {k['n']}, прибыль {fmt_money(k['profit'])}, ROI {pct(k['roi'])}"
-                 + (f", обгон {pct(k['clv'])}" if k["clv"] is not None else ""))
+        if not k["n"]:
+            L.append("ставок нет")
+        else:
+            split_txt = f" ({k['bank_n']} из банка, {k['paper_n']} бумажных)" if k.get("paper_n") else ""
+            L.append(f"ставок {k['n']}{split_txt}, прибыль {fmt_money(k['profit'])}, ROI {pct(k['roi'])}"
+                     + (f", обгон {pct(k['clv'])}" if k["clv"] is not None else ""))
     for s in tactic_stats(allb):
         if cfg.get("books") and s["id"] not in ("В1", "В2", "В3", "С2", "T5") and not s["n"]: continue
         off = s["id"] != "T5" and not ((cfg.get("tactics") or {}).get(s["id"]) or {}).get("on", True)

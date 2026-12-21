@@ -28,9 +28,16 @@ def export(out_dir, base=""):
     for d in store.list_days(): pages[f"/?day={d}"] = f"day/{d}/index.html"
     rd = store.root() / "reports"
     for p in (sorted(rd.glob("*.md")) if rd.exists() else []): pages[f"/reports/{p.stem}"] = f"reports/{p.stem}/index.html"
+    required = ["index.html", "bets/index.html", "tactics/index.html", "status/index.html", "reports/index.html"]
     for url, rel in pages.items():
         r = c.get(url)
-        if r.status_code == 200: _write(out / rel, fix(r.text)); n += 1
+        if r.status_code != 200:
+            raise RuntimeError(f"экспорт {url} вернул HTTP {r.status_code}")
+        _write(out / rel, fix(r.text)); n += 1
+    for rel in required:
+        p = out / rel
+        if not p.exists() or p.stat().st_size == 0:
+            raise RuntimeError(f"экспорт не создал обязательную страницу {rel}")
     st = out / "static"; st.mkdir(exist_ok=True)
     for f in (webapp.HERE / "static").iterdir(): shutil.copy(f, st / f.name); n += 1
     if base and base.strip("/"):

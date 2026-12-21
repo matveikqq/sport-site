@@ -2,7 +2,7 @@
 {% from "_icons.html" import icon %}
 {% block title %}{% if day < today %}Архив · {{ day[8:] }}.{{ day[5:7] }}.{{ day[:4] }}{% else %}Сейчас{% endif %}{% endblock %}
 {% macro row(r, i, src=false) %}
-<li class="row{% if r.picked %} picked{% endif %}" data-ev="{{ "%.1f"|format(r.ev * 100) }}" data-grp="{{ r.grp }}" data-key="{{ r.key }}" data-odds="{{ r.odds }}" data-p="{{ r.p }}" data-fair="{{ r.fair }}"{% if r.prev %} data-prev="{{ r.prev }}"{% endif %} data-tact="{{ r.tactics|join(",") }}"{% if src and day == today %} data-ko="{{ day }}T{{ r.time }}:00+03:00"{% endif %} style="--i:{{ i }};--w:{{ r.bar }}%">
+<li class="row{% if r.picked %} picked{% endif %}" data-ev="{{ "%.4f"|format(r.ev * 100) }}" data-grp="{{ r.grp }}" data-key="{{ r.key }}" data-odds="{{ r.odds }}" data-p="{{ r.p }}" data-fair="{{ r.fair }}"{% if r.prev %} data-prev="{{ r.prev }}"{% endif %} data-tact="{{ r.tactics|join(",") }}"{% if src and day == today %} data-ko="{{ day }}T{{ r.time }}:00+03:00"{% endif %} style="--i:{{ i }};--w:{{ r.bar }}%">
   <span class="label">{% if src %}<a class="from" href="#m{{ r.n }}"><time>{{ r.time }}</time> {{ r.match }}</a>{% endif %}<b>{{ r.label }}</b>{% if r.picked %} <em>ставка</em>{% endif %}{% if r.tactics %} <small class="tact">{{ r.tactics|join(", ") }}</small>{% endif %}{% if r.ex %}<small class="ex">{{ r.ex }}</small>{% endif %}</span>
   {% if src %}<span class="arena-prob" style="--pct:{{ "%.1f"|format(r.p * 100) }}%" aria-label="Вероятность по модели"><b>{{ "%.1f"|format(r.p * 100) }}%</b><i aria-hidden="true"></i></span>{% endif %}
   <span class="move">{% if r.move is not none %}<i class="{{ 'up' if r.move > 0 else 'down' }}" title="На прошлом снимке было {{ r.prev }}">{{ "▲" if r.move > 0 else "▼" }} {{ "%.2f"|format(r.prev) }}</i>{% endif %}</span>
@@ -113,6 +113,11 @@
   {% if it.ev %}
   <p class="m-info"><span class="when">снимок {{ it.mode }} в {{ it.ev.time }}</span>{% if it.age %} <span class="age" data-snap="{{ it.snap_at }}">{{ it.age }}</span>{% endif %}
     <span>ориентир {{ it.ev.ref_kind }}</span>{% if it.ev.wl_margin is not none %}<span>маржа {{ "%.1f"|format(it.ev.wl_margin * 100) }}%</span>{% endif %}<span>рынков {{ it.ev.n_markets }}</span>{% if it.ev.model_low %}<span class="warn">модель подогнана грубо</span>{% endif %}</p>
+  {% elif it.rows %}
+  <p class="m-info"><span class="when">снимок Б отсутствует</span><span>показаны сохраненные ставки из журнала</span></p>
+  {% else %}
+  <p class="m-info"><span class="when">снимков пока нет</span><span>первый делается за 1–5 часов до начала</span></p>
+  {% endif %}
   {% if it.rows %}
   <div class="cols"><span>Рынок</span><span></span><span>Winline</span><span>Модель</span><span>Перевес</span></div>
   <ul class="rows">
@@ -120,11 +125,8 @@
   </ul>
   <button type="button" class="more" hidden></button>
   <p class="none" hidden>Под выбранный фильтр рынков нет.</p>
-  {% else %}
+  {% elif it.ev %}
   <p class="none">Рынков с таким перевесом нет.</p>
-  {% endif %}
-  {% else %}
-  <p class="m-info"><span class="when">снимков пока нет</span><span>первый делается за 1–5 часов до начала</span></p>
   {% endif %}
 </article>
 {% endfor %}

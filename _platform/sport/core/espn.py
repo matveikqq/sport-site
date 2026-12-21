@@ -159,8 +159,28 @@ def score(espn_id):
             hs, aws = side["home"].get("score"), side["away"].get("score")
             if hs is None or aws is None: return None, status
             return (int(float(hs)), int(float(aws)), 0, 0), status
-        ls = {k: [int(float(l.get("displayValue") or l.get("value") or 0)) for l in side[k].get("linescores", [])] for k in side}
-        if not done or len(ls.get("home", [])) < 2 or len(ls.get("away", [])) < 2: return None, status
+        if not done or "home" not in side or "away" not in side: return None, status
+        def _parse_half(item):
+            if not isinstance(item, dict): return None
+            raw = item.get("displayValue")
+            if raw is None or str(raw).strip() == "": raw = item.get("value")
+            if raw is None or str(raw).strip() == "": return None
+            v = float(raw)
+            if v < 0 or v != int(v): return None
+            return int(v)
+        ls = {}
+        for k in ("home", "away"):
+            raw_ls = side[k].get("linescores") or []
+            if len(raw_ls) < 2: return None, status
+            h1, h2 = _parse_half(raw_ls[0]), _parse_half(raw_ls[1])
+            if h1 is None or h2 is None: return None, "неполный счет"
+            if len(raw_ls) == 2 and side[k].get("score") is not None:
+                try:
+                    tot = int(float(side[k]["score"]))
+                    if h1 + h2 != tot: return None, "неполный счет"
+                except (ValueError, TypeError):
+                    return None, "неполный счет"
+            ls[k] = (h1, h2)
         return (ls["home"][0], ls["away"][0], ls["home"][1], ls["away"][1]), status
     except Exception as e:
         return None, f"разбор ESPN: {e}"

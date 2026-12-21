@@ -69,7 +69,7 @@
     const min = Math.ceil(sec / 60);
     if (sec > 0 && sec <= 300) return "через " + Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");   // последние пять минут по секундам
     if (min > 0) return "через " + dur(min);
-    return min > -115 ? "идет" : "завершен";
+    return min > -115 ? "идет" : "итог не подтвержден";
   }
   function setText(node, t) { if (node.textContent !== t) node.textContent = t; }
   const STALE_MIN = 20; // совпадает с текущим порогом сервиса
@@ -79,7 +79,7 @@
   function checkStale(now) {
     const box = $("#stale"), stamp = Date.parse(document.body.dataset.hb || document.body.dataset.built || "");
     if (!box || !isFinite(stamp)) return;
-    const age = Math.floor((now - stamp) / 60000), stale = age >= STALE_MIN, h = +fmtHour.format(now), quiet = h === 8 || h === 9;
+    const age = (now - stamp) / 60000, stale = age > STALE_MIN, h = +fmtHour.format(now), quiet = h === 8 || h === 9;
     if (box.hidden === stale) box.hidden = !stale;
     if (!stale) return;
     box.classList.toggle("night", quiet);
@@ -153,8 +153,10 @@
     if (!GROUPS.includes(state.grp)) state.grp = "";
   }
   function passes(li, title, q) {
-    return parseFloat(li.dataset.ev) > state.min && (!state.grp || li.dataset.grp === state.grp)
-      && (!state.only || li.classList.contains("picked")) && (!q || (title + " " + li.textContent).toLowerCase().includes(q));
+    const picked = li.classList.contains("picked");
+    const evOk = (state.only && state.min === 0 && picked) ? true : parseFloat(li.dataset.ev) > state.min;
+    return evOk && (!state.grp || li.dataset.grp === state.grp)
+      && (!state.only || picked) && (!q || (title + " " + li.textContent).toLowerCase().includes(q));
   }
   function applyFilter() {
     const f = $("#filter"); if (!f) return;

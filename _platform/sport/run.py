@@ -153,8 +153,8 @@ def browser_plan(day_key, espn_list, now_time=None):
                 if any(e.get("sport") == "nba" for e in espn_list):
                     try:
                         cards = cards + cl.list_nba()
-                    except Exception:
-                        pass
+                    except Exception as e:
+                        store.log_run("plan_warn", {"day": day_key, "stage": "list_nba", "error": f"{type(e).__name__}: {e}"[:200]})
                 return build_day(day_key, espn_list, cards,
                                  url_fn=lambda slug, i: canonical_url(i),
                                  limit=cfg.get("plan_limit", 10), leagues=cfg.get("top_only", False),
@@ -220,7 +220,44 @@ def _read_closing(m, day_key, read, clock):
         if before(at): return wl, at
     return {"ok": False, "error": "прематчевое окно закрылось до завершения чтения"}, at
 
+def _check_missed_b_windows(day_key, now, tag):
+    """Проверяет закрытые окна Б за сегодня и вчера: если Б пропущен целиком, шлет одно предупреждение."""
+    from .core.windows import WIN
+    now_min = mins(now.strftime("%H:%M"))
+    yday = (now.date() - datetime.timedelta(days=1)).isoformat()
+    bets_by_dn = {}
+    for b in store.load_bets():
+        if b.get("bank"):
+            bets_by_dn.setdefault((b.get("day"), str(b.get("n"))), []).append(b)
+    newly_missed = []
+    for dk, is_today in ((yday, False), (day_key, True)):
+        plan, st = store.load_day(dk)
+        if not plan or not plan.get("matches"): continue
+        fails_p = store.day_dir(dk) / "fails.json"
+        fails = store.jload(fails_p, {})
+        changed = False
+        for m in plan["matches"]:
+            if m.get("skip"): continue
+            n = str(m["n"])
+            if n in (st.get("B") or {}): continue
+            if is_today and mins(m["time"]) - now_min > WIN["B"][0]: continue
+            wk = f"B{n}_closed_warned"
+            if fails.get(wk) or fails.get(f"B{n}_warned"): continue
+            fails[wk] = 1
+            changed = True
+            has_bet = bool(bets_by_dn.get((dk, n)))
+            note = "есть запись в банке без снимка Б" if has_bet else "окно Б закрылось без снимка"
+            newly_missed.append(dict(day=dk, n=m["n"], title=f"{m['match']} ({m['time']})", note=note))
+        if changed:
+            store.jsave(fails_p, fails)
+    if newly_missed:
+        store.log_run("missed_b", {"items": newly_missed})
+        lines = [f"• {x['day']} {x['title']} — {x['note']}" for x in newly_missed]
+        notify.alert(f"{tag}пропущено окно Б ({len(newly_missed)}):\n" + "\n".join(lines), now=now, force=True)
+    return newly_missed
+
 def tick(now=None, dry=False, read_factory=None, ref_fn=None, closing_only=False):
+    from .core.windows import WIN
     clock = settings.now_msk if now is None else lambda: now
     now = now or clock(); day_key, tm = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
     with _mode(dry, day_key) as tag:
@@ -233,6 +270,7 @@ def tick(now=None, dry=False, read_factory=None, ref_fn=None, closing_only=False
             store.root().mkdir(parents=True, exist_ok=True)
             (store.root() / "heartbeat").write_text(now.strftime("%Y-%m-%d %H:%M:%S"))
             if not any(d.values()):
+                _check_missed_b_windows(day_key, now, tag)
                 store.log_run("tick", {"idle": True})
                 return
         if not _acquire(): return
@@ -248,12 +286,16 @@ def tick(now=None, dry=False, read_factory=None, ref_fn=None, closing_only=False
                         try:
                             if mode == "V":
                                 wl, at = _read_closing(m, day_key, read, clock)
+                                esp = (ref_fn or espn.ref)([m["espn"]]).get(m["espn"]) if (wl and wl.get("ok") and not wl.get("live")) else None
+                                r = snap_match(mode, day_key, m, wl, esp, at.strftime("%H:%M"))
                             else:
                                 wl = read(m["url"])
-                            esp = None
-                            if mode != "V" or (wl and wl.get("ok") and not wl.get("live")):
-                                esp = (ref_fn or espn.ref)([m["espn"]]).get(m["espn"])
-                            r = snap_match(mode, day_key, m, wl, esp, at.strftime("%H:%M"))
+                                at = clock()
+                                if mode == "B" and (at.strftime("%Y-%m-%d") != day_key or mins(m["time"]) - mins(at.strftime("%H:%M")) <= WIN["B"][0]):
+                                    r = dict(status="unread", note=f"окно Б закрылось до завершения чтения ({at:%H:%M})", placed=[])
+                                else:
+                                    esp = (ref_fn or espn.ref)([m["espn"]]).get(m["espn"])
+                                    r = snap_match(mode, day_key, m, wl, esp, at.strftime("%H:%M"))
                         except Exception as e:
                             r = dict(status="error", note=f"{type(e).__name__}: {e}"[:200], placed=[])
                         res = {"n": n, "mode": mode, "status": r["status"], "note": r["note"]}
@@ -271,6 +313,8 @@ def tick(now=None, dry=False, read_factory=None, ref_fn=None, closing_only=False
                                 if mode == "V":
                                     fails[k + "_warned"] = 1
                                     why = f"{at:%H:%M} МСК, " + why.removesuffix(" (возможно, уже начался)")
+                                elif mode == "B":
+                                    fails[k + "_warned"] = 1
                                 missed.append(dict(mode=mode, n=n, title=f"{m['match']} ({m['time']})", tries=fails[k],
                                                    why=why))
                         else:
@@ -278,11 +322,13 @@ def tick(now=None, dry=False, read_factory=None, ref_fn=None, closing_only=False
                             if mode == "V" and r["status"] == "ok": fails.pop(k + "_warned", None)
                             if r["status"] in ("suspect", "error"): notify.alert(f"{tag}{title}: {r['note']}", now=now)
                         if r["placed"]:
-                            notify.send(f"{tag}Б {tm}\n" + "\n".join(notify.bet_line(b) for b in r["placed"]),
+                            notify.send(f"{tag}Б {at:%H:%M}\n" + "\n".join(notify.bet_line(b) for b in r["placed"]),
                                         buttons=[[("⚽ Матч", f"x:m:{day_key}:{n}"), ("🎯 Мои ставки", "x:bets")]])
             store.jsave(fails_p, fails)
             store.log_run("tick", {"results": results})
             _missed_alerts(missed, tag, day_key)
+            if not closing_only:
+                _check_missed_b_windows(day_key, clock(), tag)
             if not closing_only and results and not missed and all(r["status"] not in ("unread", "suspect", "error") for r in results):
                 notify.clear_alerts()
             has_err = any(r["status"] == "error" for r in results) or any(x["mode"] == "B" for x in missed)
@@ -646,7 +692,8 @@ def night_nba(now=None, dry=False, scan_fn=None, plan_fn=None):
     with _mode(dry, day_key) as tag:
         cfg = store.load_cfg()
         if not cfg.get("nba"): return
-        if store.load_day(day_key)[0] is not None: return
+        old_day = store.load_day(day_key)[0]
+        if old_day is not None and not old_day.get("retry_nba"): return
         if not _acquire(wait_s=60): return
         try:
             espn_list = (scan_fn or (lambda d: espn.scan_nba(d, hmin=0, hmax=8)))(today.strftime("%Y%m%d"))
