@@ -15851,7 +15851,11 @@
   "avail_at_decision": 4610.0,
   "day_count_at_decision": 0,
   "rule_ver": "v2",
-  "quoted_at": "2026-12-21 21:10:05"
+  "quoted_at": "2026-12-21 21:10:05",
+  "close_odds": 2.11,
+  "close_fair": 1.98,
+  "clv_fair": 0.0252,
+  "clv_wl": -0.0379
  },
  {
   "id": "2026-12-21-8-CTRL-tot:ft:home:o:0.5",
@@ -15878,7 +15882,11 @@
   "bank": false,
   "placed": "21:10",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 2.11,
+  "close_fair": 1.98,
+  "clv_fair": 0.0252,
+  "clv_wl": -0.0379
  },
  {
   "id": "2026-12-21-8-CLEAN-tot:ft:home:o:0.5",
@@ -15907,6 +15915,10 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 2.11,
+  "close_fair": 1.98,
+  "clv_fair": 0.0252,
+  "clv_wl": -0.0379
  }
 ]
