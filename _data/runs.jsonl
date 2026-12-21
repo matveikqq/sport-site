@@ -1815,3 +1815,4 @@
 {"ts": "2026-12-22 02:15:27", "kind": "tick", "idle": true}
 {"ts": "2026-12-22 02:25:33", "kind": "tick", "results": [{"n": 1, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 2, "mode": "B", "status": "ok", "note": "", "bets": 1}, {"n": 3, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-22 02:35:28", "kind": "tick", "idle": true}
+{"ts": "2026-12-22 02:45:30", "kind": "tick", "results": [{"n": 1, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-22 02:45:30", "kickoff": "03:00"}, {"n": 2, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-22 02:45:30", "kickoff": "03:00"}, {"n": 3, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-22 02:45:30", "kickoff": "03:00"}]}
