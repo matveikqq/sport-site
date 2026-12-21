@@ -80,7 +80,7 @@ def calibration_stats(bets):
     out = []
     for gid, gname, pred in groups:
         for sp, sp_name in (("football", "Футбол"), ("nba", "НБА")):
-            all_xs = [b for b in bets if pred(b) and _sp(b) == sp]
+            all_xs = [b for b in bets if pred(b) and _sp(b) == sp and b.get("source") != "manual_restore" and b.get("push") is not None]
             done = [b for b in all_xs if b.get("result")]
             open_n = len(all_xs) - len(done)
             if not done and not open_n: continue
@@ -226,6 +226,54 @@ def _calendar_row(day_key, entries):
     profit = fmt_money(sum(b["profit"] for b in done)) if done else "—"
     return f"| {title} | {status} | {coverage} | {len(done)} | {wins} | {profit} |"
 
+def _distance_table(all_bets, cfg, target=100):
+    """Статус дистанции по 4 банкам: закрыто ставок, средний CLV модели и Winline, хватает ли выборки."""
+    bks = all_books(all_bets, cfg)
+    if not bks: return []
+    out = ["", "## Статус дистанции (вся история банков)", "",
+           f"| Банк | Закрыто / цель {target} | Ср. CLV модели | Ср. CLV Winline | Выборка |",
+           "|---|---|---|---|---|"]
+    for bk in bks:
+        xs = [b for b in all_bets if b.get("book") == bk["id"] and b.get("bank") and b.get("result")]
+        n = len(xs)
+        cf = [b["clv_fair"] for b in xs if b.get("clv_fair") is not None]
+        cw = [b["clv_wl"] for b in xs if b.get("clv_wl") is not None]
+        cf_s = f"{pct(sum(cf) / len(cf))} ({len(cf)})" if cf else "—"
+        cw_s = f"{pct(sum(cw) / len(cw))} ({len(cw)})" if cw else "—"
+        stage = f"достаточно ({target}+)" if n >= target else ("предварительно (50+)" if n >= 50 else "копим дистанцию")
+        out.append(f"| {bk['name']} | {n} / {target} | {cf_s} | {cw_s} | {stage} |")
+    return out
+
+
+def check_integrity(day_keys=None):
+    """Сверка целостности журнала ставок и планов за выбранные дни (по умолчанию последние 3 дня)."""
+    bets = store.load_bets()
+    issues = []
+    seen_ids = set()
+    for b in bets:
+        bid = b.get("id")
+        if bid in seen_ids:
+            issues.append(f"дубль ID ставки: {bid}")
+        seen_ids.add(bid)
+    days = list(day_keys) if day_keys is not None else store.list_days()[-3:]
+    for dk in days:
+        plan, st = store.load_day(dk)
+        by_n = {str(m["n"]): m for m in (plan or {}).get("matches") or []}
+        b_snaps = st.get("B") or {}
+        for b in bets:
+            if b.get("day") != dk or not b.get("bank"): continue
+            n = str(b.get("n"))
+            m = by_n.get(n)
+            if not m:
+                issues.append(f"{dk} #{n}: банковская ставка без матча в day.json ({b.get('id')})")
+                continue
+            if b.get("espn") and m.get("espn") and b["espn"] != m["espn"]:
+                issues.append(f"{dk} #{n}: не совпадает ESPN ID ({b['espn']} != {m['espn']})")
+            if n not in b_snaps and b.get("source") != "manual_restore":
+                issues.append(f"{dk} #{n}: нет снимка Б и нет пометки manual_restore ({b.get('id')})")
+    return {"ok": not issues, "issues": issues, "checked_days": days}
+
+
 def period_report(start, end, title, name):
     """Итог за дни от start до end включительно (ключи ГГГГ-ММ-ДД)."""
     all_bets = store.load_bets(); cfg = store.load_cfg()
@@ -253,5 +301,6 @@ def period_report(start, end, title, name):
         key = (first + timedelta(days=offset)).isoformat()
         L.append(_calendar_row(key, by_day.get(key, [])))
     L += ["", "## Тактики", ""] + _tactic_table(bets) + ["", "## Группы рынков", ""] + _group_table(bets)
+    L += _distance_table(all_bets, cfg)
     L += ["", "Небольшая выборка: прибыль за неделю во многом случайна, надежнее смотреть на обгон закрытия.", "", NOTE]
     return _write(name, L)

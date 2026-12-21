@@ -402,6 +402,10 @@ def morning(now=None, dry=False, scan_fn=None, plan_fn=None, score_fn=None):
             has_rep = store.load_day(yday)[0] is not None
             if has_rep:
                 report.day_report(yday); sm = report.day_summary(yday)
+                chk = report.check_integrity([yday])
+                if not chk["ok"]:
+                    store.log_run("integrity_warn", chk)
+                    notify.alert(f"{tag}сверка журнала за {yday} нашла расхождения ({len(chk['issues'])}): " + "; ".join(chk["issues"][:3]), now=now)
                 title = store.load_day(yday)[0].get("title", yday)
                 if cfg.get("books"):
                     rep.append(f"Отчет за {title}: {report.books_line(store.load_bets(), cfg, yday)}"

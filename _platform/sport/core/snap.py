@@ -1,6 +1,6 @@
 """Снимок одного матча: А (база), Б (решение и виртуальные ставки), В (закрытие)."""
 import re
-from .. import store
+from .. import settings, store
 from .evaluate import evaluate, corr
 from .nba import evaluate_nba
 from .tactics import tactics_for
@@ -138,7 +138,9 @@ def snap_match(mode, day_key, m, wl, esp, tm, cfg=None):
             has_money = bs["available"] >= cfg["stake"]
             under_lim = day_n < lim
             bank = has_money and under_lim
-            extra = {"avail_at_decision": bs["available"], "day_count_at_decision": day_n}
+            extra = {"avail_at_decision": bs["available"], "day_count_at_decision": day_n,
+                     "rule_ver": cfg.get("rule_ver", "v2"),
+                     "quoted_at": settings.now_msk().strftime("%Y-%m-%d %H:%M:%S")}
             if not bank:
                 reasons = ([] if under_lim else ["day_limit"]) + ([] if has_money else ["low_bank"])
                 extra["skip_reason"] = "+".join(reasons)

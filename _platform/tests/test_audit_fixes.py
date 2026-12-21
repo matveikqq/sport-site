@@ -237,3 +237,50 @@ def test_17_why_lost_total_and_nba_and_clv():
     })
     assert "1-й тайм" not in w_nba["fact"]
     assert "не изменился" in w_nba["verdict"]
+
+
+def test_19_weak_pair_not_learned_into_teams_json(tmp_path, monkeypatch):
+    monkeypatch.setenv("SPORT_DATA", str(tmp_path))
+    monkeypatch.setattr(plan_mod, "match_pairs", lambda e, w, al, dk: ([{
+        "espn": e[0], "wl": w[0], "time": "20:00", "weak": True, "score": [0.82, 0.65],
+    }], []))
+    e = [{"espn": "all:99", "time": "20:00", "home": "Real Madrid", "away": "Some Club", "odds": ["DK"]}]
+    w = [{"id": 99, "slug": "rm", "home": "Реал Мадрид", "away": "Какой-то клуб", "when": "20.12.26 20:00", "tour": "Испания | Ла Лига"}]
+    d = plan_mod.build_day("2026-12-20", e, w, url_fn=lambda s, i: "http://x")
+    assert d["matches"][0]["match_score"] == [0.82, 0.65]
+    learned = store.jload(tmp_path / "teams.json", {})
+    assert learned == {}
+
+
+def test_20_calibration_excludes_manual_restore_and_integrity_checks(tmp_path, monkeypatch):
+    monkeypatch.setenv("SPORT_DATA", str(tmp_path))
+    bets = [
+        {"id": "ok1", "day": "2026-12-17", "n": 1, "espn": "all:1", "bank": True, "result": "выигрыш", "p": 0.6, "push": 0.0, "book": "s1", "profit": 500, "stake": 1000, "clv_fair": 0.03, "clv_wl": 0.02},
+        {"id": "man1", "day": "2026-12-17", "n": 2, "espn": "all:2", "bank": True, "result": "возврат", "p": 0.58, "push": 0.0, "source": "manual_restore", "book": "s1", "profit": 0, "stake": 1000},
+    ]
+    store.save_bets(bets)
+    store.jsave(store.day_dir("2026-12-17") / "day.json", {
+        "date": "17.12.2026", "title": "17 декабря",
+        "matches": [
+            {"n": 1, "match": "A – B", "time": "20:00", "espn": "all:1"},
+            {"n": 2, "match": "C – D", "time": "21:00", "espn": "all:2"},
+        ],
+    })
+    store.save_state("2026-12-17", {"A": {}, "B": {"1": {"time": "19:30"}}, "V": {}})
+
+    cal = report.calibration_stats(bets)
+    assert len(cal) == 1 and cal[0]["n"] == 1  # manual_restore исключен
+
+    chk = report.check_integrity(["2026-12-17"])
+    assert chk["ok"] is True
+
+    # Убираем manual_restore -> сверка должна поймать отсутствие Б
+    bets[1].pop("source")
+    store.save_bets(bets)
+    chk2 = report.check_integrity(["2026-12-17"])
+    assert chk2["ok"] is False and any("нет снимка Б" in x for x in chk2["issues"])
+
+    cfg = {"stake": 1000, "books": {"s1": {"name": "Футбол С1", "short": "С1", "start": 10000}}}
+    dist = "\n".join(report._distance_table(bets, cfg))
+    assert "Статус дистанции" in dist and "копим дистанцию" in dist and "+3.0%" in dist and "+2.0%" in dist
+

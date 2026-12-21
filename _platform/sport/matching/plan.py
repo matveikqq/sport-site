@@ -32,7 +32,7 @@ def match_pairs(espn, winline, aliases, day_key):
             if t is None or abs(mins(t) - mins(e["time"])) > MAX_SHIFT: continue
             sh, sa = similar(w.get("home"), e["home"], aliases), similar(w.get("away"), e["away"], aliases)
             if (max(sh, sa) >= STRONG and min(sh, sa) >= PLAUSIBLE) or (min(sh, sa) >= BOTH_MIN and sh + sa >= BOTH_SUM):
-                cands.append((min(sh, sa) >= STRONG, t, w))
+                cands.append((min(sh, sa) >= STRONG, t, w, round(sh, 3), round(sa, 3)))
         strong = [c for c in cands if c[0]]
         pick = strong if strong else cands
         reason = None
@@ -42,8 +42,8 @@ def match_pairs(espn, winline, aliases, day_key):
         if reason:
             unmatched.append({"match": f"{e['home']} – {e['away']}", "time": e["time"], "espn": e["espn"], "odds": bool(e.get("odds")), "reason": reason})
             continue
-        ok, t, w = pick[0]; used.add(w["id"])
-        pairs.append({"espn": e, "wl": w, "time": t, "weak": not ok})
+        ok, t, w, sh, sa = pick[0]; used.add(w["id"])
+        pairs.append({"espn": e, "wl": w, "time": t, "weak": not ok, "score": [sh, sa]})
     return pairs, unmatched
 
 def select(pairs, limit=10, hmin="12:30", hmax="23:45"):
@@ -124,11 +124,13 @@ def build_day(day_key, espn, cards, url_fn, limit=10, leagues=False, hmin="12:30
         item = {"n": len(matches) + 1, "match": f"{w['home']} – {w['away']}", "league": _league(w), "time": p["time"], "url": p["url"],
                 "espn": e["espn"], "ref": ref_label, "weak": p["weak"],
                 "espn_names": f"{e['home']} – {e['away']}", "logos": list(e.get("logos") or [None, None])}
+        if p.get("score"): item["match_score"] = p["score"]
         if e.get("sport") == "nba" or str(e["espn"]).startswith("nba:"): item["sport"] = "nba"
         matches.append(item)
-        for ru, en in ((w["home"], e["home"]), (w["away"], e["away"])):
-            k, v = key_ru(ru), split_tags(en, False)[1]
-            if k and v and v not in learned.get(k, []): learned.setdefault(k, []).append(v)
+        if not p["weak"]:
+            for ru, en in ((w["home"], e["home"]), (w["away"], e["away"])):
+                k, v = key_ru(ru), split_tags(en, False)[1]
+                if k and v and v not in learned.get(k, []): learned.setdefault(k, []).append(v)
     y, mo, d = day_key.split("-")
     unmatched.sort(key=lambda u: (not u["odds"], u["time"]))
     def _sp(x): return "nba" if x.get("sport") == "nba" or str(x.get("espn", "")).startswith("nba:") else "football"
