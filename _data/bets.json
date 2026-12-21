@@ -15394,14 +15394,18 @@
   "stake": 1000,
   "bank": true,
   "placed": "02:28",
-  "result": null,
+  "result": "проигрыш",
   "book": "nba_s1",
   "avail_at_decision": 7750.0,
   "day_count_at_decision": 0,
   "close_odds": 1.81,
   "close_fair": 1.728,
   "clv_fair": 0.0474,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-21 05:33:52",
+  "score": "110:120",
+  "profit": -1000,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-21-3-CTRL-hcp:ot:home:1.5",
@@ -15427,12 +15431,16 @@
   "stake": 0,
   "bank": false,
   "placed": "02:28",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "close_odds": 1.81,
   "close_fair": 1.728,
   "clv_fair": 0.0474,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-21 05:33:52",
+  "score": "110:120",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-21-3-CLEAN-hcp:ot:home:1.5",
@@ -15458,14 +15466,18 @@
   "stake": 0,
   "bank": false,
   "placed": "02:28",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "nba",
   "close_odds": 1.81,
   "close_fair": 1.728,
   "clv_fair": 0.0474,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-21 05:33:52",
+  "score": "110:120",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-21-4-CTRL-ml:ot:П1",
@@ -15491,12 +15503,16 @@
   "stake": 0,
   "bank": false,
   "placed": "02:28",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "close_odds": 4.49,
   "close_fair": 4.58,
   "clv_fair": -0.0197,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-21 05:33:52",
+  "score": "96:109",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-21-4-CLEAN-tot:ot:all:o:224.5",
@@ -15522,14 +15538,18 @@
   "stake": 0,
   "bank": false,
   "placed": "02:28",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "nba",
   "close_odds": 1.87,
   "close_fair": 1.913,
   "clv_fair": -0.0224,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-21 05:33:52",
+  "score": "96:109",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-21-5-nba_s1-tot:ot:all:u:214.5",
