@@ -1798,3 +1798,5 @@
 {"ts": "2026-12-22 00:15:28", "kind": "tick", "idle": true}
 {"ts": "2026-12-22 00:25:27", "kind": "tick", "idle": true}
 {"ts": "2026-12-22 00:35:28", "kind": "tick", "idle": true}
+{"ts": "2026-12-22 00:45:28", "kind": "tick", "idle": true}
+{"ts": "2026-12-22 00:45:28", "kind": "settle", "settled": 0, "missing": ["Атлетик Бильбао – Бетис (Second Half)", "Челси – Астон Вилла (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
