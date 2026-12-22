@@ -1965,3 +1965,4 @@
 {"ts": "2026-12-23 00:02:15", "kind": "night_nba", "planned": 3}
 {"ts": "2026-12-23 00:02:20", "kind": "tick", "results": [{"n": 1, "mode": "A", "status": "ok", "note": ""}, {"n": 2, "mode": "A", "status": "ok", "note": ""}]}
 {"ts": "2026-12-23 00:12:13", "kind": "tick", "idle": true}
+{"ts": "2026-12-23 00:22:12", "kind": "tick", "idle": true}
