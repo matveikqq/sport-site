@@ -16237,7 +16237,7 @@
   "stake": 1000,
   "bank": true,
   "placed": "02:25",
-  "result": null,
+  "result": "выигрыш",
   "book": "nba_s1",
   "avail_at_decision": 5750.0,
   "day_count_at_decision": 0,
@@ -16246,7 +16246,11 @@
   "close_odds": 1.94,
   "close_fair": 2.0,
   "clv_fair": -0.03,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-22 05:30:46",
+  "score": "107:100",
+  "profit": 940.0,
+  "paper_profit": 940.0
  },
  {
   "id": "2026-12-22-2-CTRL-tot:ot:all:u:219.5",
@@ -16272,12 +16276,16 @@
   "stake": 0,
   "bank": false,
   "placed": "02:25",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "close_odds": 1.94,
   "close_fair": 2.0,
   "clv_fair": -0.03,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-22 05:30:46",
+  "score": "107:100",
+  "profit": 0,
+  "paper_profit": 940.0
  },
  {
   "id": "2026-12-22-2-CLEAN-tot:ot:all:u:219.5",
@@ -16303,14 +16311,18 @@
   "stake": 0,
   "bank": false,
   "placed": "02:25",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "nba",
   "close_odds": 1.94,
   "close_fair": 2.0,
   "clv_fair": -0.03,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-22 05:30:46",
+  "score": "107:100",
+  "profit": 0,
+  "paper_profit": 940.0
  },
  {
   "id": "2026-12-22-3-CTRL-hcp:ot:away:12.5",
@@ -16336,12 +16348,16 @@
   "stake": 0,
   "bank": false,
   "placed": "02:25",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "close_odds": 1.89,
   "close_fair": 1.891,
   "clv_fair": -0.0215,
-  "clv_wl": -0.0212
+  "clv_wl": -0.0212,
+  "settled_at": "2026-12-22 05:30:46",
+  "score": "136:103",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-22-3-CLEAN-hcp:ot:away:12.5",
@@ -16367,14 +16383,18 @@
   "stake": 0,
   "bank": false,
   "placed": "02:25",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "nba",
   "close_odds": 1.89,
   "close_fair": 1.891,
   "clv_fair": -0.0215,
-  "clv_wl": -0.0212
+  "clv_wl": -0.0212,
+  "settled_at": "2026-12-22 05:30:46",
+  "score": "136:103",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-22-4-CTRL-ml:ot:П1",
