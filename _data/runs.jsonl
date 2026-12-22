@@ -1978,3 +1978,5 @@
 {"ts": "2026-12-23 01:42:12", "kind": "settle", "settled": 0, "missing": ["Спортинг Л – Эшторил (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-23 01:52:12", "kind": "tick", "idle": true}
 {"ts": "2026-12-23 01:52:13", "kind": "settle", "settled": 0, "missing": ["Спортинг Л – Эшторил (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-23 02:02:13", "kind": "tick", "idle": true}
+{"ts": "2026-12-23 02:02:13", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
