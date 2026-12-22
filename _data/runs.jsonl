@@ -1972,3 +1972,5 @@
 {"ts": "2026-12-23 01:02:12", "kind": "tick", "idle": true}
 {"ts": "2026-12-23 01:12:13", "kind": "tick", "idle": true}
 {"ts": "2026-12-23 01:22:12", "kind": "tick", "idle": true}
+{"ts": "2026-12-23 01:32:16", "kind": "tick", "results": [{"n": 3, "mode": "A", "status": "ok", "note": ""}]}
+{"ts": "2026-12-23 01:32:16", "kind": "settle", "settled": 0, "missing": ["Спортинг Л – Эшторил (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
