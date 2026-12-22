@@ -16572,12 +16572,16 @@
   "stake": 0,
   "bank": false,
   "placed": "03:25",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "close_odds": 3.75,
   "close_fair": 3.777,
   "clv_fair": -0.0099,
-  "clv_wl": -0.0027
+  "clv_wl": -0.0027,
+  "settled_at": "2026-12-22 06:40:45",
+  "score": "113:119",
+  "profit": 0,
+  "paper_profit": 2740.0
  },
  {
   "id": "2026-12-22-6-CLEAN-tot:ot:all:u:220.5",
@@ -16603,14 +16607,18 @@
   "stake": 0,
   "bank": false,
   "placed": "03:25",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "nba",
   "close_odds": 1.9,
   "close_fair": 1.958,
   "clv_fair": -0.0296,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2026-12-22 06:40:45",
+  "score": "113:119",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-22-7-nba_s1-hcp:ot:away:-3.5",
