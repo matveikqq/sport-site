@@ -1,0 +1,106 @@
+{
+ "date": "23.12.2026",
+ "title": "23 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Вашингтон – Торонто",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/event/17458991",
+   "espn": "nba:401910169",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Washington Wizards – Toronto Raptors",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 2,
+   "match": "Оклахома – Детройт",
+   "league": "США: NBA",
+   "time": "04:00",
+   "url": "https://winline.ru/stavki/event/17459162",
+   "espn": "nba:401910170",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Oklahoma City Thunder – Detroit Pistons",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 3,
+   "match": "Голден Стэйт – Даллас",
+   "league": "США: NBA",
+   "time": "06:30",
+   "url": "https://winline.ru/stavki/event/17459251",
+   "espn": "nba:401910171",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Golden State Warriors – Dallas Mavericks",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  }
+ ],
+ "unmatched": [],
+ "funnel": {
+  "football": {
+   "espn": 0,
+   "matched": 0,
+   "allowed": 0,
+   "planned": 0
+  },
+  "nba": {
+   "espn": 3,
+   "matched": 3,
+   "allowed": 3,
+   "planned": 3
+  }
+ },
+ "funnel_ids": {
+  "football": {
+   "espn": [],
+   "matched": [],
+   "allowed": []
+  },
+  "nba": {
+   "espn": [
+    "nba:401910169",
+    "nba:401910170",
+    "nba:401910171"
+   ],
+   "matched": [
+    "nba:401910169",
+    "nba:401910170",
+    "nba:401910171"
+   ],
+   "allowed": [
+    "nba:401910169",
+    "nba:401910170",
+    "nba:401910171"
+   ]
+  }
+ },
+ "nba_only": true
+}
