@@ -16905,5 +16905,61 @@
   "close_fair": 1.962,
   "clv_fair": -0.0285,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-22-10-CTRL-ah:ft:away:2.0",
+  "day": "2026-12-22",
+  "n": 10,
+  "match": "Спортинг Л – Эшторил",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "23:45",
+  "espn": "all:401885358",
+  "key": "ah:ft:away:2.0",
+  "label": "Ф2 (+2.0)",
+  "grp": "line",
+  "odds": 1.95,
+  "p": 0.39986,
+  "push": 0.21539,
+  "fair": 1.962,
+  "ev": -0.0049,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "23:06",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-22-10-CLEAN-tot:ft:away:o:0.5",
+  "day": "2026-12-22",
+  "n": 10,
+  "match": "Спортинг Л – Эшторил",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "23:45",
+  "espn": "all:401885358",
+  "key": "tot:ft:away:o:0.5",
+  "label": "ИТ2 Б 0.5",
+  "grp": "line",
+  "odds": 1.89,
+  "p": 0.52538,
+  "push": 0.0,
+  "fair": 1.903,
+  "ev": -0.007,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "23:06",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
