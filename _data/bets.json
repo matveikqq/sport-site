@@ -16841,5 +16841,61 @@
   "score": "118:103",
   "profit": 0,
   "paper_profit": 910.0
+ },
+ {
+  "id": "2026-12-22-9-CTRL-tot:ft:all:o:3.0",
+  "day": "2026-12-22",
+  "n": 9,
+  "match": "Брага – Академика Визеу",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "21:45",
+  "espn": "all:401885363",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.89,
+  "p": 0.40644,
+  "push": 0.22201,
+  "fair": 1.914,
+  "ev": -0.0098,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "21:06",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-22-9-CLEAN-tot:ft:all:o:3.0",
+  "day": "2026-12-22",
+  "n": 9,
+  "match": "Брага – Академика Визеу",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "21:45",
+  "espn": "all:401885363",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.89,
+  "p": 0.40644,
+  "push": 0.22201,
+  "fair": 1.914,
+  "ev": -0.0098,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "21:06",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
