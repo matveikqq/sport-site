@@ -150,5 +150,70 @@
    ]
   }
  },
- "V": {}
+ "V": {
+  "1": {
+   "time": "02:47",
+   "probs": {
+    "tot:ot:all:o:220.5": 0.52278,
+    "tot:ot:all:o:218.5": 0.56806,
+    "hcp:ot:away:1.5": 0.59667,
+    "tot:ot:all:o:219.5": 0.54549,
+    "hcp:ot:home:1.5": 0.5021,
+    "hcp:ot:home:3.5": 0.56825,
+    "hcp:ot:away:-1.5": 0.4979,
+    "tot:ot:all:o:221.5": 0.5,
+    "tot:ot:all:o:223.5": 0.45451,
+    "ml:ot:П1": 0.47478,
+    "hcp:ot:home:4.5": 0.60074,
+    "ml:ot:П2": 0.52522,
+    "tot:ot:all:o:222.5": 0.47722,
+    "hcp:ot:home:2.5": 0.53529,
+    "tot:ot:all:u:220.5": 0.47722,
+    "tot:ot:all:o:224.5": 0.43194,
+    "tot:ot:all:u:222.5": 0.52278,
+    "hcp:ot:away:-2.5": 0.46471,
+    "tot:ot:all:u:223.5": 0.54549,
+    "tot:ot:all:u:224.5": 0.56806,
+    "tot:ot:all:u:221.5": 0.5,
+    "hcp:ot:away:-3.5": 0.43175,
+    "tot:ot:all:u:219.5": 0.45451,
+    "hcp:ot:home:-1.5": 0.40333,
+    "hcp:ot:away:-4.5": 0.39926,
+    "tot:ot:all:u:218.5": 0.43194
+   },
+   "odds": {
+    "tot:ot:all:o:220.5": 1.87,
+    "tot:ot:all:o:218.5": 1.7,
+    "hcp:ot:away:1.5": 1.61,
+    "tot:ot:all:o:219.5": 1.76,
+    "hcp:ot:home:1.5": 1.91,
+    "hcp:ot:home:3.5": 1.68,
+    "hcp:ot:away:-1.5": 1.91,
+    "tot:ot:all:o:221.5": 1.9,
+    "tot:ot:all:o:223.5": 2.09,
+    "ml:ot:П1": 2.0,
+    "hcp:ot:home:4.5": 1.58,
+    "ml:ot:П2": 1.8,
+    "tot:ot:all:o:222.5": 1.98,
+    "hcp:ot:home:2.5": 1.76,
+    "tot:ot:all:u:220.5": 1.95,
+    "tot:ot:all:o:224.5": 2.15,
+    "tot:ot:all:u:222.5": 1.77,
+    "hcp:ot:away:-2.5": 1.99,
+    "tot:ot:all:u:223.5": 1.69,
+    "tot:ot:all:u:224.5": 1.62,
+    "tot:ot:all:u:221.5": 1.84,
+    "hcp:ot:away:-3.5": 2.11,
+    "tot:ot:all:u:219.5": 1.99,
+    "hcp:ot:home:-1.5": 2.22,
+    "hcp:ot:away:-4.5": 2.23,
+    "tot:ot:all:u:218.5": 2.03
+   },
+   "px": [
+    0.4748,
+    0.0,
+    0.5252
+   ]
+  }
+ }
 }
