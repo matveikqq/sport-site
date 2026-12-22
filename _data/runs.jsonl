@@ -1959,3 +1959,5 @@
 {"ts": "2026-12-22 23:22:13", "kind": "tick", "idle": true}
 {"ts": "2026-12-22 23:32:17", "kind": "tick", "results": [{"n": 10, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-22 23:32:16", "kickoff": "23:45"}]}
 {"ts": "2026-12-22 23:32:17", "kind": "settle", "settled": 0, "missing": ["Брага – Академика Визеу (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-22 23:42:12", "kind": "tick", "idle": true}
+{"ts": "2026-12-22 23:42:12", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
