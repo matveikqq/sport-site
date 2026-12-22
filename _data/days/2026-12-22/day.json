@@ -161,15 +161,124 @@
     1.0
    ],
    "sport": "nba"
+  },
+  {
+   "n": 9,
+   "match": "Брага – Академика Визеу",
+   "league": "Португалия: Премьер Лига",
+   "time": "21:45",
+   "url": "https://winline.ru/stavki/event/17401560",
+   "espn": "all:401885363",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Braga – Académico de Viseu",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png"
+   ],
+   "match_score": [
+    1.0,
+    0.8
+   ]
+  },
+  {
+   "n": 10,
+   "match": "Спортинг Л – Эшторил",
+   "league": "Португалия: Премьер Лига",
+   "time": "23:45",
+   "url": "https://winline.ru/stavki/event/17401562",
+   "espn": "all:401885358",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Sporting CP – Estoril",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png"
+   ],
+   "match_score": [
+    1.0,
+    0.933
+   ]
   }
  ],
- "unmatched": [],
+ "unmatched": [
+  {
+   "match": "Barnet – Leicester City",
+   "time": "22:00",
+   "espn": "all:401936562",
+   "odds": true,
+   "league": "Англия: Кубок Трофи",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Luton Town – Crystal Palace U21",
+   "time": "22:00",
+   "espn": "all:401936573",
+   "odds": true,
+   "league": "Англия: Кубок Трофи",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Notts County – Blackpool",
+   "time": "22:00",
+   "espn": "all:401936575",
+   "odds": true,
+   "league": "Англия: Кубок Трофи",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Wycombe Wanderers – Arsenal U21",
+   "time": "22:00",
+   "espn": "all:401936555",
+   "odds": true,
+   "league": "Англия: Кубок Трофи",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Mansfield Town – Leyton Orient",
+   "time": "22:45",
+   "espn": "all:401880833",
+   "odds": true,
+   "league": "Англия: Лига 1",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Internazionale – Lazio",
+   "time": "23:00",
+   "espn": "all:401928184",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Bengaluru FC – Punjab FC",
+   "time": "14:30",
+   "espn": "all:401925379",
+   "odds": false,
+   "league": "Индия: Суперлига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Tigres UANL – FC Juárez",
+   "time": "17:00",
+   "espn": "all:401945609",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "FC GOA – Mohun Bagan Super Giant",
+   "time": "17:00",
+   "espn": "all:401925378",
+   "odds": false,
+   "league": "Индия: Суперлига",
+   "reason": "турнир вне списка"
+  }
+ ],
  "funnel": {
   "football": {
-   "espn": 0,
-   "matched": 0,
-   "allowed": 0,
-   "planned": 0
+   "espn": 11,
+   "matched": 9,
+   "allowed": 2,
+   "planned": 2
   },
   "nba": {
    "espn": 10,
@@ -180,9 +289,34 @@
  },
  "funnel_ids": {
   "football": {
-   "espn": [],
-   "matched": [],
-   "allowed": []
+   "espn": [
+    "all:401880833",
+    "all:401885358",
+    "all:401885363",
+    "all:401925378",
+    "all:401925379",
+    "all:401928184",
+    "all:401936555",
+    "all:401936562",
+    "all:401936573",
+    "all:401936575",
+    "all:401945609"
+   ],
+   "matched": [
+    "all:401880833",
+    "all:401885358",
+    "all:401885363",
+    "all:401925378",
+    "all:401925379",
+    "all:401936555",
+    "all:401936562",
+    "all:401936573",
+    "all:401936575"
+   ],
+   "allowed": [
+    "all:401885358",
+    "all:401885363"
+   ]
   },
   "nba": {
    "espn": [
@@ -222,6 +356,5 @@
     "nba:401910168"
    ]
   }
- },
- "nba_only": true
+ }
 }
