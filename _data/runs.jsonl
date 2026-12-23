@@ -2153,3 +2153,4 @@
 {"ts": "2026-12-24 02:19:18", "kind": "tick", "idle": true}
 {"ts": "2026-12-24 02:29:23", "kind": "tick", "results": [{"n": 1, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 2, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 3, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-24 02:39:19", "kind": "tick", "idle": true}
+{"ts": "2026-12-24 02:44:22", "kind": "tick", "results": [{"n": 1, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-24 02:44:21", "kickoff": "03:00"}, {"n": 2, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-24 02:44:21", "kickoff": "03:00"}, {"n": 3, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-24 02:44:22", "kickoff": "03:00"}]}
