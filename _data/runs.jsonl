@@ -2020,3 +2020,5 @@
 {"ts": "2026-12-23 06:17:38", "kind": "settle", "settled": 0, "missing": ["Оклахома – Детройт (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-23 06:27:36", "kind": "tick", "idle": true}
 {"ts": "2026-12-23 06:27:36", "kind": "settle", "settled": 0, "missing": ["Оклахома – Детройт (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-23 06:37:35", "kind": "tick", "idle": true}
+{"ts": "2026-12-23 06:37:35", "kind": "settle", "settled": 0, "missing": ["Оклахома – Детройт (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
