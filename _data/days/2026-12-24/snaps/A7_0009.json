@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17465541",
+  "ok": true,
+  "live": false,
+  "home": "Нью-Йорк",
+  "away": "Юта",
+  "time": "03:30",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.40\nП2\n2.96\nТотал (с ОТ)\nб 218.5\n1.50\nм 218.5\n2.40\nб 219.5\n1.56\nм 219.5\n2.27\nб 220.5\n1.62\nм 220.5\n2.15\nб 221.5\n1.70\nм 221.5\n2.03\nб 222.5\n1.75\nм 222.5\n2.00\nб 223.5\n1.86\nм 223.5\n1.95\nб 224.5\n1.88\nм 224.5\n1.85\nб 225.5\n1.96\nм 225.5\n1.77\nб 226.5\n2.07\nм 226.5\n1.69\nб 227.5\n2.15\nм 227.5\n1.64\nб 228.5\n2.30\nм 228.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910178",
+  "sport": "nba",
+  "home": "New York Knicks",
+  "away": "Utah Jazz",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    1.413,
+    3.0
+   ],
+   "spread": {
+    "line": -6.5,
+    "home": 1.962,
+    "away": 1.862
+   },
+   "total": {
+    "line": 224.5,
+    "over": 1.943,
+    "under": 1.877
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}

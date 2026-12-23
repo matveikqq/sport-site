@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17464973",
+  "ok": true,
+  "live": false,
+  "home": "Бостон",
+  "away": "Портленд",
+  "time": "03:30",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.20\nП2\n4.49\nТотал (с ОТ)\nб 211.5\n1.50\nм 211.5\n2.40\nб 212.5\n1.56\nм 212.5\n2.27\nб 213.5\n1.62\nм 213.5\n2.15\nб 214.5\n1.71\nм 214.5\n2.06\nб 215.5\n1.76\nм 215.5\n1.98\nб 216.5\n1.88\nм 216.5\n1.94\nб 217.5\n1.92\nм 217.5\n1.82\nб 218.5\n1.98\nм 218.5\n1.76\nб 219.5\n2.07\nм 219.5\n1.67\nб 220.5\n2.15\nм 220.5\n1.62\nб 221.5\n2.30\nм 221.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910175",
+  "sport": "nba",
+  "home": "Boston Celtics",
+  "away": "Portland Trail Blazers",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    1.216,
+    4.58
+   ],
+   "spread": {
+    "line": -10.5,
+    "home": 1.962,
+    "away": 1.862
+   },
+   "total": {
+    "line": 215.5,
+    "over": 1.877,
+    "under": 1.943
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
