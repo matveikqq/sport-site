@@ -17160,5 +17160,61 @@
   "close_fair": 1.719,
   "clv_fair": -0.011,
   "clv_wl": -0.1099
+ },
+ {
+  "id": "2026-12-23-3-CTRL-hcp:ot:away:-2.5",
+  "day": "2026-12-23",
+  "n": 3,
+  "match": "Голден Стэйт – Даллас",
+  "league": "США: NBA",
+  "kickoff": "06:30",
+  "espn": "nba:401910171",
+  "key": "hcp:ot:away:-2.5",
+  "label": "Ф2 (-2.5) с ОТ",
+  "grp": "line",
+  "odds": 1.85,
+  "p": 0.5289,
+  "push": 0.0,
+  "fair": 1.891,
+  "ev": -0.0215,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "05:57",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-23-3-CLEAN-hcp:ot:away:-2.5",
+  "day": "2026-12-23",
+  "n": 3,
+  "match": "Голден Стэйт – Даллас",
+  "league": "США: NBA",
+  "kickoff": "06:30",
+  "espn": "nba:401910171",
+  "key": "hcp:ot:away:-2.5",
+  "label": "Ф2 (-2.5) с ОТ",
+  "grp": "line",
+  "odds": 1.85,
+  "p": 0.5289,
+  "push": 0.0,
+  "fair": 1.891,
+  "ev": -0.0215,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "05:57",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
