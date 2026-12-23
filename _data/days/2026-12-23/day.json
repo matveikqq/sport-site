@@ -63,11 +63,85 @@
    "sport": "nba"
   }
  ],
- "unmatched": [],
+ "unmatched": [
+  {
+   "match": "Olympiacos – AEK Athens",
+   "time": "21:00",
+   "espn": "all:401896717",
+   "odds": true,
+   "league": "Греция: Суперлига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Arbroath – Inverness Caledonian Thistle",
+   "time": "22:30",
+   "espn": "all:401878501",
+   "odds": true,
+   "league": "Шотландия: Чемпионшип",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Ayr United – Greenock Morton",
+   "time": "22:45",
+   "espn": "all:401878500",
+   "odds": true,
+   "league": "Шотландия: Чемпионшип",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Maringá – Gremio Prudente",
+   "time": "16:00",
+   "espn": "all:401945375",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Botafogo PB – Quinho FC",
+   "time": "21:30",
+   "espn": "all:401939380",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Atlético de San Luis – Club Jaiba Brava",
+   "time": "23:00",
+   "espn": "all:401942560",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Goiatuba EC – Anapolina",
+   "time": "23:00",
+   "espn": "all:401946427",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Puebla – Necaxa",
+   "time": "23:00",
+   "espn": "all:401942555",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Querétaro – Atlante",
+   "time": "23:00",
+   "espn": "all:401942562",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Santos – Cruz Azul Hidalgo",
+   "time": "23:00",
+   "espn": "all:401944366",
+   "odds": false,
+   "reason": "не найден на Winline"
+  }
+ ],
  "funnel": {
   "football": {
-   "espn": 0,
-   "matched": 0,
+   "espn": 10,
+   "matched": 3,
    "allowed": 0,
    "planned": 0
   },
@@ -80,8 +154,23 @@
  },
  "funnel_ids": {
   "football": {
-   "espn": [],
-   "matched": [],
+   "espn": [
+    "all:401878500",
+    "all:401878501",
+    "all:401896717",
+    "all:401939380",
+    "all:401942555",
+    "all:401942560",
+    "all:401942562",
+    "all:401944366",
+    "all:401945375",
+    "all:401946427"
+   ],
+   "matched": [
+    "all:401878500",
+    "all:401878501",
+    "all:401896717"
+   ],
    "allowed": []
   },
   "nba": {
@@ -101,6 +190,5 @@
     "nba:401910171"
    ]
   }
- },
- "nba_only": true
+ }
 }
