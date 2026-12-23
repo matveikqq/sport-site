@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17464764",
+  "ok": true,
+  "live": false,
+  "home": "Филадельфия",
+  "away": "Хьюстон",
+  "time": "03:30",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n2.88\nП2\n1.41\nТотал (с ОТ)\nб 219.5\n1.50\nм 219.5\n2.40\nб 220.5\n1.56\nм 220.5\n2.27\nб 221.5\n1.62\nм 221.5\n2.15\nб 222.5\n1.71\nм 222.5\n2.06\nб 223.5\n1.76\nм 223.5\n1.98\nб 224.5\n1.88\nм 224.5\n1.94\nб 225.5\n1.90\nм 225.5\n1.83\nб 226.5\n1.98\nм 226.5\n1.76\nб 227.5\n2.07\nм 227.5\n1.67\nб 228.5\n2.15\nм 228.5\n1.62\nб 229.5\n2.30\nм 229.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910179",
+  "sport": "nba",
+  "home": "Philadelphia 76ers",
+  "away": "Houston Rockets",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    2.81,
+    1.459
+   ],
+   "spread": {
+    "line": 5.5,
+    "home": 1.926,
+    "away": 1.893
+   },
+   "total": {
+    "line": 223.5,
+    "over": 1.87,
+    "under": 1.952
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
