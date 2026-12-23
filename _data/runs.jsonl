@@ -2004,3 +2004,5 @@
 {"ts": "2026-12-23 04:57:36", "kind": "settle", "settled": 0, "missing": ["Вашингтон – Торонто (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-23 05:07:36", "kind": "tick", "idle": true}
 {"ts": "2026-12-23 05:07:36", "kind": "settle", "settled": 0, "missing": ["Вашингтон – Торонто (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-23 05:17:36", "kind": "tick", "idle": true}
+{"ts": "2026-12-23 05:17:36", "kind": "settle", "settled": 0, "missing": ["Вашингтон – Торонто (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
