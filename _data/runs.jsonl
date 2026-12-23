@@ -1991,3 +1991,4 @@
 {"ts": "2026-12-23 03:22:16", "kind": "tick", "results": [{"n": 2, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-23 03:32:12", "kind": "tick", "idle": true}
 {"ts": "2026-12-23 03:42:12", "kind": "tick", "idle": true}
+{"ts": "2026-12-23 03:47:16", "kind": "tick", "results": [{"n": 2, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-23 03:47:16", "kickoff": "04:00"}]}

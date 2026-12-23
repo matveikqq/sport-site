@@ -17110,7 +17110,11 @@
   "bank": false,
   "placed": "03:22",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.91,
+  "close_fair": 1.719,
+  "clv_fair": -0.011,
+  "clv_wl": -0.1099
  },
  {
   "id": "2026-12-23-2-CLEAN-hcp:ot:home:1.5",
@@ -17139,6 +17143,10 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "nba"
+  "sport": "nba",
+  "close_odds": 1.91,
+  "close_fair": 1.719,
+  "clv_fair": -0.011,
+  "clv_wl": -0.1099
  }
 ]
