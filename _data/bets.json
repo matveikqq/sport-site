@@ -17084,5 +17084,61 @@
   "close_fair": 2.0,
   "clv_fair": -0.03,
   "clv_wl": 0.0543
+ },
+ {
+  "id": "2026-12-23-2-CTRL-hcp:ot:home:1.5",
+  "day": "2026-12-23",
+  "n": 2,
+  "match": "Оклахома – Детройт",
+  "league": "США: NBA",
+  "kickoff": "04:00",
+  "espn": "nba:401910170",
+  "key": "hcp:ot:home:1.5",
+  "label": "Ф1 (+1.5) с ОТ",
+  "grp": "line",
+  "odds": 1.7,
+  "p": 0.58177,
+  "push": 0.0,
+  "fair": 1.719,
+  "ev": -0.011,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:22",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-23-2-CLEAN-hcp:ot:home:1.5",
+  "day": "2026-12-23",
+  "n": 2,
+  "match": "Оклахома – Детройт",
+  "league": "США: NBA",
+  "kickoff": "04:00",
+  "espn": "nba:401910170",
+  "key": "hcp:ot:home:1.5",
+  "label": "Ф1 (+1.5) с ОТ",
+  "grp": "line",
+  "odds": 1.7,
+  "p": 0.58177,
+  "push": 0.0,
+  "fair": 1.719,
+  "ev": -0.011,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:22",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
