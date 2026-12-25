@@ -17919,5 +17919,61 @@
   "close_fair": 1.974,
   "clv_fair": -0.0325,
   "clv_wl": 0.016
+ },
+ {
+  "id": "2026-12-25-2-CTRL-ml:ot:П2",
+  "day": "2026-12-25",
+  "n": 2,
+  "match": "Бостон – Майами",
+  "league": "США: NBA",
+  "kickoff": "22:30",
+  "espn": "nba:401909098",
+  "key": "ml:ot:П2",
+  "label": "П2 (с ОТ)",
+  "grp": "main",
+  "odds": 3.14,
+  "p": 0.33026,
+  "push": 0.0,
+  "fair": 3.028,
+  "ev": 0.037,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "21:57",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-25-2-CLEAN-tot:ot:all:u:226.5",
+  "day": "2026-12-25",
+  "n": 2,
+  "match": "Бостон – Майами",
+  "league": "США: NBA",
+  "kickoff": "22:30",
+  "espn": "nba:401909098",
+  "key": "tot:ot:all:u:226.5",
+  "label": "ТМ 226.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.51207,
+  "push": 0.0,
+  "fair": 1.953,
+  "ev": -0.022,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "21:57",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]

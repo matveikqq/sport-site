@@ -2421,3 +2421,5 @@
 {"ts": "2026-12-25 21:37:04", "kind": "tick", "idle": true}
 {"ts": "2026-12-25 21:47:03", "kind": "tick", "idle": true}
 {"ts": "2026-12-25 21:47:04", "kind": "settle", "settled": 0, "missing": ["Нью-Йорк – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-25 21:57:06", "kind": "tick", "results": [{"n": 2, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
+{"ts": "2026-12-25 21:57:06", "kind": "settle", "settled": 0, "missing": ["Нью-Йорк – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
