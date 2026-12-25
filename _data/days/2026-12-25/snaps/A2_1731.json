@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/16454779",
+  "ok": true,
+  "live": false,
+  "home": "Бостон",
+  "away": "Майами",
+  "time": "22:30",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.36\nП2\n3.14\nТотал (с ОТ)\nб 222.5\n1.53\nм 222.5\n2.33\nб 223.5\n1.58\nм 223.5\n2.23\nб 224.5\n1.65\nм 224.5\n2.10\nб 225.5\n1.72\nм 225.5\n2.04\nб 226.5\n1.79\nм 226.5\n1.95\nб 227.5\n1.91\nм 227.5\n1.90\nб 228.5\n1.96\nм 228.5\n1.78\nб 229.5\n2.05\nм 229.5\n1.71\nб 230.5\n2.10\nм 230.5\n1.65\nб 231.5\n2.23\nм 231.5\n1.58\nб 232.5\n2.33\nм 232.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401909098",
+  "sport": "nba",
+  "home": "Boston Celtics",
+  "away": "Miami Heat",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    1.435,
+    2.91
+   ],
+   "spread": {
+    "line": -6.5,
+    "home": 1.909,
+    "away": 1.909
+   },
+   "total": {
+    "line": 226.5,
+    "over": 1.917,
+    "under": 1.901
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
