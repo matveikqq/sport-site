@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/16453674",
+  "ok": true,
+  "live": false,
+  "home": "Нью-Йорк",
+  "away": "Сан-Антонио",
+  "time": "20:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n2.51\nП2\n1.52\nТотал (с ОТ)\nб 206.5\n1.53\nм 206.5\n2.33\nб 207.5\n1.58\nм 207.5\n2.23\nб 208.5\n1.65\nм 208.5\n2.10\nб 209.5\n1.71\nм 209.5\n2.05\nб 210.5\n1.78\nм 210.5\n1.96\nб 211.5\n1.91\nм 211.5\n1.91\nб 212.5\n1.96\nм 212.5\n1.79\nб 213.5\n2.05\nм 213.5\n1.71\nб 214.5\n2.13\nм 214.5\n1.66\nб 215.5\n2.23\nм 215.5\n1.58\nб 216.5\n2.33\nм 216.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401909097",
+  "sport": "nba",
+  "home": "New York Knicks",
+  "away": "San Antonio Spurs",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    2.55,
+    1.541
+   ],
+   "spread": {
+    "line": 4.5,
+    "home": 1.917,
+    "away": 1.901
+   },
+   "total": {
+    "line": 211.5,
+    "over": 1.885,
+    "under": 1.935
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}

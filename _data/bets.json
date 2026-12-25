@@ -17855,5 +17855,61 @@
   "score": "97:124",
   "profit": 0,
   "paper_profit": 940.0
+ },
+ {
+  "id": "2026-12-25-1-CTRL-tot:ot:all:o:211.5",
+  "day": "2026-12-25",
+  "n": 1,
+  "match": "Нью-Йорк – Сан-Антонио",
+  "league": "США: NBA",
+  "kickoff": "20:00",
+  "espn": "nba:401909097",
+  "key": "tot:ot:all:o:211.5",
+  "label": "ТБ 211.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.50654,
+  "push": 0.0,
+  "fair": 1.974,
+  "ev": -0.0325,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "19:21",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-25-1-CLEAN-tot:ot:all:o:211.5",
+  "day": "2026-12-25",
+  "n": 1,
+  "match": "Нью-Йорк – Сан-Антонио",
+  "league": "США: NBA",
+  "kickoff": "20:00",
+  "espn": "nba:401909097",
+  "key": "tot:ot:all:o:211.5",
+  "label": "ТБ 211.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.50654,
+  "push": 0.0,
+  "fair": 1.974,
+  "ev": -0.0325,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "19:21",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
