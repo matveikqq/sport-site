@@ -2465,3 +2465,5 @@
 {"ts": "2026-12-26 02:22:43", "kind": "tick", "idle": true}
 {"ts": "2026-12-26 02:32:43", "kind": "tick", "idle": true}
 {"ts": "2026-12-26 02:42:43", "kind": "tick", "idle": true}
+{"ts": "2026-12-26 02:52:44", "kind": "tick", "idle": true}
+{"ts": "2026-12-26 02:52:44", "kind": "settle", "settled": 0, "missing": ["Л-А Лейкерс – Филадельфия (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
