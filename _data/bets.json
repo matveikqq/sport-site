@@ -17991,5 +17991,61 @@
   "close_fair": 1.958,
   "clv_fair": -0.0245,
   "clv_wl": -0.0104
+ },
+ {
+  "id": "2026-12-26-1-CTRL-ml:ot:П2",
+  "day": "2026-12-26",
+  "n": 1,
+  "match": "Л-А Лейкерс – Филадельфия",
+  "league": "США: NBA",
+  "kickoff": "01:00",
+  "espn": "nba:401909099",
+  "key": "ml:ot:П2",
+  "label": "П2 (с ОТ)",
+  "grp": "main",
+  "odds": 2.08,
+  "p": 0.47273,
+  "push": 0.0,
+  "fair": 2.115,
+  "ev": -0.0167,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "00:27",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-26-1-CLEAN-ml:ot:П2",
+  "day": "2026-12-26",
+  "n": 1,
+  "match": "Л-А Лейкерс – Филадельфия",
+  "league": "США: NBA",
+  "kickoff": "01:00",
+  "espn": "nba:401909099",
+  "key": "ml:ot:П2",
+  "label": "П2 (с ОТ)",
+  "grp": "main",
+  "odds": 2.08,
+  "p": 0.47273,
+  "push": 0.0,
+  "fair": 2.115,
+  "ev": -0.0167,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "00:27",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]

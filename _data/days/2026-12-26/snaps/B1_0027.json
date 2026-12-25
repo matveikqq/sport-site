@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/16455174",
+  "ok": true,
+  "live": false,
+  "home": "Л-А Лейкерс",
+  "away": "Филадельфия",
+  "time": "01:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.74\nП2\n2.08\nТотал (с ОТ)\nб 213.5\n1.50\nм 213.5\n2.40\nб 214.5\n1.56\nм 214.5\n2.27\nб 215.5\n1.62\nм 215.5\n2.15\nб 216.5\n1.71\nм 216.5\n2.06\nб 217.5\n1.76\nм 217.5\n1.98\nб 218.5\n1.88\nм 218.5\n1.94\nб 219.5\n1.92\nм 219.5\n1.82\nб 220.5\n1.98\nм 220.5\n1.76\nб 221.5\n2.07\nм 221.5\n1.67\nб 222.5\n2.15\nм 222.5\n1.62\nб 223.5\n2.30\nм 223.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401909099",
+  "sport": "nba",
+  "home": "Los Angeles Lakers",
+  "away": "Philadelphia 76ers",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    1.82,
+    2.03
+   ],
+   "spread": {
+    "line": -1.5,
+    "home": 1.893,
+    "away": 1.926
+   },
+   "total": {
+    "line": 218.5,
+    "over": 1.909,
+    "under": 1.909
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
