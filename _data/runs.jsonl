@@ -2427,3 +2427,5 @@
 {"ts": "2026-12-25 22:07:04", "kind": "settle", "settled": 0, "missing": ["Нью-Йорк – Сан-Антонио (End of Period)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-25 22:17:06", "kind": "tick", "results": [{"n": 2, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-25 22:17:06", "kickoff": "22:30"}]}
 {"ts": "2026-12-25 22:17:06", "kind": "settle", "settled": 0, "missing": ["Нью-Йорк – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-25 22:27:03", "kind": "tick", "idle": true}
+{"ts": "2026-12-25 22:27:04", "kind": "settle", "settled": 0, "missing": ["Нью-Йорк – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
