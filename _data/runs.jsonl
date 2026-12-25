@@ -2447,3 +2447,5 @@
 {"ts": "2026-12-26 00:17:04", "kind": "settle", "settled": 0, "missing": ["Бостон – Майами (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-26 00:27:06", "kind": "tick", "results": [{"n": 1, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-26 00:27:07", "kind": "settle", "settled": 0, "missing": ["Бостон – Майами (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-26 00:37:04", "kind": "tick", "idle": true}
+{"ts": "2026-12-26 00:37:04", "kind": "settle", "settled": 0, "missing": ["Бостон – Майами (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
