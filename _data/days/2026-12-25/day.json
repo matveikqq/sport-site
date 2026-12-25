@@ -1,0 +1,82 @@
+{
+ "date": "25.12.2026",
+ "title": "25 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Нью-Йорк – Сан-Антонио",
+   "league": "США: NBA",
+   "time": "20:00",
+   "url": "https://winline.ru/stavki/event/16453674",
+   "espn": "nba:401909097",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "New York Knicks – San Antonio Spurs",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 2,
+   "match": "Бостон – Майами",
+   "league": "США: NBA",
+   "time": "22:30",
+   "url": "https://winline.ru/stavki/event/16454779",
+   "espn": "nba:401909098",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Boston Celtics – Miami Heat",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  }
+ ],
+ "unmatched": [],
+ "funnel": {
+  "football": {
+   "espn": 0,
+   "matched": 0,
+   "allowed": 0,
+   "planned": 0
+  },
+  "nba": {
+   "espn": 2,
+   "matched": 2,
+   "allowed": 2,
+   "planned": 2
+  }
+ },
+ "funnel_ids": {
+  "football": {
+   "espn": [],
+   "matched": [],
+   "allowed": []
+  },
+  "nba": {
+   "espn": [
+    "nba:401909097",
+    "nba:401909098"
+   ],
+   "matched": [
+    "nba:401909097",
+    "nba:401909098"
+   ],
+   "allowed": [
+    "nba:401909097",
+    "nba:401909098"
+   ]
+  }
+ }
+}
