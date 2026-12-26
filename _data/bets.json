@@ -19127,5 +19127,61 @@
   "control": true,
   "control_kind": "clean",
   "sport": "nba"
+ },
+ {
+  "id": "2026-12-27-2-CTRL-tot:ot:all:o:222.5",
+  "day": "2026-12-27",
+  "n": 2,
+  "match": "Бруклин – Нью-Орлеан",
+  "league": "США: NBA",
+  "kickoff": "02:00",
+  "espn": "nba:401910190",
+  "key": "tot:ot:all:o:222.5",
+  "label": "ТБ 222.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.87,
+  "p": 0.51207,
+  "push": 0.0,
+  "fair": 1.953,
+  "ev": -0.0424,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "01:22",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-27-2-CLEAN-tot:ot:all:o:222.5",
+  "day": "2026-12-27",
+  "n": 2,
+  "match": "Бруклин – Нью-Орлеан",
+  "league": "США: NBA",
+  "kickoff": "02:00",
+  "espn": "nba:401910190",
+  "key": "tot:ot:all:o:222.5",
+  "label": "ТБ 222.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.87,
+  "p": 0.51207,
+  "push": 0.0,
+  "fair": 1.953,
+  "ev": -0.0424,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "01:22",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
