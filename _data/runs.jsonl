@@ -2620,3 +2620,5 @@
 {"ts": "2026-12-26 23:17:10", "kind": "settle", "settled": 0, "missing": ["Вашингтон – Портленд (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-26 23:27:07", "kind": "tick", "idle": true}
 {"ts": "2026-12-26 23:27:07", "kind": "settle", "settled": 0, "missing": ["Вашингтон – Портленд (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-26 23:37:06", "kind": "tick", "idle": true}
+{"ts": "2026-12-26 23:37:06", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
