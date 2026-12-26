@@ -1,0 +1,175 @@
+{
+ "date": "27.12.2026",
+ "title": "27 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Юта – Индиана",
+   "league": "США: NBA",
+   "time": "01:00",
+   "url": "https://winline.ru/stavki/event/17486223",
+   "espn": "nba:401910189",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Utah Jazz – Indiana Pacers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 2,
+   "match": "Бруклин – Нью-Орлеан",
+   "league": "США: NBA",
+   "time": "02:00",
+   "url": "https://winline.ru/stavki/event/17473715",
+   "espn": "nba:401910190",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Brooklyn Nets – New Orleans Pelicans",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 3,
+   "match": "Орландо – Торонто",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/event/17486224",
+   "espn": "nba:401910191",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Orlando Magic – Toronto Raptors",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 4,
+   "match": "Чикаго – Детройт",
+   "league": "США: NBA",
+   "time": "04:00",
+   "url": "https://winline.ru/stavki/event/17486729",
+   "espn": "nba:401910192",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Chicago Bulls – Detroit Pistons",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 5,
+   "match": "Даллас – Финикс",
+   "league": "США: NBA",
+   "time": "04:00",
+   "url": "https://winline.ru/stavki/event/17486222",
+   "espn": "nba:401910193",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Dallas Mavericks – Phoenix Suns",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 6,
+   "match": "Л-А Клипперс – Мемфис",
+   "league": "США: NBA",
+   "time": "06:30",
+   "url": "https://winline.ru/stavki/event/17486221",
+   "espn": "nba:401910194",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "LA Clippers – Memphis Grizzlies",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  }
+ ],
+ "unmatched": [],
+ "funnel": {
+  "football": {
+   "espn": 0,
+   "matched": 0,
+   "allowed": 0,
+   "planned": 0
+  },
+  "nba": {
+   "espn": 6,
+   "matched": 6,
+   "allowed": 6,
+   "planned": 6
+  }
+ },
+ "funnel_ids": {
+  "football": {
+   "espn": [],
+   "matched": [],
+   "allowed": []
+  },
+  "nba": {
+   "espn": [
+    "nba:401910189",
+    "nba:401910190",
+    "nba:401910191",
+    "nba:401910192",
+    "nba:401910193",
+    "nba:401910194"
+   ],
+   "matched": [
+    "nba:401910189",
+    "nba:401910190",
+    "nba:401910191",
+    "nba:401910192",
+    "nba:401910193",
+    "nba:401910194"
+   ],
+   "allowed": [
+    "nba:401910189",
+    "nba:401910190",
+    "nba:401910191",
+    "nba:401910192",
+    "nba:401910193",
+    "nba:401910194"
+   ]
+  }
+ },
+ "nba_only": true
+}

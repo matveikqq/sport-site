@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17486222",
+  "ok": true,
+  "live": false,
+  "home": "Даллас",
+  "away": "Финикс",
+  "time": "04:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.67\nП2\n2.19\nТотал (с ОТ)\nб 215.5\n1.53\nм 215.5\n2.33\nб 216.5\n1.58\nм 216.5\n2.23\nб 217.5\n1.65\nм 217.5\n2.10\nб 218.5\n1.72\nм 218.5\n2.05\nб 219.5\n1.79\nм 219.5\n1.96\nб 220.5\n1.91\nм 220.5\n1.91\nб 221.5\n1.96\nм 221.5\n1.78\nб 222.5\n2.05\nм 222.5\n1.71\nб 223.5\n2.10\nм 223.5\n1.65\nб 224.5\n2.23\nм 224.5\n1.58\nб 225.5\n2.33\nм 225.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401910193",
+  "sport": "nba",
+  "home": "Dallas Mavericks",
+  "away": "Phoenix Suns",
+  "status": "Scheduled",
+  "dk": {
+   "ml": [
+    1.714,
+    2.19
+   ],
+   "spread": {
+    "line": -2.5,
+    "home": 1.926,
+    "away": 1.893
+   },
+   "total": {
+    "line": 220.5,
+    "over": 1.935,
+    "under": 1.885
+   },
+   "provider": "DraftKings"
+  },
+  "alt": null,
+  "b365": null,
+  "provider": "DraftKings",
+  "fallback": false
+ }
+}

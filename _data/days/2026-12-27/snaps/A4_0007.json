@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17486729",
+  "ok": true,
+  "live": false,
+  "home": "Чикаго",
+  "away": "Детройт",
+  "time": "04:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n2.46\nП2\n1.54\nТотал (с ОТ)\nб 220.5\n1.53\nм 220.5\n2.33\nб 221.5\n1.58\nм 221.5\n2.23\nб 222.5\n1.66\nм 222.5\n2.13\nб 223.5\n1.72\nм 223.5\n2.05\nб 224.5\n1.79\nм 224.5\n1.96\nб 225.5\n1.91\nм 225.5\n1.90\nб 226.5\n1.96\nм 226.5\n1.78\nб 227.5\n2.05\nм 227.5\n1.71\nб 228.5\n2.10\nм 228.5\n1.65\nб 229.5\n2.23\nм 229.5\n1.58\nб 230.5\n2.33\nм 230.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401910192",
+  "sport": "nba",
+  "home": "Chicago Bulls",
+  "away": "Detroit Pistons",
+  "status": "Scheduled",
+  "dk": {
+   "ml": [
+    2.5,
+    1.559
+   ],
+   "spread": {
+    "line": 4.5,
+    "home": 1.893,
+    "away": 1.926
+   },
+   "total": {
+    "line": 225.5,
+    "over": 1.909,
+    "under": 1.909
+   },
+   "provider": "DraftKings"
+  },
+  "alt": null,
+  "b365": null,
+  "provider": "DraftKings",
+  "fallback": false
+ }
+}

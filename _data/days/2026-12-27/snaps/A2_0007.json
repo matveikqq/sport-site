@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17473715",
+  "ok": true,
+  "live": false,
+  "home": "Бруклин",
+  "away": "Нью-Орлеан",
+  "time": "02:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.76\nП2\n2.06\nТотал (с ОТ)\nб 217.5\n1.50\nм 217.5\n2.40\nб 218.5\n1.56\nм 218.5\n2.27\nб 219.5\n1.62\nм 219.5\n2.15\nб 220.5\n1.70\nм 220.5\n2.03\nб 221.5\n1.76\nм 221.5\n1.98\nб 222.5\n1.87\nм 222.5\n1.94\nб 223.5\n1.90\nм 223.5\n1.83\nб 224.5\n1.98\nм 224.5\n1.76\nб 225.5\n2.09\nм 225.5\n1.68\nб 226.5\n2.15\nм 226.5\n1.62\nб 227.5\n2.30\nм 227.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910190",
+  "sport": "nba",
+  "home": "Brooklyn Nets",
+  "away": "New Orleans Pelicans",
+  "status": "Scheduled",
+  "dk": {
+   "ml": [
+    1.775,
+    2.09
+   ],
+   "spread": {
+    "line": -1.5,
+    "home": 1.885,
+    "away": 1.935
+   },
+   "total": {
+    "line": 223.5,
+    "over": 1.952,
+    "under": 1.87
+   },
+   "provider": "DraftKings"
+  },
+  "alt": null,
+  "b365": null,
+  "provider": "DraftKings",
+  "fallback": false
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17486224",
+  "ok": true,
+  "live": false,
+  "home": "Орландо",
+  "away": "Торонто",
+  "time": "03:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.58\nП2\n2.38\nТотал (с ОТ)\nб 211.5\n1.50\nм 211.5\n2.40\nб 212.5\n1.56\nм 212.5\n2.27\nб 213.5\n1.62\nм 213.5\n2.15\nб 214.5\n1.71\nм 214.5\n2.05\nб 215.5\n1.77\nм 215.5\n1.97\nб 216.5\n1.88\nм 216.5\n1.93\nб 217.5\n1.92\nм 217.5\n1.81\nб 218.5\n1.99\nм 218.5\n1.76\nб 219.5\n2.07\nм 219.5\n1.67\nб 220.5\n2.15\nм 220.5\n1.62\nб 221.5\n2.30\nм 221.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910191",
+  "sport": "nba",
+  "home": "Orlando Magic",
+  "away": "Toronto Raptors",
+  "status": "Scheduled",
+  "dk": {
+   "ml": [
+    1.592,
+    2.42
+   ],
+   "spread": {
+    "line": -3.5,
+    "home": 1.87,
+    "away": 1.952
+   },
+   "total": {
+    "line": 216.5,
+    "over": 1.917,
+    "under": 1.901
+   },
+   "provider": "DraftKings"
+  },
+  "alt": null,
+  "b365": null,
+  "provider": "DraftKings",
+  "fallback": false
+ }
+}
