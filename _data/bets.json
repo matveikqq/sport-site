@@ -19063,5 +19063,61 @@
   "close_fair": 1.974,
   "clv_fair": -0.0325,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-27-1-CTRL-tot:ot:all:u:232.5",
+  "day": "2026-12-27",
+  "n": 1,
+  "match": "Юта – Индиана",
+  "league": "США: NBA",
+  "kickoff": "01:00",
+  "espn": "nba:401910189",
+  "key": "tot:ot:all:u:232.5",
+  "label": "ТМ 232.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.50432,
+  "push": 0.0,
+  "fair": 1.983,
+  "ev": -0.0367,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "00:27",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-27-1-CLEAN-tot:ot:all:u:232.5",
+  "day": "2026-12-27",
+  "n": 1,
+  "match": "Юта – Индиана",
+  "league": "США: NBA",
+  "kickoff": "01:00",
+  "espn": "nba:401910189",
+  "key": "tot:ot:all:u:232.5",
+  "label": "ТМ 232.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.50432,
+  "push": 0.0,
+  "fair": 1.983,
+  "ev": -0.0367,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "00:27",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
