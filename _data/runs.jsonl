@@ -2573,3 +2573,4 @@
 {"ts": "2026-12-26 17:31:48", "kind": "tick", "idle": true}
 {"ts": "2026-12-26 17:31:49", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
 {"ts": "2026-12-26 17:41:48", "kind": "tick", "idle": true}
+{"ts": "2026-12-26 17:46:58", "kind": "tick", "results": [{"n": 7, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-26 17:46:52", "kickoff": "18:00"}, {"n": 8, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-26 17:46:53", "kickoff": "18:00"}, {"n": 9, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-26 17:46:55", "kickoff": "18:00"}, {"n": 10, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-26 17:46:56", "kickoff": "18:00"}, {"n": 11, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-26 17:46:57", "kickoff": "18:00"}]}
