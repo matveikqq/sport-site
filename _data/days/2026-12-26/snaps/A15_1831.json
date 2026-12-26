@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17486220",
+  "ok": true,
+  "live": false,
+  "home": "Атланта",
+  "away": "Шарлотт",
+  "time": "23:30",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.42\nП2\n2.85\nТотал (с ОТ)\nб 209.5\n1.50\nм 209.5\n2.40\nб 210.5\n1.56\nм 210.5\n2.27\nб 211.5\n1.63\nм 211.5\n2.17\nб 212.5\n1.71\nм 212.5\n2.05\nб 213.5\n1.77\nм 213.5\n1.98\nб 214.5\n1.88\nм 214.5\n1.93\nб 215.5\n1.92\nм 215.5\n1.81\nб 216.5\n1.99\nм 216.5\n1.76\nб 217.5\n2.07\nм 217.5\n1.67\nб 218.5\n2.15\nм 218.5\n1.62\nб 219.5\n2.30\nм 219.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910188",
+  "sport": "nba",
+  "home": "Atlanta Hawks",
+  "away": "Charlotte Hornets",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    1.463,
+    2.79
+   ],
+   "spread": {
+    "line": -5.5,
+    "home": 1.877,
+    "away": 1.943
+   },
+   "total": {
+    "line": 214.5,
+    "over": 1.909,
+    "under": 1.909
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
