@@ -2477,3 +2477,4 @@
 {"ts": "2026-12-26 03:32:44", "kind": "settle", "settled": 0, "missing": ["Л-А Лейкерс – Филадельфия (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-26 03:42:44", "kind": "tick", "idle": true}
 {"ts": "2026-12-26 03:42:44", "kind": "settle", "settled": 0, "missing": ["Л-А Лейкерс – Филадельфия (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-26 03:47:47", "kind": "tick", "results": [{"n": 2, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-26 03:47:47", "kickoff": "04:00"}]}
