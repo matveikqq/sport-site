@@ -19199,5 +19199,61 @@
   "close_fair": 2.017,
   "clv_fair": -0.0731,
   "clv_wl": -0.0158
+ },
+ {
+  "id": "2026-12-27-3-CTRL-ml:ot:П2",
+  "day": "2026-12-27",
+  "n": 3,
+  "match": "Орландо – Торонто",
+  "league": "США: NBA",
+  "kickoff": "03:00",
+  "espn": "nba:401910191",
+  "key": "ml:ot:П2",
+  "label": "П2 (с ОТ)",
+  "grp": "main",
+  "odds": 2.49,
+  "p": 0.38454,
+  "push": 0.0,
+  "fair": 2.601,
+  "ev": -0.0425,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "02:22",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-27-3-CLEAN-tot:ot:all:u:215.5",
+  "day": "2026-12-27",
+  "n": 3,
+  "match": "Орландо – Торонто",
+  "league": "США: NBA",
+  "kickoff": "03:00",
+  "espn": "nba:401910191",
+  "key": "tot:ot:all:u:215.5",
+  "label": "ТМ 215.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.93,
+  "p": 0.49346,
+  "push": 0.0,
+  "fair": 2.027,
+  "ev": -0.0476,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "02:22",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
