@@ -18855,5 +18855,61 @@
   "close_fair": 1.877,
   "clv_fair": -0.0238,
   "clv_wl": -0.0055
+ },
+ {
+  "id": "2026-12-26-13-CTRL-ml:ot:П1",
+  "day": "2026-12-26",
+  "n": 13,
+  "match": "Вашингтон – Портленд",
+  "league": "США: NBA",
+  "kickoff": "21:00",
+  "espn": "nba:401910187",
+  "key": "ml:ot:П1",
+  "label": "П1 (с ОТ)",
+  "grp": "main",
+  "odds": 3.54,
+  "p": 0.27518,
+  "push": 0.0,
+  "fair": 3.634,
+  "ev": -0.0259,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:21",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-26-13-CLEAN-tot:ot:all:u:221.5",
+  "day": "2026-12-26",
+  "n": 13,
+  "match": "Вашингтон – Портленд",
+  "league": "США: NBA",
+  "kickoff": "21:00",
+  "espn": "nba:401910187",
+  "key": "tot:ot:all:u:221.5",
+  "label": "ТМ 221.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.89,
+  "p": 0.50654,
+  "push": 0.0,
+  "fair": 1.974,
+  "ev": -0.0426,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:21",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
