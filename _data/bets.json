@@ -18063,5 +18063,61 @@
   "close_fair": 2.177,
   "clv_fair": -0.0448,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-26-2-CTRL-tot:ot:all:o:223.5",
+  "day": "2026-12-26",
+  "n": 2,
+  "match": "Миннесота – Оклахома",
+  "league": "США: NBA",
+  "kickoff": "04:00",
+  "espn": "nba:401909100",
+  "key": "tot:ot:all:o:223.5",
+  "label": "ТБ 223.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.50432,
+  "push": 0.0,
+  "fair": 1.983,
+  "ev": -0.0367,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:22",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-26-2-CLEAN-tot:ot:all:o:223.5",
+  "day": "2026-12-26",
+  "n": 2,
+  "match": "Миннесота – Оклахома",
+  "league": "США: NBA",
+  "kickoff": "04:00",
+  "espn": "nba:401909100",
+  "key": "tot:ot:all:o:223.5",
+  "label": "ТБ 223.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.50432,
+  "push": 0.0,
+  "fair": 1.983,
+  "ev": -0.0367,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:22",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
