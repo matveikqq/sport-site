@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17486221",
+  "ok": true,
+  "live": false,
+  "home": "Л-А Клипперс",
+  "away": "Мемфис",
+  "time": "06:30",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n3.96\nП2\n1.25\nТотал (с ОТ)\nб 217.5\n1.53\nм 217.5\n2.33\nб 218.5\n1.58\nм 218.5\n2.23\nб 219.5\n1.66\nм 219.5\n2.13\nб 220.5\n1.72\nм 220.5\n2.05\nб 221.5\n1.79\nм 221.5\n1.96\nб 222.5\n1.91\nм 222.5\n1.91\nб 223.5\n1.96\nм 223.5\n1.78\nб 224.5\n2.03\nм 224.5\n1.70\nб 225.5\n2.10\nм 225.5\n1.65\nб 226.5\n2.23\nм 226.5\n1.58\nб 227.5\n2.33\nм 227.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401910194",
+  "sport": "nba",
+  "home": "LA Clippers",
+  "away": "Memphis Grizzlies",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    3.95,
+    1.269
+   ],
+   "spread": {
+    "line": 9.5,
+    "home": 1.862,
+    "away": 1.962
+   },
+   "total": {
+    "line": 222.5,
+    "over": 1.909,
+    "under": 1.909
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
