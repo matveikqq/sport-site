@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17486219",
+  "ok": true,
+  "live": false,
+  "home": "Вашингтон",
+  "away": "Портленд",
+  "time": "21:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n3.54\nП2\n1.30\nТотал (с ОТ)\nб 216.5\n1.50\nм 216.5\n2.40\nб 217.5\n1.56\nм 217.5\n2.27\nб 218.5\n1.62\nм 218.5\n2.15\nб 219.5\n1.71\nм 219.5\n2.06\nб 220.5\n1.76\nм 220.5\n1.98\nб 221.5\n1.88\nм 221.5\n1.93\nб 222.5\n1.91\nм 222.5\n1.83\nб 223.5\n1.99\nм 223.5\n1.75\nб 224.5\n2.07\nм 224.5\n1.67\nб 225.5\n2.15\nм 225.5\n1.62\nб 226.5\n2.30\nм 226.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910187",
+  "sport": "nba",
+  "home": "Washington Wizards",
+  "away": "Portland Trail Blazers",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    3.49,
+    1.325
+   ],
+   "spread": {
+    "line": 7.5,
+    "home": 1.943,
+    "away": 1.87
+   },
+   "total": {
+    "line": 222.5,
+    "over": 1.943,
+    "under": 1.877
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
