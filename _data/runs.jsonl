@@ -2591,3 +2591,4 @@
 {"ts": "2026-12-26 20:01:49", "kind": "tick", "idle": true}
 {"ts": "2026-12-26 20:01:49", "kind": "settle", "settled": 10, "missing": [], "settled_bank": 0, "settled_control": 10, "settled_paper": 0}
 {"ts": "2026-12-26 20:11:48", "kind": "tick", "idle": true}
+{"ts": "2026-12-26 20:16:52", "kind": "tick", "results": [{"n": 12, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-26 20:16:51", "kickoff": "20:30"}]}
