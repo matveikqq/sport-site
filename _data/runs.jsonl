@@ -2645,3 +2645,4 @@
 {"ts": "2026-12-27 01:32:51", "kind": "settle", "settled": 0, "missing": ["Атланта – Шарлотт (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-27 01:42:49", "kind": "tick", "idle": true}
 {"ts": "2026-12-27 01:42:49", "kind": "settle", "settled": 0, "missing": ["Атланта – Шарлотт (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-27 01:47:52", "kind": "tick", "results": [{"n": 2, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-27 01:47:51", "kickoff": "02:00"}]}

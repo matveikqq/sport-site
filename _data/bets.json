@@ -19153,7 +19153,11 @@
   "bank": false,
   "placed": "01:22",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.9,
+  "close_fair": 2.017,
+  "clv_fair": -0.0731,
+  "clv_wl": -0.0158
  },
  {
   "id": "2026-12-27-2-CLEAN-tot:ot:all:o:222.5",
@@ -19182,6 +19186,10 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "nba"
+  "sport": "nba",
+  "close_odds": 1.9,
+  "close_fair": 2.017,
+  "clv_fair": -0.0731,
+  "clv_wl": -0.0158
  }
 ]
