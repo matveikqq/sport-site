@@ -18135,5 +18135,61 @@
   "close_fair": 1.983,
   "clv_fair": -0.0367,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-26-3-CTRL-tot:ot:all:o:235.5",
+  "day": "2026-12-26",
+  "n": 3,
+  "match": "Голден Стэйт – Денвер",
+  "league": "США: NBA",
+  "kickoff": "06:30",
+  "espn": "nba:401909101",
+  "key": "tot:ot:all:o:235.5",
+  "label": "ТБ 235.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.87,
+  "p": 0.52278,
+  "push": 0.0,
+  "fair": 1.913,
+  "ev": -0.0224,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "05:52",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-26-3-CLEAN-tot:ot:all:o:235.5",
+  "day": "2026-12-26",
+  "n": 3,
+  "match": "Голден Стэйт – Денвер",
+  "league": "США: NBA",
+  "kickoff": "06:30",
+  "espn": "nba:401909101",
+  "key": "tot:ot:all:o:235.5",
+  "label": "ТБ 235.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.87,
+  "p": 0.52278,
+  "push": 0.0,
+  "fair": 1.913,
+  "ev": -0.0224,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "05:52",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
