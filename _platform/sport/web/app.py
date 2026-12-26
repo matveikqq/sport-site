@@ -36,6 +36,63 @@ def badge(name):
 
 tpl.env.filters.update(money=money, plain=plain, pct=pct, badge=badge)
 
+def _ai_book_summary(ai):
+    """Сводка по третьему способу (ИИ-банк) в формате стандартного счета сайта."""
+    if not isinstance(ai, dict):
+        return None
+    start = float(ai.get("start_bank", 10000))
+    bets_list = ai.get("bets") or []
+    done = [b for b in bets_list if b.get("result")]
+    opened = [b for b in bets_list if not b.get("result")]
+    settled_profit = round(sum(float(b.get("profit", 0) or 0) for b in done), 2)
+    open_stakes = round(sum(float(b.get("stake", 0) or 0) for b in opened), 2)
+    balance = round(start + settled_profit, 2)
+    available = round(balance - open_stakes, 2)
+    staked = sum(float(b.get("stake", 0) or 0) for b in done)
+    wins = sum(1 for b in done if b.get("result") == "выигрыш")
+    pushes = sum(1 for b in done if b.get("result") == "возврат")
+    n = len(done)
+    sr = ai.get("stake_range") or [300, 1500]
+    note = f"свободная стратегия · {sr[0]}–{sr[1]}" if len(sr) == 2 else "свободная стратегия"
+    bk = dict(start=start, topups=0, settled_profit=settled_profit, balance=balance,
+              open_stakes=open_stakes, available=available)
+    return dict(
+        id="ai", name="Способ 3 · ИИ-банк", short="С3 ИИ",
+        bank=bk, balance=balance, settled_profit=settled_profit,
+        n=n, w=wins, p=pushes, l=n - wins - pushes, profit=settled_profit,
+        roi=(settled_profit / staked) if staked else None, ev=None, clv=None, clv_n=0,
+        note=note, full_width=True,
+    )
+
+def _ai_bets_rows(ai):
+    """Ставки ИИ-банка в формате строк страницы /bets."""
+    if not isinstance(ai, dict):
+        return []
+    out = []
+    for b in ai.get("bets") or []:
+        odds = float(b.get("odds", 0) or 0)
+        stake = float(b.get("stake", 0) or 0)
+        league = b.get("league") or ""
+        tact = [f"ИИ · {plain(stake)}"] + ([league] if league else [])
+        out.append(dict(
+            id=b.get("id") or "",
+            day=b.get("day") or "",
+            kickoff=b.get("kickoff") or "",
+            match=b.get("match") or "",
+            label=b.get("label") or "",
+            odds=odds,
+            stake=stake,
+            ev=None,
+            result=b.get("result"),
+            score=b.get("score"),
+            profit=float(b.get("profit", 0) or 0),
+            tactics=tact,
+            ex=b.get("reason") or "",
+            why=None,
+            book_short="С3 ИИ",
+        ))
+    return out
+
 def shell():
     """Общее для всех страниц: банк, связь с сервисом, время."""
     n = now_msk(); cfg = store.load_cfg()
@@ -43,7 +100,11 @@ def shell():
     hb_iso = f"{hb[:10]}T{hb[11:19]}+03:00" if len(hb) >= 19 else ""
     state = view.service_state(hb, n)
     bets = store.load_bets() if cfg else []
-    return dict(bank=bank_state(bets, cfg) if cfg else None, books=all_books(bets, cfg) if cfg else [], hb=hb, hb_iso=hb_iso, hb_state=state,
+    books = all_books(bets, cfg) if cfg else []
+    ai_bk = _ai_book_summary(store.load_ai_bank())
+    if ai_bk:
+        books.append(ai_bk)
+    return dict(bank=bank_state(bets, cfg) if cfg else None, books=books, hb=hb, hb_iso=hb_iso, hb_state=state,
                 built=n.strftime("%Y-%m-%dT%H:%M:%S+03:00"))
 
 def asset_ver():
@@ -158,9 +219,19 @@ def bets(request: Request):
                  clv=(sum(clv) / len(clv)) if clv else None)
     split = bool(cfg and cfg.get("books"))
     old_done = [b for b in done if not b.get("book")]
-    return page(request, "bets.html", open=[b for b in real if not b.get("result")][::-1], done=done[::-1][:300], stats=stats,
+    book_rows = bank_book_stats(allb, cfg) if split else []
+    ai = store.load_ai_bank()
+    ai_bk = _ai_book_summary(ai)
+    if ai_bk and split:
+        book_rows.append(ai_bk)
+    ai_rows = _ai_bets_rows(ai)
+    open_list = [b for b in real if not b.get("result")] + [b for b in ai_rows if not b.get("result")]
+    done_list = done + [b for b in ai_rows if b.get("result")]
+    open_list.sort(key=lambda b: (b.get("day", ""), b.get("kickoff", ""), str(b.get("id", ""))), reverse=True)
+    done_list.sort(key=lambda b: (b.get("day", ""), b.get("kickoff", ""), str(b.get("id", ""))), reverse=True)
+    return page(request, "bets.html", open=open_list, done=done_list[:300], stats=stats,
                 curve=equity(done, cfg) if cfg and done and not split else None, paper=len([b for b in allb if not b.get("bank") and not b.get("control")]),
-                book_rows=bank_book_stats(allb, cfg) if split else [], old_bank=bank_state(allb, cfg) if split and old_done else None)
+                book_rows=book_rows, old_bank=bank_state(allb, cfg) if split and old_done else None)
 
 def rule_text(pk):
     """Правила способов словами из настроек: «вероятность от 40%, цена не хуже честной больше чем на 2%»."""

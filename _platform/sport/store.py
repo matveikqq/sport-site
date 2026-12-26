@@ -24,6 +24,7 @@ def load_cfg() -> dict:
 
 def load_bets() -> list: return jload(bets_path(), [])
 def save_bets(bets): jsave(bets_path(), bets)
+def load_ai_bank(): return jload(root() / "ai_bank.json", None)
 
 def load_day(day: str):
     d = day_dir(day)

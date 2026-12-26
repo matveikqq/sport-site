@@ -73,6 +73,7 @@ body[data-section] {
 [data-section=bets] .bankroll.books { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sec-gap); }
 [data-section=bets] .bankroll > .meta { grid-column:1/-1; margin:0; }
 [data-section=bets] .account { min-width:0; border:1px solid var(--line); border-radius:15px; background:var(--panel); overflow:hidden; }
+[data-section=bets] .account.ai-account { grid-column:1/-1; }
 [data-section=bets] .account .sec-h { margin:0; padding:14px 18px; background:var(--sec-surface); border-bottom:1px solid var(--line); }
 [data-section=bets] .account .sec-h h2 { font-size:16px; letter-spacing:-.022em; }
 [data-section=bets] .account .sec-h h2::before { width:3px; height:15px; }

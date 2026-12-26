@@ -5,8 +5,8 @@
 <li class="bet {{ kind }}" data-res="{{ kind }}">
   <span class="label"><b>{{ b.label }}</b> <small class="tact">{% if b.book_short %}{{ b.book_short }} · {% elif book_rows %}до 16.11 · {% endif %}{{ b.tactics|join(", ") }}</small>{% if b.ex %}<small class="ex">{{ b.ex }}</small>{% endif %}<small class="sub">{{ b.match }}, {{ b.day[8:] }}.{{ b.day[5:7] }} {{ b.kickoff }}{% if b.score %}, счет {{ b.score }}{% endif %}</small>{% if b.why %}<small class="why"><b>{{ b.why.verdict }}</b> {{ b.why.fact }} {{ b.why.why }}</small>{% endif %}</span>
   <span class="odds">{{ "%.2f"|format(b.odds) if b.odds < 10 else b.odds }}</span>
-  <span class="clv {{ 'pos' if b.clv_fair is defined and b.clv_fair > 0 else ('neg' if b.clv_fair is defined and b.clv_fair < 0 else '') }}" title="Обгон закрытия">{{ b.clv_fair|pct if b.clv_fair is defined else "—" }}</span>
-  <span class="res">{% if b.result %}<b>{{ b.profit|money }}</b><small>{{ b.result }}</small>{% else %}<b>{{ b.ev|pct }}</b><small>ждет расчета</small>{% endif %}</span>
+  <span class="clv {{ 'pos' if b.clv_fair is defined and b.clv_fair is not none and b.clv_fair > 0 else ('neg' if b.clv_fair is defined and b.clv_fair is not none and b.clv_fair < 0 else '') }}" title="Обгон закрытия">{{ b.clv_fair|pct if b.clv_fair is defined and b.clv_fair is not none else "—" }}</span>
+  <span class="res">{% if b.result %}<b>{{ b.profit|money }}</b><small>{{ b.result }}</small>{% elif b.ev is defined and b.ev is not none %}<b>{{ b.ev|pct }}</b><small>ждет расчета</small>{% else %}<b>{{ b.stake|plain }}</b><small>ставка · ждет</small>{% endif %}</span>
 </li>
 {% endmacro %}
 {% block body %}
@@ -14,13 +14,13 @@
 {% if book_rows %}
 <section class="bankroll books">
   {% for k in book_rows %}
-  <section class="account" aria-labelledby="account-{{ loop.index }}">
+  <section class="account{% if k.full_width %} ai-account{% endif %}" aria-labelledby="account-{{ loop.index }}">
   <div class="sec-h"><h2 id="account-{{ loop.index }}">{{ k.name }}</h2><p>старт {{ k.bank.start|plain }}</p></div>
   <div class="tiles">
     <div class="tile big"><small>Банк {{ k.short }}</small><b data-count="{{ k.balance|int }}">{{ k.balance|plain }}</b><span class="{{ 'pos' if k.bank.settled_profit > 0 else ('neg' if k.bank.settled_profit < 0 else '') }}">{{ k.bank.settled_profit|money }} к старту</span></div>
     <div class="tile"><small>Свободно</small><b data-count="{{ k.bank.available|int }}">{{ k.bank.available|plain }}</b><span>в игре {{ k.bank.open_stakes|plain }}</span></div>
     <div class="tile"><small>ROI</small><b class="{{ 'pos' if k.roi and k.roi > 0 else ('neg' if k.roi and k.roi < 0 else '') }}">{{ k.roi|pct }}</b><span>рассчитано {{ k.n }}</span></div>
-    <div class="tile"><small>Выигрышей</small><b>{{ "%.0f"|format(k.w / k.n * 100) ~ "%" if k.n else "—" }}</b><span>обгон закрытия {{ k.clv|pct }}</span></div>
+    <div class="tile"><small>Выигрышей</small><b>{{ "%.0f"|format(k.w / k.n * 100) ~ "%" if k.n else "—" }}</b><span>{% if k.note %}{{ k.note }}{% else %}обгон закрытия {{ k.clv|pct }}{% endif %}</span></div>
   </div>
   </section>
   {% endfor %}
