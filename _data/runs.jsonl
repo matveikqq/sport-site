@@ -2493,3 +2493,5 @@
 {"ts": "2026-12-26 05:42:43", "kind": "tick", "idle": true}
 {"ts": "2026-12-26 05:52:47", "kind": "tick", "results": [{"n": 3, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-26 05:52:47", "kind": "settle", "settled": 0, "missing": ["Миннесота – Оклахома (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-26 06:02:43", "kind": "tick", "idle": true}
+{"ts": "2026-12-26 06:02:43", "kind": "settle", "settled": 0, "missing": ["Миннесота – Оклахома (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
