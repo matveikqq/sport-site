@@ -2612,3 +2612,5 @@
 {"ts": "2026-12-26 22:37:07", "kind": "tick", "idle": true}
 {"ts": "2026-12-26 22:47:09", "kind": "tick", "results": [{"n": 14, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-26 22:47:08", "kickoff": "23:00"}]}
 {"ts": "2026-12-26 22:47:09", "kind": "settle", "settled": 0, "missing": ["Вашингтон – Портленд (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-26 22:57:08", "kind": "tick", "results": [{"n": 15, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
+{"ts": "2026-12-26 22:57:08", "kind": "settle", "settled": 0, "missing": ["Вашингтон – Портленд (End of Period)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}

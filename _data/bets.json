@@ -18991,5 +18991,61 @@
   "close_fair": 1.344,
   "clv_fair": -0.0272,
   "clv_wl": -0.0152
+ },
+ {
+  "id": "2026-12-26-15-CTRL-tot:ot:all:u:211.5",
+  "day": "2026-12-26",
+  "n": 15,
+  "match": "Атланта – Шарлотт",
+  "league": "США: NBA",
+  "kickoff": "23:30",
+  "espn": "nba:401910188",
+  "key": "tot:ot:all:u:211.5",
+  "label": "ТМ 211.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.50654,
+  "push": 0.0,
+  "fair": 1.974,
+  "ev": -0.0325,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "22:57",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-26-15-CLEAN-tot:ot:all:u:211.5",
+  "day": "2026-12-26",
+  "n": 15,
+  "match": "Атланта – Шарлотт",
+  "league": "США: NBA",
+  "kickoff": "23:30",
+  "espn": "nba:401910188",
+  "key": "tot:ot:all:u:211.5",
+  "label": "ТМ 211.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.50654,
+  "push": 0.0,
+  "fair": 1.974,
+  "ev": -0.0325,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "22:57",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
