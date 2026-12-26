@@ -161,17 +161,76 @@ jobs:
             return "$rc"
           }
 
+          sync_rebuilt=0
+
+          git_sync_rebase() {
+            sync_rebuilt=0
+            git fetch origin main || return 1
+            if git rebase origin/main; then
+              return 0
+            fi
+            git rebase --abort 2>/dev/null || true
+
+            # Конфликт при rebase обычно возникает из-за сгенерированных HTML/JSON
+            # после обновления шаблонов в main. Переносим только _data поверх origin/main,
+            # а сайт и экраны бота пересобираем заново.
+            local saved_head base patch
+            saved_head=$(git rev-parse HEAD) || return 1
+            base=$(git merge-base "$saved_head" origin/main) || return 1
+            if [ "$saved_head" = "$base" ]; then
+              return 1
+            fi
+            if ! git diff --quiet "$base" "$saved_head" -- _platform; then
+              return 1
+            fi
+
+            patch=$(mktemp "${RUNNER_TEMP:-/tmp}/data-patch.XXXXXX") || return 1
+            if ! git diff --binary "$base" "$saved_head" -- _data >"$patch"; then
+              rm -f "$patch"
+              return 1
+            fi
+
+            if ! git reset --hard origin/main; then
+              rm -f "$patch"
+              return 1
+            fi
+
+            if [ -s "$patch" ]; then
+              if ! git apply --3way "$patch"; then
+                rm -f "$patch"
+                git reset --hard "$saved_head" 2>/dev/null || true
+                git clean -fd -- _data 2>/dev/null || true
+                return 1
+              fi
+              rm -f "$patch"
+              sync_rebuilt=1
+              echo "git_sync: конфликт сгенерированных файлов разрешен переносом _data поверх origin/main"
+              return 0
+            fi
+
+            rm -f "$patch"
+            sync_rebuilt=2
+            echo "git_sync: локальные изменения были только в сгенерированных файлах, сброшены к origin/main"
+            return 0
+          }
+
           sync_pending() {
             local before
             if (( pending_export )); then
               export_pair || return 1
             fi
             before=$(git rev-parse HEAD) || return 1
-            if ! run_stage git_sync 1 git pull --rebase origin main; then
-              git rebase --abort 2>/dev/null || true
+            if ! run_stage git_sync 1 git_sync_rebase; then
               return 1
             fi
-            if (( pending_push )); then
+            if (( sync_rebuilt == 1 )); then
+              pending_export=1
+              export_pair || return 1
+              run_stage git_push 0 git_push_retry || return 1
+              pending_push=0
+            elif (( sync_rebuilt == 2 )); then
+              pending_push=0
+            elif (( pending_push )); then
               # За время сборки могли измениться шаблоны, код или данные.
               if ! git diff --quiet "$before" HEAD -- _platform _data; then
                 pending_export=1
