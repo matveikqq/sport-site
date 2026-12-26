@@ -437,9 +437,6 @@ class WinlineWSClient:
             else:
                 raise ProtocolError(f"step 3: неизвестный подшаг 3.{st} на позиции {r.pos}/{r.n}")
 
-        if len(self.events) < 10:
-            raise ProtocolError(f"step 3: слишком мало событий ({len(self.events)})")
-
     def ensure_loaded(self) -> None:
         if self._loaded:
             return
@@ -453,19 +450,29 @@ class WinlineWSClient:
 
         got16 = False
         got3 = False
+        pending_step3: list[bytes] = []
         deadline = time.monotonic() + self.timeout
         while time.monotonic() < deadline and not (got16 and got3):
             step, body = self._recv_frame()
             if step == 16:
                 self._parse_step16(body)
                 got16 = True
+                for s3_body in pending_step3:
+                    self._parse_step3(s3_body)
+                pending_step3.clear()
+                if len(self.events) >= 10:
+                    got3 = True
             elif step == 3:
                 if not got16:
-                    raise ProtocolError("Получен step 3 до справочника step 16")
-                self._parse_step3(body)
-                got3 = True
+                    pending_step3.append(body)
+                else:
+                    self._parse_step3(body)
+                    if len(self.events) >= 10:
+                        got3 = True
         if not (got16 and got3):
-            raise ProtocolError(f"Не дождались инициализации линии (step16={got16}, step3={got3})")
+            raise ProtocolError(
+                f"Не дождались инициализации линии (step16={got16}, step3={got3}, events={len(self.events)})"
+            )
         self._loaded = True
 
     def _sport_ids(self, name: str) -> set[int]:
