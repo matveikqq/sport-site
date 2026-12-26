@@ -18751,5 +18751,61 @@
   "close_fair": 1.931,
   "clv_fair": -0.0287,
   "clv_wl": -0.0053
+ },
+ {
+  "id": "2026-12-26-12-CTRL-tot:ft:all:o:3.0",
+  "day": "2026-12-26",
+  "n": 12,
+  "match": "Халл Сити – Ливерпуль",
+  "league": "Англия: АПЛ",
+  "kickoff": "20:30",
+  "espn": "all:401878733",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.82,
+  "p": 0.41474,
+  "push": 0.22135,
+  "fair": 1.877,
+  "ev": -0.0238,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "19:51",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-26-12-CLEAN-tot:ft:all:o:3.0",
+  "day": "2026-12-26",
+  "n": 12,
+  "match": "Халл Сити – Ливерпуль",
+  "league": "Англия: АПЛ",
+  "kickoff": "20:30",
+  "espn": "all:401878733",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.82,
+  "p": 0.41474,
+  "push": 0.22135,
+  "fair": 1.877,
+  "ev": -0.0238,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "19:51",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
