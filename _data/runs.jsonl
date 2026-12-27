@@ -2807,3 +2807,4 @@
 {"ts": "2026-12-27 21:26:51", "kind": "tick", "results": [{"n": 10, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-27 21:26:52", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
 {"ts": "2026-12-27 21:36:47", "kind": "tick", "idle": true}
+{"ts": "2026-12-27 21:46:51", "kind": "tick", "results": [{"n": 10, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-27 21:46:50", "kickoff": "22:00"}]}
