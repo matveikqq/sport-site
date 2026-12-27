@@ -19415,5 +19415,61 @@
   "close_fair": 1.974,
   "clv_fair": -0.0325,
   "clv_wl": 0.0437
+ },
+ {
+  "id": "2026-12-27-6-CTRL-tot:ot:all:o:221.5",
+  "day": "2026-12-27",
+  "n": 6,
+  "match": "Л-А Клипперс – Мемфис",
+  "league": "США: NBA",
+  "kickoff": "06:30",
+  "espn": "nba:401910194",
+  "key": "tot:ot:all:o:221.5",
+  "label": "ТБ 221.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.87,
+  "p": 0.51415,
+  "push": 0.0,
+  "fair": 1.945,
+  "ev": -0.0385,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "05:52",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-27-6-CLEAN-tot:ot:all:o:221.5",
+  "day": "2026-12-27",
+  "n": 6,
+  "match": "Л-А Клипперс – Мемфис",
+  "league": "США: NBA",
+  "kickoff": "06:30",
+  "espn": "nba:401910194",
+  "key": "tot:ot:all:o:221.5",
+  "label": "ТБ 221.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.87,
+  "p": 0.51415,
+  "push": 0.0,
+  "fair": 1.945,
+  "ev": -0.0385,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "05:52",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
