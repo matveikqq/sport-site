@@ -2665,3 +2665,5 @@
 {"ts": "2026-12-27 03:22:53", "kind": "settle", "settled": 0, "missing": ["Юта – Индиана (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-27 03:32:48", "kind": "tick", "idle": true}
 {"ts": "2026-12-27 03:32:48", "kind": "settle", "settled": 0, "missing": ["Юта – Индиана (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-27 03:42:49", "kind": "tick", "idle": true}
+{"ts": "2026-12-27 03:42:49", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}

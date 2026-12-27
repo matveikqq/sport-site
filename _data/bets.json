@@ -19104,8 +19104,12 @@
   "stake": 0,
   "bank": false,
   "placed": "00:27",
-  "result": null,
-  "control": true
+  "result": "выигрыш",
+  "control": true,
+  "settled_at": "2026-12-27 03:42:49",
+  "score": "114:118",
+  "profit": 0,
+  "paper_profit": 910.0
  },
  {
   "id": "2026-12-27-1-CLEAN-tot:ot:all:u:232.5",
@@ -19131,10 +19135,14 @@
   "stake": 0,
   "bank": false,
   "placed": "00:27",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "control_kind": "clean",
-  "sport": "nba"
+  "sport": "nba",
+  "settled_at": "2026-12-27 03:42:49",
+  "score": "114:118",
+  "profit": 0,
+  "paper_profit": 910.0
  },
  {
   "id": "2026-12-27-2-CTRL-tot:ot:all:o:222.5",
