@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17493124",
+  "ok": true,
+  "live": false,
+  "home": "Сан-Антонио",
+  "away": "Атланта",
+  "time": "03:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.47\nП2\n2.69\nТотал (с ОТ)\nб 213.5\n1.53\nм 213.5\n2.33\nб 214.5\n1.58\nм 214.5\n2.23\nб 215.5\n1.67\nм 215.5\n2.12\nб 216.5\n1.72\nм 216.5\n2.04\nб 217.5\n1.79\nм 217.5\n1.95\nб 218.5\n1.91\nм 218.5\n1.90\nб 219.5\n1.96\nм 219.5\n1.78\nб 220.5\n2.03\nм 220.5\n1.70\nб 221.5\n2.10\nм 221.5\n1.65\nб 222.5\n2.23\nм 222.5\n1.58\nб 223.5\n2.33\nм 223.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401910202",
+  "sport": "nba",
+  "home": "San Antonio Spurs",
+  "away": "Atlanta Hawks",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    1.524,
+    2.6
+   ],
+   "spread": {
+    "line": -5.5,
+    "home": 1.962,
+    "away": 1.862
+   },
+   "total": {
+    "line": 217.5,
+    "over": 1.909,
+    "under": 1.909
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
