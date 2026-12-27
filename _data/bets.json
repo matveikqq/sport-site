@@ -19503,5 +19503,61 @@
   "score": "100:122",
   "profit": 0,
   "paper_profit": 870.0
+ },
+ {
+  "id": "2026-12-27-7-CTRL-x12:ft:X",
+  "day": "2026-12-27",
+  "n": 7,
+  "match": "Ковентри Сити – Челси",
+  "league": "Англия: АПЛ",
+  "kickoff": "17:00",
+  "espn": "all:401878736",
+  "key": "x12:ft:X",
+  "label": "X",
+  "grp": "main",
+  "odds": 4.3,
+  "p": 0.23275,
+  "push": 0.0,
+  "fair": 4.296,
+  "ev": 0.0008,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "16:21",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-27-7-CLEAN-tot:ft:all:o:2.0",
+  "day": "2026-12-27",
+  "n": 7,
+  "match": "Ковентри Сити – Челси",
+  "league": "Англия: АПЛ",
+  "kickoff": "17:00",
+  "espn": "all:401878736",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.29,
+  "p": 0.58115,
+  "push": 0.23207,
+  "fair": 1.321,
+  "ev": -0.0182,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "16:21",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
