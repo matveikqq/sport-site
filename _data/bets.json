@@ -19567,5 +19567,61 @@
   "close_fair": 1.321,
   "clv_fair": -0.0178,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-27-8-CTRL-btts:ft:Нет",
+  "day": "2026-12-27",
+  "n": 8,
+  "match": "Санта-Клара – Эштрела",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "18:30",
+  "espn": "all:401885351",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 1.94,
+  "p": 0.50253,
+  "push": 0.0,
+  "fair": 1.99,
+  "ev": -0.0251,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "17:51",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-27-8-CLEAN-btts:ft:Нет",
+  "day": "2026-12-27",
+  "n": 8,
+  "match": "Санта-Клара – Эштрела",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "18:30",
+  "espn": "all:401885351",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 1.94,
+  "p": 0.50253,
+  "push": 0.0,
+  "fair": 1.99,
+  "ev": -0.0251,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "17:51",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
