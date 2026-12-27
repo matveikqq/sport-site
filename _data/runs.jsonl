@@ -2823,3 +2823,5 @@
 {"ts": "2026-12-27 23:46:49", "kind": "settle", "settled": 0, "missing": ["Кристал Пэлас – Арсенал (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-27 23:56:49", "kind": "tick", "idle": true}
 {"ts": "2026-12-27 23:56:49", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
+{"ts": "2026-12-28 00:06:52", "kind": "night_nba", "planned": 8}
+{"ts": "2026-12-28 00:06:59", "kind": "tick", "results": [{"n": 1, "mode": "A", "status": "ok", "note": ""}, {"n": 2, "mode": "A", "status": "ok", "note": ""}, {"n": 3, "mode": "A", "status": "ok", "note": ""}, {"n": 4, "mode": "A", "status": "ok", "note": ""}, {"n": 5, "mode": "A", "status": "ok", "note": ""}, {"n": 6, "mode": "A", "status": "ok", "note": ""}, {"n": 7, "mode": "A", "status": "ok", "note": ""}, {"n": 8, "mode": "A", "status": "ok", "note": ""}]}

@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17492951",
+  "ok": true,
+  "live": false,
+  "home": "Майами",
+  "away": "Шарлотт",
+  "time": "02:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.20\nП2\n4.46\nТотал (с ОТ)\nб 211.5\n1.53\nм 211.5\n2.33\nб 212.5\n1.58\nм 212.5\n2.23\nб 213.5\n1.65\nм 213.5\n2.10\nб 214.5\n1.71\nм 214.5\n2.05\nб 215.5\n1.79\nм 215.5\n1.96\nб 216.5\n1.91\nм 216.5\n1.91\nб 217.5\n1.96\nм 217.5\n1.78\nб 218.5\n2.05\nм 218.5\n1.71\nб 219.5\n2.10\nм 219.5\n1.65\nб 220.5\n2.23\nм 220.5\n1.58\nб 221.5\n2.33\nм 221.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401910197",
+  "sport": "nba",
+  "home": "Miami Heat",
+  "away": "Charlotte Hornets",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    1.245,
+    4.21
+   ],
+   "spread": {
+    "line": -10.5,
+    "home": 1.943,
+    "away": 1.877
+   },
+   "total": {
+    "line": 216.5,
+    "over": 1.926,
+    "under": 1.893
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
