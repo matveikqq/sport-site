@@ -19631,5 +19631,61 @@
   "close_fair": 1.973,
   "clv_fair": -0.0165,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-27-9-CTRL-x12:ft:X",
+  "day": "2026-12-27",
+  "n": 9,
+  "match": "Манчестер Юнайтед – Ноттингем Форест",
+  "league": "Англия: АПЛ",
+  "kickoff": "19:30",
+  "espn": "all:401879195",
+  "key": "x12:ft:X",
+  "label": "X",
+  "grp": "main",
+  "odds": 3.85,
+  "p": 0.25334,
+  "push": 0.0,
+  "fair": 3.947,
+  "ev": -0.0246,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "18:51",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-27-9-CLEAN-tot:ft:all:o:2.0",
+  "day": "2026-12-27",
+  "n": 9,
+  "match": "Манчестер Юнайтед – Ноттингем Форест",
+  "league": "Англия: АПЛ",
+  "kickoff": "19:30",
+  "espn": "all:401879195",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.28,
+  "p": 0.59267,
+  "push": 0.22934,
+  "fair": 1.3,
+  "ev": -0.012,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "18:51",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
