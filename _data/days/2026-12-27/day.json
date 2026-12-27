@@ -121,28 +121,294 @@
     1.0
    ],
    "sport": "nba"
+  },
+  {
+   "n": 7,
+   "match": "Ковентри Сити – Челси",
+   "league": "Англия: АПЛ",
+   "time": "17:00",
+   "url": "https://winline.ru/stavki/event/17388863",
+   "espn": "all:401878736",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Coventry City – Chelsea",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/363.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "n": 8,
+   "match": "Санта-Клара – Эштрела",
+   "league": "Португалия: Премьер Лига",
+   "time": "18:30",
+   "url": "https://winline.ru/stavki/event/17448380",
+   "espn": "all:401885351",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Santa Clara – Estrela",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "n": 9,
+   "match": "Манчестер Юнайтед – Ноттингем Форест",
+   "league": "Англия: АПЛ",
+   "time": "19:30",
+   "url": "https://winline.ru/stavki/event/17388857",
+   "espn": "all:401879195",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Manchester United – Nottingham Forest",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/393.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "n": 10,
+   "match": "Кристал Пэлас – Арсенал",
+   "league": "Англия: АПЛ",
+   "time": "22:00",
+   "url": "https://winline.ru/stavki/event/17388859",
+   "espn": "all:401878735",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Crystal Palace – Arsenal",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/359.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "n": 11,
+   "match": "Хьюстон – Оклахома",
+   "league": "США: NBA",
+   "time": "23:30",
+   "url": "https://winline.ru/stavki/event/17492231",
+   "espn": "nba:401910195",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Houston Rockets – Oklahoma City Thunder",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
   }
  ],
- "unmatched": [],
+ "unmatched": [
+  {
+   "match": "Adelaide United FC – Central Coast Mariners FC",
+   "time": "12:00",
+   "espn": "all:401892114",
+   "odds": true,
+   "league": "Австралия: А-Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Modena – Palermo",
+   "time": "14:30",
+   "espn": "all:401899473",
+   "odds": true,
+   "league": "Италия: Серия B",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Heart of Midlothian – Hibernian",
+   "time": "15:00",
+   "espn": "all:401878299",
+   "odds": true,
+   "league": "Шотландия: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Anderlecht – Sint-Truidense",
+   "time": "15:30",
+   "espn": "all:401878901",
+   "odds": true,
+   "league": "Бельгия: Высшая Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Arezzo – Vicenza",
+   "time": "17:00",
+   "espn": "all:401899479",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Catanzaro – Empoli",
+   "time": "17:00",
+   "espn": "all:401899477",
+   "odds": true,
+   "league": "Италия: Серия B",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Cremonese – Ascoli",
+   "time": "17:00",
+   "espn": "all:401899475",
+   "odds": true,
+   "league": "Италия: Серия B",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Mantova – Padova",
+   "time": "17:00",
+   "espn": "all:401899474",
+   "odds": true,
+   "league": "Италия: Серия B",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Sudtirol – Carrarese",
+   "time": "17:00",
+   "espn": "all:401899471",
+   "odds": true,
+   "league": "Италия: Серия B",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Virtus Entella – Benevento",
+   "time": "17:00",
+   "espn": "all:401899470",
+   "odds": true,
+   "league": "Италия: Серия B",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Racing Genk – Lommel SK",
+   "time": "18:00",
+   "espn": "all:401878905",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Al Nassr – Al Wasl",
+   "time": "19:00",
+   "espn": "all:401912622",
+   "odds": true,
+   "league": "Международные (клубы): Лига Чемпионов Азии",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Cesena – Pisa",
+   "time": "19:15",
+   "espn": "all:401899476",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "KAA Gent – Antwerp",
+   "time": "20:30",
+   "espn": "all:401878904",
+   "odds": true,
+   "league": "Бельгия: Высшая Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "KV Mechelen – Zulte-Waregem",
+   "time": "21:15",
+   "espn": "all:401878900",
+   "odds": true,
+   "league": "Бельгия: Высшая Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Sampdoria – Hellas Verona",
+   "time": "21:30",
+   "espn": "all:401899472",
+   "odds": true,
+   "league": "Италия: Серия B",
+   "reason": "турнир вне списка"
+  }
+ ],
  "funnel": {
   "football": {
-   "espn": 0,
-   "matched": 0,
-   "allowed": 0,
-   "planned": 0
+   "espn": 20,
+   "matched": 17,
+   "allowed": 4,
+   "planned": 4
   },
   "nba": {
-   "espn": 6,
-   "matched": 6,
-   "allowed": 6,
-   "planned": 6
+   "espn": 7,
+   "matched": 7,
+   "allowed": 7,
+   "planned": 7
   }
  },
  "funnel_ids": {
   "football": {
-   "espn": [],
-   "matched": [],
-   "allowed": []
+   "espn": [
+    "all:401878299",
+    "all:401878735",
+    "all:401878736",
+    "all:401878900",
+    "all:401878901",
+    "all:401878904",
+    "all:401878905",
+    "all:401879195",
+    "all:401885351",
+    "all:401892114",
+    "all:401899470",
+    "all:401899471",
+    "all:401899472",
+    "all:401899473",
+    "all:401899474",
+    "all:401899475",
+    "all:401899476",
+    "all:401899477",
+    "all:401899479",
+    "all:401912622"
+   ],
+   "matched": [
+    "all:401878299",
+    "all:401878735",
+    "all:401878736",
+    "all:401878900",
+    "all:401878901",
+    "all:401878904",
+    "all:401879195",
+    "all:401885351",
+    "all:401892114",
+    "all:401899470",
+    "all:401899471",
+    "all:401899472",
+    "all:401899473",
+    "all:401899474",
+    "all:401899475",
+    "all:401899477",
+    "all:401912622"
+   ],
+   "allowed": [
+    "all:401878735",
+    "all:401878736",
+    "all:401879195",
+    "all:401885351"
+   ]
   },
   "nba": {
    "espn": [
@@ -151,7 +417,8 @@
     "nba:401910191",
     "nba:401910192",
     "nba:401910193",
-    "nba:401910194"
+    "nba:401910194",
+    "nba:401910195"
    ],
    "matched": [
     "nba:401910189",
@@ -159,7 +426,8 @@
     "nba:401910191",
     "nba:401910192",
     "nba:401910193",
-    "nba:401910194"
+    "nba:401910194",
+    "nba:401910195"
    ],
    "allowed": [
     "nba:401910189",
@@ -167,9 +435,9 @@
     "nba:401910191",
     "nba:401910192",
     "nba:401910193",
-    "nba:401910194"
+    "nba:401910194",
+    "nba:401910195"
    ]
   }
- },
- "nba_only": true
+ }
 }
