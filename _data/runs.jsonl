@@ -2833,3 +2833,5 @@
 {"ts": "2026-12-28 01:06:48", "kind": "tick", "idle": true}
 {"ts": "2026-12-28 01:16:48", "kind": "tick", "idle": true}
 {"ts": "2026-12-28 01:16:48", "kind": "settle", "settled": 0, "missing": ["Хьюстон – Оклахома (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-28 01:26:52", "kind": "tick", "results": [{"n": 1, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 2, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 3, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 4, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 5, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
+{"ts": "2026-12-28 01:26:52", "kind": "settle", "settled": 0, "missing": ["Хьюстон – Оклахома (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
