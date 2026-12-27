@@ -2784,3 +2784,5 @@
 {"ts": "2026-12-27 18:41:09", "kind": "tick", "idle": true}
 {"ts": "2026-12-27 18:51:11", "kind": "tick", "results": [{"n": 9, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-27 18:51:12", "kind": "settle", "settled": 0, "missing": ["Ковентри Сити – Челси (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-27 19:01:08", "kind": "tick", "idle": true}
+{"ts": "2026-12-27 19:01:08", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
