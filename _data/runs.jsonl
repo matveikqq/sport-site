@@ -2794,3 +2794,5 @@
 {"ts": "2026-12-27 19:51:09", "kind": "tick", "idle": true}
 {"ts": "2026-12-27 20:01:08", "kind": "tick", "idle": true}
 {"ts": "2026-12-27 20:11:08", "kind": "tick", "idle": true}
+{"ts": "2026-12-27 20:21:09", "kind": "tick", "idle": true}
+{"ts": "2026-12-27 20:21:09", "kind": "settle", "settled": 0, "missing": ["Санта-Клара – Эштрела (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
