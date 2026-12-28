@@ -20538,5 +20538,61 @@
   "close_fair": 1.764,
   "clv_fair": 0.0112,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-28-10-CTRL-x12:ft:П2",
+  "day": "2026-12-28",
+  "n": 10,
+  "match": "Жил Висенте – Арока",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "21:45",
+  "espn": "all:401885355",
+  "key": "x12:ft:П2",
+  "label": "П2",
+  "grp": "main",
+  "odds": 3.9,
+  "p": 0.26,
+  "push": 0.0,
+  "fair": 3.846,
+  "ev": 0.014,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "21:09",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-28-10-CLEAN-ah:ft:away:1.0",
+  "day": "2026-12-28",
+  "n": 10,
+  "match": "Жил Висенте – Арока",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "21:45",
+  "espn": "all:401885355",
+  "key": "ah:ft:away:1.0",
+  "label": "Ф2 (+1.0)",
+  "grp": "line",
+  "odds": 1.38,
+  "p": 0.55907,
+  "push": 0.21908,
+  "fair": 1.397,
+  "ev": -0.0094,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "21:09",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]

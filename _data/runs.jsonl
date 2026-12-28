@@ -2974,3 +2974,4 @@
 {"ts": "2026-12-28 20:44:45", "kind": "tick", "results": [{"n": 9, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-28 20:44:44", "kickoff": "21:00"}]}
 {"ts": "2026-12-28 20:49:41", "kind": "tick", "idle": true}
 {"ts": "2026-12-28 20:59:42", "kind": "tick", "idle": true}
+{"ts": "2026-12-28 21:09:45", "kind": "tick", "results": [{"n": 10, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
