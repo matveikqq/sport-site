@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17500639",
+  "ok": true,
+  "live": false,
+  "home": "Денвер",
+  "away": "Миннесота",
+  "time": "06:30",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.38\nП2\n3.01\nТотал (с ОТ)\nб 224.5\n1.53\nм 224.5\n2.33\nб 225.5\n1.58\nм 225.5\n2.23\nб 226.5\n1.65\nм 226.5\n2.10\nб 227.5\n1.72\nм 227.5\n2.05\nб 228.5\n1.79\nм 228.5\n1.96\nб 229.5\n1.91\nм 229.5\n1.91\nб 230.5\n1.96\nм 230.5\n1.79\nб 231.5\n2.05\nм 231.5\n1.72\nб 232.5\n2.10\nм 232.5\n1.65\nб 233.5\n2.23\nм 233.5\n1.58\nб 234.5\n2.33\nм 234.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401910210",
+  "sport": "nba",
+  "home": "Denver Nuggets",
+  "away": "Minnesota Timberwolves",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    1.439,
+    2.89
+   ],
+   "spread": {
+    "line": -6.5,
+    "home": 1.926,
+    "away": 1.893
+   },
+   "total": {
+    "line": 230.5,
+    "over": 1.952,
+    "under": 1.87
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
