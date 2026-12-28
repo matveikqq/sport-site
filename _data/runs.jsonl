@@ -2984,3 +2984,5 @@
 {"ts": "2026-12-28 22:19:42", "kind": "tick", "idle": true}
 {"ts": "2026-12-28 22:29:41", "kind": "tick", "idle": true}
 {"ts": "2026-12-28 22:39:42", "kind": "tick", "idle": true}
+{"ts": "2026-12-28 22:49:41", "kind": "tick", "idle": true}
+{"ts": "2026-12-28 22:49:41", "kind": "settle", "settled": 0, "missing": ["Маритиму – Брага (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
