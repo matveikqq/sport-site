@@ -2859,3 +2859,5 @@
 {"ts": "2026-12-28 03:52:24", "kind": "settle", "settled": 0, "missing": ["Кливленд – Вашингтон (End of Period)", "Майами – Шарлотт (In Progress)", "Нью-Йорк – Бруклин (In Progress)", "Орландо – Милуоки (In Progress)", "Сакраменто – Юта (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-28 04:02:24", "kind": "tick", "idle": true}
 {"ts": "2026-12-28 04:02:25", "kind": "settle", "settled": 0, "missing": ["Кливленд – Вашингтон (In Progress)", "Майами – Шарлотт (In Progress)", "Нью-Йорк – Бруклин (In Progress)", "Орландо – Милуоки (In Progress)", "Сакраменто – Юта (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-28 04:12:24", "kind": "tick", "idle": true}
+{"ts": "2026-12-28 04:12:24", "kind": "settle", "settled": 0, "missing": ["Кливленд – Вашингтон (In Progress)", "Майами – Шарлотт (In Progress)", "Нью-Йорк – Бруклин (In Progress)", "Орландо – Милуоки (In Progress)", "Сакраменто – Юта (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
