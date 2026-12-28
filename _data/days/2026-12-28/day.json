@@ -161,15 +161,146 @@
     1.0
    ],
    "sport": "nba"
+  },
+  {
+   "n": 9,
+   "match": "Маритиму – Брага",
+   "league": "Португалия: Премьер Лига",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/event/17454090",
+   "espn": "all:401885354",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Maritimo – Braga",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/552.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "n": 10,
+   "match": "Жил Висенте – Арока",
+   "league": "Португалия: Премьер Лига",
+   "time": "21:45",
+   "url": "https://winline.ru/stavki/event/17454093",
+   "espn": "all:401885355",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Gil Vicente – Arouca",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
+    "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ]
   }
  ],
- "unmatched": [],
+ "unmatched": [
+  {
+   "match": "FC Halifax Town – Scunthorpe United",
+   "time": "18:00",
+   "espn": "all:401889120",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "AFC Fylde – Gateshead",
+   "time": "18:00",
+   "espn": "all:401889124",
+   "odds": true,
+   "league": "Англия: Национальная Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "AFC Hornchurch – Boreham Wood",
+   "time": "18:00",
+   "espn": "all:401889410",
+   "odds": true,
+   "league": "Англия: Национальная Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Altrincham – Barrow",
+   "time": "18:00",
+   "espn": "all:401889123",
+   "odds": true,
+   "league": "Англия: Национальная Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Carlisle United – Hartlepool United",
+   "time": "18:00",
+   "espn": "all:401889121",
+   "odds": true,
+   "league": "Англия: Национальная Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Sutton United – Southend United",
+   "time": "18:00",
+   "espn": "all:401889118",
+   "odds": true,
+   "league": "Англия: Национальная Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Tamworth – Kidderminster Harriers",
+   "time": "18:00",
+   "espn": "all:401889117",
+   "odds": true,
+   "league": "Англия: Национальная Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Woking – Yeovil Town",
+   "time": "18:00",
+   "espn": "all:401889115",
+   "odds": true,
+   "league": "Англия: Национальная Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Worthing – Aldershot Town",
+   "time": "18:00",
+   "espn": "all:401889114",
+   "odds": true,
+   "league": "Англия: Национальная Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "FC Porto – C.D. Nacional",
+   "time": "23:45",
+   "espn": "all:401885352",
+   "odds": true,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Necaxa – Club Atlético Morelia",
+   "time": "23:00",
+   "espn": "all:401942557",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Tijuana – Puebla",
+   "time": "23:00",
+   "espn": "all:401942565",
+   "odds": false,
+   "reason": "не найден на Winline"
+  }
+ ],
  "funnel": {
   "football": {
-   "espn": 0,
-   "matched": 0,
-   "allowed": 0,
-   "planned": 0
+   "espn": 14,
+   "matched": 10,
+   "allowed": 2,
+   "planned": 2
   },
   "nba": {
    "espn": 11,
@@ -180,9 +311,38 @@
  },
  "funnel_ids": {
   "football": {
-   "espn": [],
-   "matched": [],
-   "allowed": []
+   "espn": [
+    "all:401885352",
+    "all:401885354",
+    "all:401885355",
+    "all:401889114",
+    "all:401889115",
+    "all:401889117",
+    "all:401889118",
+    "all:401889120",
+    "all:401889121",
+    "all:401889123",
+    "all:401889124",
+    "all:401889410",
+    "all:401942557",
+    "all:401942565"
+   ],
+   "matched": [
+    "all:401885354",
+    "all:401885355",
+    "all:401889114",
+    "all:401889115",
+    "all:401889117",
+    "all:401889118",
+    "all:401889121",
+    "all:401889123",
+    "all:401889124",
+    "all:401889410"
+   ],
+   "allowed": [
+    "all:401885354",
+    "all:401885355"
+   ]
   },
   "nba": {
    "espn": [
@@ -225,6 +385,5 @@
     "nba:401910206"
    ]
   }
- },
- "nba_only": true
+ }
 }

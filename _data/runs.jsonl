@@ -2909,3 +2909,5 @@
 {"ts": "2026-12-28 09:37:44", "kind": "tick", "idle": true}
 {"ts": "2026-12-28 09:47:44", "kind": "tick", "idle": true}
 {"ts": "2026-12-28 09:57:44", "kind": "tick", "idle": true}
+{"ts": "2026-12-28 10:07:47", "kind": "morning", "settled": 0, "missing": [], "settled_bank": 0, "settled_control": 0, "settled_paper": 0, "planned": 10, "unmatched": 12}
+{"ts": "2026-12-28 10:07:48", "kind": "tick", "idle": true}
