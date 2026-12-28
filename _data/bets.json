@@ -20311,5 +20311,61 @@
   "close_fair": 1.913,
   "clv_fair": -0.0067,
   "clv_wl": 0.0326
+ },
+ {
+  "id": "2026-12-28-8-CTRL-ml:ot:П2",
+  "day": "2026-12-28",
+  "n": 8,
+  "match": "Денвер – Индиана",
+  "league": "США: NBA",
+  "kickoff": "04:00",
+  "espn": "nba:401910203",
+  "key": "ml:ot:П2",
+  "label": "П2 (с ОТ)",
+  "grp": "main",
+  "odds": 5.35,
+  "p": 0.19407,
+  "push": 0.0,
+  "fair": 5.153,
+  "ev": 0.0383,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:22",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-28-8-CLEAN-tot:ot:all:o:231.5",
+  "day": "2026-12-28",
+  "n": 8,
+  "match": "Денвер – Индиана",
+  "league": "США: NBA",
+  "kickoff": "04:00",
+  "espn": "nba:401910203",
+  "key": "tot:ot:all:o:231.5",
+  "label": "ТБ 231.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.50654,
+  "push": 0.0,
+  "fair": 1.974,
+  "ev": -0.0325,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:22",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
