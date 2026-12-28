@@ -2993,3 +2993,5 @@
 {"ts": "2026-12-28 23:29:41", "kind": "tick", "idle": true}
 {"ts": "2026-12-28 23:39:42", "kind": "tick", "idle": true}
 {"ts": "2026-12-28 23:39:42", "kind": "settle", "settled": 0, "missing": ["Жил Висенте – Арока (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-28 23:49:41", "kind": "tick", "idle": true}
+{"ts": "2026-12-28 23:49:42", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
