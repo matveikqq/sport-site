@@ -2996,3 +2996,5 @@
 {"ts": "2026-12-28 23:49:41", "kind": "tick", "idle": true}
 {"ts": "2026-12-28 23:49:42", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
 {"ts": "2026-12-28 23:59:42", "kind": "tick", "idle": true}
+{"ts": "2026-12-29 00:09:46", "kind": "night_nba", "planned": 4}
+{"ts": "2026-12-29 00:09:55", "kind": "tick", "results": [{"n": 1, "mode": "A", "status": "ok", "note": ""}, {"n": 2, "mode": "A", "status": "ok", "note": ""}, {"n": 3, "mode": "A", "status": "ok", "note": ""}]}
