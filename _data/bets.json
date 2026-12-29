@@ -20750,5 +20750,61 @@
   "close_fair": 1.953,
   "clv_fair": -0.0219,
   "clv_wl": -0.0155
+ },
+ {
+  "id": "2026-12-29-3-CTRL-ml:ot:П1",
+  "day": "2026-12-29",
+  "n": 3,
+  "match": "Финикс – Голден Стэйт",
+  "league": "США: NBA",
+  "kickoff": "05:00",
+  "espn": "nba:401910209",
+  "key": "ml:ot:П1",
+  "label": "П1 (с ОТ)",
+  "grp": "main",
+  "odds": 1.31,
+  "p": 0.74506,
+  "push": 0.0,
+  "fair": 1.342,
+  "ev": -0.024,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "04:20",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-29-3-CLEAN-ml:ot:П1",
+  "day": "2026-12-29",
+  "n": 3,
+  "match": "Финикс – Голден Стэйт",
+  "league": "США: NBA",
+  "kickoff": "05:00",
+  "espn": "nba:401910209",
+  "key": "ml:ot:П1",
+  "label": "П1 (с ОТ)",
+  "grp": "main",
+  "odds": 1.31,
+  "p": 0.74506,
+  "push": 0.0,
+  "fair": 1.342,
+  "ev": -0.024,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "04:20",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]

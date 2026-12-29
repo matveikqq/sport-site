@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17500562",
+  "ok": true,
+  "live": false,
+  "home": "Финикс",
+  "away": "Голден Стэйт",
+  "time": "05:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.31\nП2\n3.41\nТотал (с ОТ)\nб 214.5\n1.50\nм 214.5\n2.40\nб 215.5\n1.56\nм 215.5\n2.27\nб 216.5\n1.62\nм 216.5\n2.15\nб 217.5\n1.71\nм 217.5\n2.05\nб 218.5\n1.77\nм 218.5\n1.98\nб 219.5\n1.88\nм 219.5\n1.94\nб 220.5\n1.91\nм 220.5\n1.83\nб 221.5\n1.99\nм 221.5\n1.76\nб 222.5\n2.07\nм 222.5\n1.67\nб 223.5\n2.15\nм 223.5\n1.62\nб 224.5\n2.30\nм 224.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910209",
+  "sport": "nba",
+  "home": "Phoenix Suns",
+  "away": "Golden State Warriors",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    1.29,
+    3.77
+   ],
+   "spread": {
+    "line": -8.5,
+    "home": 1.855,
+    "away": 1.962
+   },
+   "total": {
+    "line": 219.5,
+    "over": 1.893,
+    "under": 1.926
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
