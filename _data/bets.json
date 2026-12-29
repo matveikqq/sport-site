@@ -20910,5 +20910,61 @@
   "score": "101:113",
   "profit": 0,
   "paper_profit": -1000
+ },
+ {
+  "id": "2026-12-29-5-CTRL-tot:ft:all:o:2.0",
+  "day": "2026-12-29",
+  "n": 5,
+  "match": "Рексхем – Блэкберн Роверс",
+  "league": "Англия: Чемпионшип",
+  "kickoff": "21:00",
+  "espn": "all:401879666",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.66,
+  "p": 0.4312,
+  "push": 0.26773,
+  "fair": 1.698,
+  "ev": -0.0165,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:29",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-29-5-CLEAN-tot:ft:all:o:2.0",
+  "day": "2026-12-29",
+  "n": 5,
+  "match": "Рексхем – Блэкберн Роверс",
+  "league": "Англия: Чемпионшип",
+  "kickoff": "21:00",
+  "espn": "all:401879666",
+  "key": "tot:ft:all:o:2.0",
+  "label": "ТБ 2.0",
+  "grp": "line",
+  "odds": 1.66,
+  "p": 0.4312,
+  "push": 0.26773,
+  "fair": 1.698,
+  "ev": -0.0165,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:29",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
