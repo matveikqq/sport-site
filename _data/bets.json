@@ -21000,7 +21000,11 @@
   "bank": false,
   "placed": "21:09",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.92,
+  "close_fair": 1.963,
+  "clv_fair": -0.0066,
+  "clv_wl": 0.0156
  },
  {
   "id": "2026-12-29-6-CLEAN-btts:ft:Нет",
@@ -21029,6 +21033,10 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 1.92,
+  "close_fair": 1.963,
+  "clv_fair": -0.0066,
+  "clv_wl": 0.0156
  }
 ]
