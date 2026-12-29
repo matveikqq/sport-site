@@ -21446,5 +21446,61 @@
   "control": true,
   "control_kind": "clean",
   "sport": "football"
+ },
+ {
+  "id": "2026-12-29-14-CTRL-tot:ft:away:u:1.5",
+  "day": "2026-12-29",
+  "n": 14,
+  "match": "Бирмингем – Кардифф Сити",
+  "league": "Англия: Чемпионшип",
+  "kickoff": "23:00",
+  "espn": "all:401879677",
+  "key": "tot:ft:away:u:1.5",
+  "label": "ИТ2 М 1.5",
+  "grp": "line",
+  "odds": 1.88,
+  "p": 0.52162,
+  "push": 0.0,
+  "fair": 1.917,
+  "ev": -0.0194,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "22:24",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-29-14-CLEAN-tot:ft:away:u:1.5",
+  "day": "2026-12-29",
+  "n": 14,
+  "match": "Бирмингем – Кардифф Сити",
+  "league": "Англия: Чемпионшип",
+  "kickoff": "23:00",
+  "espn": "all:401879677",
+  "key": "tot:ft:away:u:1.5",
+  "label": "ИТ2 М 1.5",
+  "grp": "line",
+  "odds": 1.88,
+  "p": 0.52162,
+  "push": 0.0,
+  "fair": 1.917,
+  "ev": -0.0194,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "22:24",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
