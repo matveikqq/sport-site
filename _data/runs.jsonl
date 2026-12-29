@@ -3163,3 +3163,4 @@
 {"ts": "2026-12-29 22:44:52", "kind": "tick", "results": [{"n": 14, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-29 22:44:48", "kickoff": "23:00"}, {"n": 15, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 16, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-29 22:54:45", "kind": "tick", "idle": true}
 {"ts": "2026-12-29 22:54:45", "kind": "settle", "settled": 0, "missing": ["Рексхем – Блэкберн Роверс (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-29 22:59:51", "kind": "tick", "results": [{"n": 15, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-29 22:59:48", "kickoff": "23:15"}, {"n": 16, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-29 22:59:50", "kickoff": "23:15"}]}
