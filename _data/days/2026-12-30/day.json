@@ -1,0 +1,224 @@
+{
+ "date": "30.12.2026",
+ "title": "30 декабря",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Атланта – Чикаго",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/event/17506368",
+   "espn": "nba:401910211",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Atlanta Hawks – Chicago Bulls",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 2,
+   "match": "Шарлотт – Орландо",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/event/17506717",
+   "espn": "nba:401910212",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Charlotte Hornets – Orlando Magic",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 3,
+   "match": "Индиана – Л-А Клипперс",
+   "league": "США: NBA",
+   "time": "03:00",
+   "url": "https://winline.ru/stavki/event/17506820",
+   "espn": "nba:401910213",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Indiana Pacers – LA Clippers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 4,
+   "match": "Даллас – Майами",
+   "league": "США: NBA",
+   "time": "04:00",
+   "url": "https://winline.ru/stavki/event/17506629",
+   "espn": "nba:401910214",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Dallas Mavericks – Miami Heat",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 5,
+   "match": "Мемфис – Сан-Антонио",
+   "league": "США: NBA",
+   "time": "04:00",
+   "url": "https://winline.ru/stavki/event/17506919",
+   "espn": "nba:401910215",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Memphis Grizzlies – San Antonio Spurs",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 6,
+   "match": "Оклахома – Милуоки",
+   "league": "США: NBA",
+   "time": "04:00",
+   "url": "https://winline.ru/stavki/event/17506779",
+   "espn": "nba:401910216",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Oklahoma City Thunder – Milwaukee Bucks",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 7,
+   "match": "Портленд – Бруклин",
+   "league": "США: NBA",
+   "time": "06:00",
+   "url": "https://winline.ru/stavki/event/17500950",
+   "espn": "nba:401910217",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Portland Trail Blazers – Brooklyn Nets",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 8,
+   "match": "Сакраменто – Филадельфия",
+   "league": "США: NBA",
+   "time": "06:00",
+   "url": "https://winline.ru/stavki/event/17507573",
+   "espn": "nba:401910218",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Sacramento Kings – Philadelphia 76ers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  }
+ ],
+ "unmatched": [],
+ "funnel": {
+  "football": {
+   "espn": 0,
+   "matched": 0,
+   "allowed": 0,
+   "planned": 0
+  },
+  "nba": {
+   "espn": 9,
+   "matched": 9,
+   "allowed": 9,
+   "planned": 8
+  }
+ },
+ "funnel_ids": {
+  "football": {
+   "espn": [],
+   "matched": [],
+   "allowed": []
+  },
+  "nba": {
+   "espn": [
+    "nba:401910211",
+    "nba:401910212",
+    "nba:401910213",
+    "nba:401910214",
+    "nba:401910215",
+    "nba:401910216",
+    "nba:401910217",
+    "nba:401910218",
+    "nba:401910219"
+   ],
+   "matched": [
+    "nba:401910211",
+    "nba:401910212",
+    "nba:401910213",
+    "nba:401910214",
+    "nba:401910215",
+    "nba:401910216",
+    "nba:401910217",
+    "nba:401910218",
+    "nba:401910219"
+   ],
+   "allowed": [
+    "nba:401910211",
+    "nba:401910212",
+    "nba:401910213",
+    "nba:401910214",
+    "nba:401910215",
+    "nba:401910216",
+    "nba:401910217",
+    "nba:401910218",
+    "nba:401910219"
+   ]
+  }
+ },
+ "nba_only": true
+}
