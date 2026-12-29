@@ -3187,3 +3187,5 @@
 {"ts": "2026-12-30 00:54:44", "kind": "settle", "settled": 0, "missing": ["Бирмингем – Кардифф Сити (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-30 01:04:48", "kind": "tick", "results": [{"n": 7, "mode": "A", "status": "ok", "note": ""}, {"n": 8, "mode": "A", "status": "ok", "note": ""}]}
 {"ts": "2026-12-30 01:04:49", "kind": "settle", "settled": 2, "missing": ["Саутгемптон – Вест Хэм (Second Half)", "Эвертон – Манчестер Сити (Second Half)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
+{"ts": "2026-12-30 01:14:45", "kind": "tick", "idle": true}
+{"ts": "2026-12-30 01:14:45", "kind": "settle", "settled": 4, "missing": [], "settled_bank": 0, "settled_control": 4, "settled_paper": 0}
