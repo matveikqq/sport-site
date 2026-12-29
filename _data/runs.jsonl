@@ -3169,3 +3169,5 @@
 {"ts": "2026-12-29 23:14:49", "kind": "tick", "results": [{"n": 17, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-29 23:24:44", "kind": "tick", "idle": true}
 {"ts": "2026-12-29 23:29:48", "kind": "tick", "results": [{"n": 17, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-29 23:29:47", "kickoff": "23:45"}]}
+{"ts": "2026-12-29 23:34:45", "kind": "tick", "idle": true}
+{"ts": "2026-12-29 23:34:45", "kind": "settle", "settled": 0, "missing": ["Каса Пиа – Фамаликан (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
