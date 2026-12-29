@@ -21192,7 +21192,11 @@
   "bank": false,
   "placed": "22:14",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.67,
+  "close_fair": 1.703,
+  "clv_fair": -0.014,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-29-9-CLEAN-ah:ft:away:0.0",
@@ -21221,7 +21225,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 1.67,
+  "close_fair": 1.703,
+  "clv_fair": -0.014,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-29-10-CTRL-btts:ft:Нет",
@@ -21248,7 +21256,11 @@
   "bank": false,
   "placed": "22:14",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 2.09,
+  "close_fair": 2.118,
+  "clv_fair": -0.0132,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-29-10-CLEAN-btts:ft:Нет",
@@ -21277,7 +21289,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 2.09,
+  "close_fair": 2.118,
+  "clv_fair": -0.0132,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-29-11-CTRL-tot:ft:all:o:2.0",
@@ -21304,7 +21320,11 @@
   "bank": false,
   "placed": "22:14",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.39,
+  "close_fair": 1.467,
+  "clv_fair": -0.0292,
+  "clv_wl": 0.0144
  },
  {
   "id": "2026-12-29-11-CLEAN-tot:ft:all:o:2.0",
@@ -21333,7 +21353,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 1.39,
+  "close_fair": 1.467,
+  "clv_fair": -0.0292,
+  "clv_wl": 0.0144
  },
  {
   "id": "2026-12-29-12-CTRL-tot:ft:all:o:3.0",
@@ -21360,7 +21384,11 @@
   "bank": false,
   "placed": "22:14",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.72,
+  "close_fair": 1.787,
+  "clv_fair": -0.0292,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-29-12-CLEAN-tot:ft:all:o:3.0",
@@ -21389,7 +21417,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 1.72,
+  "close_fair": 1.787,
+  "clv_fair": -0.0292,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-29-13-CTRL-tot:ft:all:o:2.0",
@@ -21416,7 +21448,11 @@
   "bank": false,
   "placed": "22:14",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.45,
+  "close_fair": 1.545,
+  "clv_fair": -0.0313,
+  "clv_wl": 0.0207
  },
  {
   "id": "2026-12-29-13-CLEAN-tot:ft:all:o:2.0",
@@ -21445,7 +21481,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 1.45,
+  "close_fair": 1.545,
+  "clv_fair": -0.0313,
+  "clv_wl": 0.0207
  },
  {
   "id": "2026-12-29-14-CTRL-tot:ft:away:u:1.5",
