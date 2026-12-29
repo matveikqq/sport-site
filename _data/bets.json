@@ -21686,5 +21686,61 @@
   "close_fair": 1.828,
   "clv_fair": -0.0246,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2026-12-29-17-CTRL-tot:ft:all:o:3.0",
+  "day": "2026-12-29",
+  "n": 17,
+  "match": "Бенфика – Спортинг Л",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "23:45",
+  "espn": "all:401885350",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.88,
+  "p": 0.40094,
+  "push": 0.22239,
+  "fair": 1.939,
+  "ev": -0.0238,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "23:14",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-29-17-CLEAN-tot:ft:all:o:3.0",
+  "day": "2026-12-29",
+  "n": 17,
+  "match": "Бенфика – Спортинг Л",
+  "league": "Португалия: Премьер Лига",
+  "kickoff": "23:45",
+  "espn": "all:401885350",
+  "key": "tot:ft:all:o:3.0",
+  "label": "ТБ 3.0",
+  "grp": "line",
+  "odds": 1.88,
+  "p": 0.40094,
+  "push": 0.22239,
+  "fair": 1.939,
+  "ev": -0.0238,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "23:14",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
