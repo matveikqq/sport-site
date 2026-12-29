@@ -3063,3 +3063,5 @@
 {"ts": "2026-12-29 07:45:36", "kind": "tick", "idle": true}
 {"ts": "2026-12-29 07:55:36", "kind": "tick", "idle": true}
 {"ts": "2026-12-29 08:05:37", "kind": "tick", "idle": true}
+{"ts": "2026-12-29 08:15:36", "kind": "tick", "idle": true}
+{"ts": "2026-12-29 08:15:36", "kind": "settle", "settled": 0, "missing": ["Денвер – Миннесота (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
