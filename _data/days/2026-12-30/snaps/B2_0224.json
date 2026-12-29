@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17506717",
+  "ok": true,
+  "live": false,
+  "home": "Шарлотт",
+  "away": "Орландо",
+  "time": "03:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.87\nП2\n1.93\nТотал (с ОТ)\nб 198.5\n1.50\nм 198.5\n2.40\nб 199.5\n1.56\nм 199.5\n2.27\nб 200.5\n1.62\nм 200.5\n2.15\nб 201.5\n1.70\nм 201.5\n2.07\nб 202.5\n1.76\nм 202.5\n1.99\nб 203.5\n1.87\nм 203.5\n1.95\nб 204.5\n1.89\nм 204.5\n1.84\nб 205.5\n1.98\nм 205.5\n1.77\nб 206.5\n2.07\nм 206.5\n1.67\nб 207.5\n2.15\nм 207.5\n1.62\nб 208.5\n2.30\nм 208.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910212",
+  "sport": "nba",
+  "home": "Charlotte Hornets",
+  "away": "Orlando Magic",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    1.855,
+    1.99
+   ],
+   "spread": {
+    "line": -1.5,
+    "home": 1.943,
+    "away": 1.877
+   },
+   "total": {
+    "line": 204.5,
+    "over": 1.885,
+    "under": 1.935
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
