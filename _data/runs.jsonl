@@ -3035,3 +3035,5 @@
 {"ts": "2026-12-29 05:30:17", "kind": "settle", "settled": 0, "missing": ["Торонто – Нью-Орлеан (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-29 05:40:18", "kind": "tick", "idle": true}
 {"ts": "2026-12-29 05:40:18", "kind": "settle", "settled": 0, "missing": ["Торонто – Нью-Орлеан (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-29 05:50:20", "kind": "tick", "results": [{"n": 4, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
+{"ts": "2026-12-29 05:50:20", "kind": "settle", "settled": 0, "missing": ["Бостон – Кливленд (In Progress)", "Торонто – Нью-Орлеан (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
