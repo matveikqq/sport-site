@@ -3017,3 +3017,4 @@
 {"ts": "2026-12-29 03:15:20", "kind": "tick", "results": [{"n": 1, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-29 03:15:20", "kickoff": "03:30"}]}
 {"ts": "2026-12-29 03:20:21", "kind": "tick", "results": [{"n": 2, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-29 03:30:17", "kind": "tick", "idle": true}
+{"ts": "2026-12-29 03:40:18", "kind": "tick", "idle": true}
