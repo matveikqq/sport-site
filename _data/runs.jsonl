@@ -3183,3 +3183,5 @@
 {"ts": "2026-12-30 00:34:45", "kind": "settle", "settled": 0, "missing": ["Бристоль Сити – Сток Сити (Second Half)", "Бёрнли – Линкольн Сити (Second Half)", "Дерби Каунти – Шеффилд Юнайтед (In Progress)", "Мидлсбро – Болтон Уондерерс (Second Half)", "Миллуолл – Портсмут (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-30 00:44:44", "kind": "tick", "idle": true}
 {"ts": "2026-12-30 00:44:45", "kind": "settle", "settled": 10, "missing": [], "settled_bank": 0, "settled_control": 10, "settled_paper": 0}
+{"ts": "2026-12-30 00:54:44", "kind": "tick", "idle": true}
+{"ts": "2026-12-30 00:54:44", "kind": "settle", "settled": 0, "missing": ["Бирмингем – Кардифф Сити (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
