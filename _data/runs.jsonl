@@ -3214,3 +3214,5 @@
 {"ts": "2026-12-30 04:20:03", "kind": "tick", "idle": true}
 {"ts": "2026-12-30 04:30:03", "kind": "tick", "idle": true}
 {"ts": "2026-12-30 04:40:03", "kind": "tick", "idle": true}
+{"ts": "2026-12-30 04:50:03", "kind": "tick", "idle": true}
+{"ts": "2026-12-30 04:50:04", "kind": "settle", "settled": 0, "missing": ["Атланта – Чикаго (In Progress)", "Индиана – Л-А Клипперс (In Progress)", "Шарлотт – Орландо (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
