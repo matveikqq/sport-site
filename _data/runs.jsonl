@@ -3222,3 +3222,5 @@
 {"ts": "2026-12-30 05:10:04", "kind": "settle", "settled": 0, "missing": ["Атланта – Чикаго (In Progress)", "Индиана – Л-А Клипперс (In Progress)", "Шарлотт – Орландо (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-30 05:20:05", "kind": "tick", "results": [{"n": 7, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 8, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-30 05:20:05", "kind": "settle", "settled": 0, "missing": ["Атланта – Чикаго (In Progress)", "Индиана – Л-А Клипперс (In Progress)", "Шарлотт – Орландо (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-30 05:30:04", "kind": "tick", "idle": true}
+{"ts": "2026-12-30 05:30:04", "kind": "settle", "settled": 2, "missing": ["Атланта – Чикаго (In Progress)", "Индиана – Л-А Клипперс (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
