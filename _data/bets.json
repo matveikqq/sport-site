@@ -23037,5 +23037,61 @@
   "score": "0:1 / 0:4",
   "profit": 0,
   "paper_profit": 380.0
+ },
+ {
+  "id": "2026-12-31-1-CTRL-tot:ot:all:u:217.5",
+  "day": "2026-12-31",
+  "n": 1,
+  "match": "Детройт – Нью-Орлеан",
+  "league": "США: NBA",
+  "kickoff": "03:00",
+  "espn": "nba:401910220",
+  "key": "tot:ot:all:u:217.5",
+  "label": "ТМ 217.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.51847,
+  "push": 0.0,
+  "fair": 1.929,
+  "ev": -0.0097,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "02:25",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-31-1-CLEAN-tot:ot:all:u:217.5",
+  "day": "2026-12-31",
+  "n": 1,
+  "match": "Детройт – Нью-Орлеан",
+  "league": "США: NBA",
+  "kickoff": "03:00",
+  "espn": "nba:401910220",
+  "key": "tot:ot:all:u:217.5",
+  "label": "ТМ 217.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.91,
+  "p": 0.51847,
+  "push": 0.0,
+  "fair": 1.929,
+  "ev": -0.0097,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "02:25",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
