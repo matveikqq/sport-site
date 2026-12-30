@@ -3254,3 +3254,5 @@
 {"ts": "2026-12-30 08:05:36", "kind": "settle", "settled": 0, "missing": ["Портленд – Бруклин (In Progress)", "Сакраменто – Филадельфия (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-30 08:15:37", "kind": "tick", "idle": true}
 {"ts": "2026-12-30 08:15:37", "kind": "settle", "settled": 0, "missing": ["Портленд – Бруклин (In Progress)", "Сакраменто – Филадельфия (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-30 08:25:37", "kind": "tick", "idle": true}
+{"ts": "2026-12-30 08:25:37", "kind": "settle", "settled": 2, "missing": ["Сакраменто – Филадельфия (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
