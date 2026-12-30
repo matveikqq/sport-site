@@ -3357,3 +3357,5 @@
 {"ts": "2026-12-31 00:05:12", "kind": "tick", "results": [{"n": 1, "mode": "A", "status": "ok", "note": ""}, {"n": 2, "mode": "A", "status": "ok", "note": ""}, {"n": 3, "mode": "A", "status": "ok", "note": ""}, {"n": 4, "mode": "A", "status": "ok", "note": ""}, {"n": 5, "mode": "A", "status": "ok", "note": ""}]}
 {"ts": "2026-12-31 00:15:06", "kind": "tick", "idle": true}
 {"ts": "2026-12-31 00:15:07", "kind": "settle", "settled": 0, "missing": ["Ковентри Сити – Брентфорд (Second Half)", "Кристал Пэлас – Борнмут (Second Half)", "Манчестер Юнайтед – Сандерленд (Second Half)", "Ньюкасл – Ноттингем Форест (Second Half)", "Фулхэм – Арсенал (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-31 00:25:06", "kind": "tick", "idle": true}
+{"ts": "2026-12-31 00:25:07", "kind": "settle", "settled": 4, "missing": ["Ковентри Сити – Брентфорд (Second Half)", "Кристал Пэлас – Борнмут (Second Half)", "Ньюкасл – Ноттингем Форест (Second Half)"], "settled_bank": 0, "settled_control": 4, "settled_paper": 0}
