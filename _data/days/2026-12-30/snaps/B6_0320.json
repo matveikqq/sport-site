@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17506779",
+  "ok": true,
+  "live": false,
+  "home": "Оклахома",
+  "away": "Милуоки",
+  "time": "04:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.16\nП2\n5.16\nТотал (с ОТ)\nб 221.5\n1.53\nм 221.5\n2.33\nб 222.5\n1.58\nм 222.5\n2.23\nб 223.5\n1.65\nм 223.5\n2.10\nб 224.5\n1.72\nм 224.5\n2.05\nб 225.5\n1.79\nм 225.5\n1.96\nб 226.5\n1.91\nм 226.5\n1.91\nб 227.5\n1.96\nм 227.5\n1.79\nб 228.5\n2.05\nм 228.5\n1.71\nб 229.5\n2.10\nм 229.5\n1.65\nб 230.5\n2.23\nм 230.5\n1.58\nб 231.5\n2.33\nм 231.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401910216",
+  "sport": "nba",
+  "home": "Oklahoma City Thunder",
+  "away": "Milwaukee Bucks",
+  "status": "Scheduled",
+  "dk": {
+   "ml": [
+    1.156,
+    5.68
+   ],
+   "spread": {
+    "line": -12.5,
+    "home": 1.893,
+    "away": 1.926
+   },
+   "total": {
+    "line": 226.5,
+    "over": 1.893,
+    "under": 1.926
+   },
+   "provider": "DraftKings"
+  },
+  "alt": null,
+  "b365": null,
+  "provider": "DraftKings",
+  "fallback": false
+ }
+}
