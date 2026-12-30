@@ -3343,3 +3343,4 @@
 {"ts": "2026-12-30 22:15:02", "kind": "tick", "results": [{"n": 9, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-30 22:14:54", "kickoff": "22:30"}, {"n": 10, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-30 22:14:55", "kickoff": "22:30"}, {"n": 11, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-30 22:14:57", "kickoff": "22:30"}, {"n": 12, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-30 22:14:58", "kickoff": "22:30"}, {"n": 13, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-30 22:15:00", "kickoff": "22:30"}]}
 {"ts": "2026-12-30 22:19:51", "kind": "tick", "idle": true}
 {"ts": "2026-12-30 22:29:50", "kind": "tick", "idle": true}
+{"ts": "2026-12-30 22:39:59", "kind": "tick", "results": [{"n": 14, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 15, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 16, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
