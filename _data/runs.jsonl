@@ -3239,3 +3239,5 @@
 {"ts": "2026-12-30 06:30:04", "kind": "settle", "settled": 4, "missing": ["Даллас – Майами (In Progress)"], "settled_bank": 0, "settled_control": 4, "settled_paper": 0}
 {"ts": "2026-12-30 06:40:03", "kind": "tick", "idle": true}
 {"ts": "2026-12-30 06:40:03", "kind": "settle", "settled": 0, "missing": ["Даллас – Майами (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-30 06:50:03", "kind": "tick", "idle": true}
+{"ts": "2026-12-30 06:50:03", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
