@@ -3367,3 +3367,5 @@
 {"ts": "2026-12-31 01:05:09", "kind": "settle", "settled": 0, "missing": ["Астон Вилла – Ливерпуль (Second Half)", "Ипсвич Таун – Челси (Second Half)", "Эшторил – Алверка (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-31 01:15:05", "kind": "tick", "idle": true}
 {"ts": "2026-12-31 01:15:06", "kind": "settle", "settled": 4, "missing": ["Астон Вилла – Ливерпуль (Second Half)"], "settled_bank": 0, "settled_control": 4, "settled_paper": 0}
+{"ts": "2026-12-31 01:25:05", "kind": "tick", "idle": true}
+{"ts": "2026-12-31 01:25:05", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
