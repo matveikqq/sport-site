@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17515273",
+  "ok": true,
+  "live": false,
+  "home": "Голден Стэйт",
+  "away": "Хьюстон",
+  "time": "06:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n2.44\nП2\n1.55\nТотал (с ОТ)\nб 213.5\n1.50\nм 213.5\n2.40\nб 214.5\n1.56\nм 214.5\n2.27\nб 215.5\n1.62\nм 215.5\n2.15\nб 216.5\n1.70\nм 216.5\n2.03\nб 217.5\n1.76\nм 217.5\n1.98\nб 218.5\n1.87\nм 218.5\n1.94\nб 219.5\n1.90\nм 219.5\n1.83\nб 220.5\n1.98\nм 220.5\n1.76\nб 221.5\n2.09\nм 221.5\n1.68\nб 222.5\n2.15\nм 222.5\n1.62\nб 223.5\n2.30\nм 223.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910225",
+  "sport": "nba",
+  "home": "Golden State Warriors",
+  "away": "Houston Rockets",
+  "status": "Scheduled",
+  "dk": {
+   "ml": [
+    2.46,
+    1.575
+   ],
+   "spread": {
+    "line": 4.5,
+    "home": 1.893,
+    "away": 1.926
+   },
+   "total": {
+    "line": 219.5,
+    "over": 1.926,
+    "under": 1.893
+   },
+   "provider": "DraftKings"
+  },
+  "alt": null,
+  "b365": null,
+  "provider": "DraftKings",
+  "fallback": false
+ }
+}
