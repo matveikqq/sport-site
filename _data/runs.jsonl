@@ -3226,3 +3226,4 @@
 {"ts": "2026-12-30 05:30:04", "kind": "settle", "settled": 2, "missing": ["Атланта – Чикаго (In Progress)", "Индиана – Л-А Клипперс (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
 {"ts": "2026-12-30 05:40:03", "kind": "tick", "idle": true}
 {"ts": "2026-12-30 05:40:04", "kind": "settle", "settled": 4, "missing": [], "settled_bank": 0, "settled_control": 4, "settled_paper": 0}
+{"ts": "2026-12-30 05:45:06", "kind": "tick", "results": [{"n": 7, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-30 05:45:05", "kickoff": "06:00"}, {"n": 8, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-30 05:45:06", "kickoff": "06:00"}]}
