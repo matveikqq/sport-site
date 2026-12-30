@@ -22064,7 +22064,11 @@
   "bank": false,
   "placed": "03:20",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.77,
+  "close_fair": 1.937,
+  "clv_fair": -0.0346,
+  "clv_wl": 0.0565
  },
  {
   "id": "2026-12-30-4-CLEAN-tot:ot:all:o:229.5",
@@ -22093,7 +22097,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "nba"
+  "sport": "nba",
+  "close_odds": 1.77,
+  "close_fair": 1.937,
+  "clv_fair": -0.0346,
+  "clv_wl": 0.0565
  },
  {
   "id": "2026-12-30-5-CTRL-tot:ot:all:o:217.5",
@@ -22120,7 +22128,11 @@
   "bank": false,
   "placed": "03:20",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.78,
+  "close_fair": 1.913,
+  "clv_fair": -0.0224,
+  "clv_wl": 0.0506
  },
  {
   "id": "2026-12-30-5-CLEAN-tot:ot:all:o:217.5",
@@ -22149,7 +22161,11 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "nba"
+  "sport": "nba",
+  "close_odds": 1.78,
+  "close_fair": 1.913,
+  "clv_fair": -0.0224,
+  "clv_wl": 0.0506
  },
  {
   "id": "2026-12-30-6-CTRL-tot:ot:all:o:226.5",
@@ -22176,7 +22192,11 @@
   "bank": false,
   "placed": "03:20",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.91,
+  "close_fair": 1.983,
+  "clv_fair": -0.0367,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-30-6-CLEAN-tot:ot:all:o:226.5",
@@ -22205,6 +22225,10 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "nba"
+  "sport": "nba",
+  "close_odds": 1.91,
+  "close_fair": 1.983,
+  "clv_fair": -0.0367,
+  "clv_wl": 0.0
  }
 ]
