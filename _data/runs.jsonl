@@ -3229,3 +3229,5 @@
 {"ts": "2026-12-30 05:45:06", "kind": "tick", "results": [{"n": 7, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-30 05:45:05", "kickoff": "06:00"}, {"n": 8, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-30 05:45:06", "kickoff": "06:00"}]}
 {"ts": "2026-12-30 05:50:03", "kind": "tick", "idle": true}
 {"ts": "2026-12-30 05:50:04", "kind": "settle", "settled": 0, "missing": ["Даллас – Майами (In Progress)", "Мемфис – Сан-Антонио (In Progress)", "Оклахома – Милуоки (End of Period)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-30 06:00:03", "kind": "tick", "idle": true}
+{"ts": "2026-12-30 06:00:03", "kind": "settle", "settled": 0, "missing": ["Даллас – Майами (In Progress)", "Мемфис – Сан-Антонио (In Progress)", "Оклахома – Милуоки (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
