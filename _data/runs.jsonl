@@ -3539,3 +3539,4 @@
 {"ts": "2027-01-01 00:01:23", "kind": "night_nba", "planned": 4}
 {"ts": "2027-01-01 00:01:28", "kind": "tick", "results": [{"n": 1, "mode": "A", "status": "ok", "note": ""}, {"n": 2, "mode": "A", "status": "ok", "note": ""}, {"n": 3, "mode": "A", "status": "ok", "note": ""}, {"n": 4, "mode": "A", "status": "ok", "note": ""}]}
 {"ts": "2027-01-01 00:11:20", "kind": "tick", "idle": true}
+{"ts": "2027-01-01 00:21:20", "kind": "tick", "idle": true}
