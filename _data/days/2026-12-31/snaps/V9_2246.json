@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17521284",
+  "ok": true,
+  "live": false,
+  "home": "Кливленд",
+  "away": "Л-А Клипперс",
+  "time": "23:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.18\nП2\n4.79\nТотал (с ОТ)\nб 225.5\n1.53\nм 225.5\n2.33\nб 226.5\n1.58\nм 226.5\n2.23\nб 227.5\n1.65\nм 227.5\n2.10\nб 228.5\n1.71\nм 228.5\n2.06\nб 229.5\n1.78\nм 229.5\n1.97\nб 230.5\n1.90\nм 230.5\n1.92\nб 231.5\n1.95\nм 231.5\n1.80\nб 232.5\n2.04\nм 232.5\n1.72\nб 233.5\n2.11\nм 233.5\n1.67\nб 234.5\n2.23\nм 234.5\n1.58\nб 235.5\n2.33\nм 235.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401910228",
+  "sport": "nba",
+  "home": "Cleveland Cavaliers",
+  "away": "LA Clippers",
+  "status": "Scheduled",
+  "dk": {
+   "ml": [
+    1.186,
+    5.07
+   ],
+   "spread": {
+    "line": -11.5,
+    "home": 1.909,
+    "away": 1.909
+   },
+   "total": {
+    "line": 229.5,
+    "over": 1.909,
+    "under": 1.909
+   },
+   "provider": "DraftKings"
+  },
+  "alt": null,
+  "b365": null,
+  "provider": "DraftKings",
+  "fallback": false
+ }
+}
