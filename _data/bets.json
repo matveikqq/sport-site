@@ -23605,12 +23605,16 @@
   "stake": 0,
   "bank": false,
   "placed": "22:26",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "close_odds": 5.16,
   "close_fair": 4.891,
   "clv_fair": -0.0185,
-  "clv_wl": -0.0698
+  "clv_wl": -0.0698,
+  "settled_at": "2027-01-01 01:21:23",
+  "score": "128:111",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-31-8-CLEAN-tot:ot:all:o:228.5",
@@ -23636,14 +23640,18 @@
   "stake": 0,
   "bank": false,
   "placed": "22:26",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "nba",
   "close_odds": 1.91,
   "close_fair": 1.974,
   "clv_fair": -0.0477,
-  "clv_wl": -0.0157
+  "clv_wl": -0.0157,
+  "settled_at": "2027-01-01 01:21:23",
+  "score": "128:111",
+  "profit": 0,
+  "paper_profit": 880.0
  },
  {
   "id": "2026-12-31-9-CTRL-tot:ot:all:o:229.5",
@@ -23772,5 +23780,61 @@
   "close_fair": 1.878,
   "clv_fair": -0.0416,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2027-01-01-1-CTRL-tot:ot:all:u:224.5",
+  "day": "2027-01-01",
+  "n": 1,
+  "match": "Сакраменто – Бруклин",
+  "league": "США: NBA",
+  "kickoff": "02:00",
+  "espn": "nba:401910231",
+  "key": "tot:ot:all:u:224.5",
+  "label": "ТМ 224.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.94,
+  "p": 0.49568,
+  "push": 0.0,
+  "fair": 2.017,
+  "ev": -0.0384,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "01:21",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2027-01-01-1-CLEAN-tot:ot:all:u:224.5",
+  "day": "2027-01-01",
+  "n": 1,
+  "match": "Сакраменто – Бруклин",
+  "league": "США: NBA",
+  "kickoff": "02:00",
+  "espn": "nba:401910231",
+  "key": "tot:ot:all:u:224.5",
+  "label": "ТМ 224.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.94,
+  "p": 0.49568,
+  "push": 0.0,
+  "fair": 2.017,
+  "ev": -0.0384,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "01:21",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]

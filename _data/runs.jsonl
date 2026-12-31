@@ -3548,3 +3548,5 @@
 {"ts": "2027-01-01 01:01:20", "kind": "settle", "settled": 0, "missing": ["Атланта – Милуоки (In Progress)", "Индиана – Орландо (In Progress)", "Кливленд – Л-А Клипперс (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2027-01-01 01:11:20", "kind": "tick", "idle": true}
 {"ts": "2027-01-01 01:11:20", "kind": "settle", "settled": 0, "missing": ["Атланта – Милуоки (In Progress)", "Индиана – Орландо (In Progress)", "Кливленд – Л-А Клипперс (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2027-01-01 01:21:23", "kind": "tick", "results": [{"n": 1, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
+{"ts": "2027-01-01 01:21:24", "kind": "settle", "settled": 2, "missing": ["Индиана – Орландо (In Progress)", "Кливленд – Л-А Клипперс (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
