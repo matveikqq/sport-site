@@ -23677,12 +23677,16 @@
   "stake": 0,
   "bank": false,
   "placed": "22:26",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "close_odds": 1.78,
   "close_fair": 2.0,
   "clv_fair": -0.045,
-  "clv_wl": 0.073
+  "clv_wl": 0.073,
+  "settled_at": "2027-01-01 01:31:20",
+  "score": "135:123",
+  "profit": 0,
+  "paper_profit": 910.0
  },
  {
   "id": "2026-12-31-9-CLEAN-tot:ot:all:o:229.5",
@@ -23708,14 +23712,18 @@
   "stake": 0,
   "bank": false,
   "placed": "22:26",
-  "result": null,
+  "result": "выигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "nba",
   "close_odds": 1.78,
   "close_fair": 2.0,
   "clv_fair": -0.045,
-  "clv_wl": 0.073
+  "clv_wl": 0.073,
+  "settled_at": "2027-01-01 01:31:20",
+  "score": "135:123",
+  "profit": 0,
+  "paper_profit": 910.0
  },
  {
   "id": "2026-12-31-10-CTRL-ml:ot:П1",
@@ -23741,12 +23749,16 @@
   "stake": 0,
   "bank": false,
   "placed": "22:26",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "close_odds": 1.8,
   "close_fair": 1.878,
   "clv_fair": -0.0416,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2027-01-01 01:31:20",
+  "score": "110:135",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2026-12-31-10-CLEAN-ml:ot:П1",
@@ -23772,14 +23784,18 @@
   "stake": 0,
   "bank": false,
   "placed": "22:26",
-  "result": null,
+  "result": "проигрыш",
   "control": true,
   "control_kind": "clean",
   "sport": "nba",
   "close_odds": 1.8,
   "close_fair": 1.878,
   "clv_fair": -0.0416,
-  "clv_wl": 0.0
+  "clv_wl": 0.0,
+  "settled_at": "2027-01-01 01:31:20",
+  "score": "110:135",
+  "profit": 0,
+  "paper_profit": -1000
  },
  {
   "id": "2027-01-01-1-CTRL-tot:ot:all:u:224.5",
