@@ -3380,3 +3380,4 @@
 {"ts": "2026-12-31 02:55:09", "kind": "tick", "results": [{"n": 2, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2026-12-31 03:05:07", "kind": "tick", "idle": true}
 {"ts": "2026-12-31 03:15:09", "kind": "tick", "results": [{"n": 2, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-31 03:15:09", "kickoff": "03:30"}]}
+{"ts": "2026-12-31 03:25:09", "kind": "tick", "results": [{"n": 3, "mode": "B", "status": "ok", "note": "", "bets": 1}]}
