@@ -3530,3 +3530,5 @@
 {"ts": "2026-12-31 23:06:01", "kind": "settle", "settled": 0, "missing": ["Шарлотт – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-31 23:16:01", "kind": "tick", "idle": true}
 {"ts": "2026-12-31 23:16:01", "kind": "settle", "settled": 0, "missing": ["Шарлотт – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-31 23:26:02", "kind": "tick", "idle": true}
+{"ts": "2026-12-31 23:26:02", "kind": "settle", "settled": 0, "missing": ["Шарлотт – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
