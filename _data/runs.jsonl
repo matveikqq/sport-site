@@ -3403,3 +3403,4 @@
 {"ts": "2026-12-31 05:30:22", "kind": "settle", "settled": 0, "missing": ["Детройт – Нью-Орлеан (In Progress)", "Торонто – Вашингтон (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-31 05:40:22", "kind": "tick", "idle": true}
 {"ts": "2026-12-31 05:40:22", "kind": "settle", "settled": 2, "missing": ["Торонто – Вашингтон (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
+{"ts": "2026-12-31 05:45:23", "kind": "tick", "results": [{"n": 6, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-31 05:45:23", "kickoff": "06:00"}]}
