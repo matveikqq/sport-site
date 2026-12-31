@@ -3425,3 +3425,5 @@
 {"ts": "2026-12-31 07:20:22", "kind": "settle", "settled": 0, "missing": ["Финикс – Филадельфия (In Progress)", "Юта – Нью-Йорк (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2026-12-31 07:30:21", "kind": "tick", "idle": true}
 {"ts": "2026-12-31 07:30:21", "kind": "settle", "settled": 0, "missing": ["Финикс – Филадельфия (In Progress)", "Юта – Нью-Йорк (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-31 07:40:21", "kind": "tick", "idle": true}
+{"ts": "2026-12-31 07:40:22", "kind": "settle", "settled": 2, "missing": ["Юта – Нью-Йорк (In Progress)"], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
