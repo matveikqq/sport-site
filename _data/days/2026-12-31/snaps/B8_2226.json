@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17521292",
+  "ok": true,
+  "live": false,
+  "home": "Атланта",
+  "away": "Милуоки",
+  "time": "23:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n1.18\nП2\n4.80\nТотал (с ОТ)\nб 223.5\n1.50\nм 223.5\n2.40\nб 224.5\n1.56\nм 224.5\n2.27\nб 225.5\n1.62\nм 225.5\n2.15\nб 226.5\n1.71\nм 226.5\n2.05\nб 227.5\n1.77\nм 227.5\n1.98\nб 228.5\n1.88\nм 228.5\n1.94\nб 229.5\n1.92\nм 229.5\n1.81\nб 230.5\n1.99\nм 230.5\n1.76\nб 231.5\n2.07\nм 231.5\n1.67\nб 232.5\n2.15\nм 232.5\n1.62\nб 233.5\n2.30\nм 233.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910227",
+  "sport": "nba",
+  "home": "Atlanta Hawks",
+  "away": "Milwaukee Bucks",
+  "status": "Scheduled",
+  "dk": {
+   "ml": [
+    1.216,
+    4.59
+   ],
+   "spread": {
+    "line": -10.5,
+    "home": 1.893,
+    "away": 1.926
+   },
+   "total": {
+    "line": 229.5,
+    "over": 1.943,
+    "under": 1.87
+   },
+   "provider": "DraftKings"
+  },
+  "alt": null,
+  "b365": null,
+  "provider": "DraftKings",
+  "fallback": false
+ }
+}
