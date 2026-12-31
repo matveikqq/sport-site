@@ -23195,7 +23195,11 @@
   "avail_at_decision": 9420.0,
   "day_count_at_decision": 0,
   "rule_ver": "v2",
-  "quoted_at": "2026-12-31 03:25:08"
+  "quoted_at": "2026-12-31 03:25:08",
+  "close_odds": 1.94,
+  "close_fair": 1.958,
+  "clv_fair": -0.0092,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-31-3-CTRL-tot:ot:all:u:226.5",
@@ -23222,7 +23226,11 @@
   "bank": false,
   "placed": "03:25",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.94,
+  "close_fair": 1.958,
+  "clv_fair": -0.0092,
+  "clv_wl": 0.0
  },
  {
   "id": "2026-12-31-3-CLEAN-tot:ot:all:u:226.5",
@@ -23251,6 +23259,10 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "nba"
+  "sport": "nba",
+  "close_odds": 1.94,
+  "close_fair": 1.958,
+  "clv_fair": -0.0092,
+  "clv_wl": 0.0
  }
 ]
