@@ -121,27 +121,182 @@
     1.0
    ],
    "sport": "nba"
+  },
+  {
+   "n": 7,
+   "match": "Шарлотт – Сан-Антонио",
+   "league": "США: NBA",
+   "time": "21:00",
+   "url": "https://winline.ru/stavki/event/17521280",
+   "espn": "nba:401910226",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Charlotte Hornets – San Antonio Spurs",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 8,
+   "match": "Атланта – Милуоки",
+   "league": "США: NBA",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17521292",
+   "espn": "nba:401910227",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Atlanta Hawks – Milwaukee Bucks",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 9,
+   "match": "Кливленд – Л-А Клипперс",
+   "league": "США: NBA",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17521284",
+   "espn": "nba:401910228",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Cleveland Cavaliers – LA Clippers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 10,
+   "match": "Индиана – Орландо",
+   "league": "США: NBA",
+   "time": "23:00",
+   "url": "https://winline.ru/stavki/event/17521396",
+   "espn": "nba:401910229",
+   "ref": "DK",
+   "weak": false,
+   "espn_names": "Indiana Pacers – Orlando Magic",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
   }
  ],
- "unmatched": [],
+ "unmatched": [
+  {
+   "match": "Felgueiras 1932 – Estrela",
+   "time": "14:00",
+   "espn": "all:401931826",
+   "odds": true,
+   "league": "Португалия: Кубок",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Ettifaq – Al Fayha",
+   "time": "16:10",
+   "espn": "all:401900844",
+   "odds": true,
+   "league": "Саудовская Аравия: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Kholood – Al Hazem",
+   "time": "18:10",
+   "espn": "all:401900842",
+   "odds": true,
+   "league": "Саудовская Аравия: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Al Ittihad – Al Taawoun",
+   "time": "20:00",
+   "espn": "all:401900843",
+   "odds": true,
+   "league": "Саудовская Аравия: Премьер Лига",
+   "reason": "турнир вне списка"
+  },
+  {
+   "match": "Atlante – Puebla",
+   "time": "18:00",
+   "espn": "all:401942566",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Atlético de San Luis – Correcaminos UAT",
+   "time": "18:00",
+   "espn": "all:401942559",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "León – Tapatío",
+   "time": "18:00",
+   "espn": "all:401956652",
+   "odds": false,
+   "reason": "не найден на Winline"
+  },
+  {
+   "match": "Querétaro – Necaxa",
+   "time": "18:00",
+   "espn": "all:401942535",
+   "odds": false,
+   "reason": "не найден на Winline"
+  }
+ ],
  "funnel": {
   "football": {
-   "espn": 0,
-   "matched": 0,
+   "espn": 8,
+   "matched": 4,
    "allowed": 0,
    "planned": 0
   },
   "nba": {
-   "espn": 6,
-   "matched": 6,
-   "allowed": 6,
-   "planned": 6
+   "espn": 10,
+   "matched": 10,
+   "allowed": 10,
+   "planned": 10
   }
  },
  "funnel_ids": {
   "football": {
-   "espn": [],
-   "matched": [],
+   "espn": [
+    "all:401900842",
+    "all:401900843",
+    "all:401900844",
+    "all:401931826",
+    "all:401942535",
+    "all:401942559",
+    "all:401942566",
+    "all:401956652"
+   ],
+   "matched": [
+    "all:401900842",
+    "all:401900843",
+    "all:401900844",
+    "all:401931826"
+   ],
    "allowed": []
   },
   "nba": {
@@ -151,7 +306,11 @@
     "nba:401910222",
     "nba:401910223",
     "nba:401910224",
-    "nba:401910225"
+    "nba:401910225",
+    "nba:401910226",
+    "nba:401910227",
+    "nba:401910228",
+    "nba:401910229"
    ],
    "matched": [
     "nba:401910220",
@@ -159,7 +318,11 @@
     "nba:401910222",
     "nba:401910223",
     "nba:401910224",
-    "nba:401910225"
+    "nba:401910225",
+    "nba:401910226",
+    "nba:401910227",
+    "nba:401910228",
+    "nba:401910229"
    ],
    "allowed": [
     "nba:401910220",
@@ -167,9 +330,12 @@
     "nba:401910222",
     "nba:401910223",
     "nba:401910224",
-    "nba:401910225"
+    "nba:401910225",
+    "nba:401910226",
+    "nba:401910227",
+    "nba:401910228",
+    "nba:401910229"
    ]
   }
- },
- "nba_only": true
+ }
 }
