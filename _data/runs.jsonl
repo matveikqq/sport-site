@@ -3391,3 +3391,5 @@
 {"ts": "2026-12-31 04:30:21", "kind": "tick", "idle": true}
 {"ts": "2026-12-31 04:40:21", "kind": "tick", "idle": true}
 {"ts": "2026-12-31 04:45:24", "kind": "tick", "results": [{"n": 4, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-31 04:45:23", "kickoff": "05:00"}, {"n": 5, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-31 04:45:24", "kickoff": "05:00"}]}
+{"ts": "2026-12-31 04:50:22", "kind": "tick", "idle": true}
+{"ts": "2026-12-31 04:50:22", "kind": "settle", "settled": 0, "missing": ["Детройт – Нью-Орлеан (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
