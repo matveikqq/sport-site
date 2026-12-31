@@ -3524,3 +3524,5 @@
 {"ts": "2026-12-31 22:36:01", "kind": "tick", "idle": true}
 {"ts": "2026-12-31 22:46:05", "kind": "tick", "results": [{"n": 8, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-31 22:46:04", "kickoff": "23:00"}, {"n": 9, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-31 22:46:05", "kickoff": "23:00"}, {"n": 10, "mode": "V", "status": "ok", "note": "", "checked_at": "2026-12-31 22:46:05", "kickoff": "23:00"}]}
 {"ts": "2026-12-31 22:46:06", "kind": "settle", "settled": 0, "missing": ["Шарлотт – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2026-12-31 22:56:01", "kind": "tick", "idle": true}
+{"ts": "2026-12-31 22:56:02", "kind": "settle", "settled": 0, "missing": ["Шарлотт – Сан-Антонио (End of Period)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
