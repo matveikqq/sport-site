@@ -23508,5 +23508,61 @@
   "score": "106:105",
   "profit": 0,
   "paper_profit": 940.0
+ },
+ {
+  "id": "2026-12-31-7-CTRL-tot:ot:all:u:205.5",
+  "day": "2026-12-31",
+  "n": 7,
+  "match": "Шарлотт – Сан-Антонио",
+  "league": "США: NBA",
+  "kickoff": "21:00",
+  "espn": "nba:401910226",
+  "key": "tot:ot:all:u:205.5",
+  "label": "ТМ 205.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.93,
+  "p": 0.5,
+  "push": 0.0,
+  "fair": 2.0,
+  "ev": -0.035,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:26",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2026-12-31-7-CLEAN-tot:ot:all:u:205.5",
+  "day": "2026-12-31",
+  "n": 7,
+  "match": "Шарлотт – Сан-Антонио",
+  "league": "США: NBA",
+  "kickoff": "21:00",
+  "espn": "nba:401910226",
+  "key": "tot:ot:all:u:205.5",
+  "label": "ТМ 205.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.93,
+  "p": 0.5,
+  "push": 0.0,
+  "fair": 2.0,
+  "ev": -0.035,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "20:26",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]

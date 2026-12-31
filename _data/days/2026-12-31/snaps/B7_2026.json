@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17521280",
+  "ok": true,
+  "live": false,
+  "home": "Шарлотт",
+  "away": "Сан-Антонио",
+  "time": "21:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n3.72\nП2\n1.27\nТотал (с ОТ)\nб 200.5\n1.50\nм 200.5\n2.40\nб 201.5\n1.56\nм 201.5\n2.27\nб 202.5\n1.62\nм 202.5\n2.15\nб 203.5\n1.70\nм 203.5\n2.03\nб 204.5\n1.77\nм 204.5\n1.98\nб 205.5\n1.88\nм 205.5\n1.93\nб 206.5\n1.91\nм 206.5\n1.83\nб 207.5\n1.99\nм 207.5\n1.76\nб 208.5\n2.10\nм 208.5\n1.68\nб 209.5\n2.15\nм 209.5\n1.62\nб 210.5\n2.30\nм 210.5\n1.55"
+ },
+ "espn": {
+  "id": "nba:401910226",
+  "sport": "nba",
+  "home": "Charlotte Hornets",
+  "away": "San Antonio Spurs",
+  "status": "Scheduled",
+  "dk": {
+   "ml": [
+    3.95,
+    1.269
+   ],
+   "spread": {
+    "line": 8.5,
+    "home": 1.952,
+    "away": 1.87
+   },
+   "total": {
+    "line": 205.5,
+    "over": 1.909,
+    "under": 1.909
+   },
+   "provider": "DraftKings"
+  },
+  "alt": null,
+  "b365": null,
+  "provider": "DraftKings",
+  "fallback": false
+ }
+}
