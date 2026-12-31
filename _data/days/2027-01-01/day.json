@@ -1,0 +1,138 @@
+{
+ "date": "01.01.2027",
+ "title": "1 января",
+ "matches": [
+  {
+   "n": 1,
+   "match": "Сакраменто – Бруклин",
+   "league": "США: NBA",
+   "time": "02:00",
+   "url": "https://winline.ru/stavki/event/17516230",
+   "espn": "nba:401910231",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Sacramento Kings – Brooklyn Nets",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 2,
+   "match": "Нью-Орлеан – Л-А Лейкерс",
+   "league": "США: NBA",
+   "time": "04:00",
+   "url": "https://winline.ru/stavki/event/17521534",
+   "espn": "nba:401910232",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "New Orleans Pelicans – Los Angeles Lakers",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 3,
+   "match": "Оклахома – Майами",
+   "league": "США: NBA",
+   "time": "04:00",
+   "url": "https://winline.ru/stavki/event/17521461",
+   "espn": "nba:401910233",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Oklahoma City Thunder – Miami Heat",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  },
+  {
+   "n": 4,
+   "match": "Финикс – Нью-Йорк",
+   "league": "США: NBA",
+   "time": "05:00",
+   "url": "https://winline.ru/stavki/event/17522492",
+   "espn": "nba:401910234",
+   "ref": "Draft Kings",
+   "weak": false,
+   "espn_names": "Phoenix Suns – New York Knicks",
+   "logos": [
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+    "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png"
+   ],
+   "match_score": [
+    1.0,
+    1.0
+   ],
+   "sport": "nba"
+  }
+ ],
+ "unmatched": [
+  {
+   "match": "Minnesota Timberwolves – Denver Nuggets",
+   "time": "00:00",
+   "espn": "nba:401910230",
+   "odds": true,
+   "reason": "не найден на Winline"
+  }
+ ],
+ "funnel": {
+  "football": {
+   "espn": 0,
+   "matched": 0,
+   "allowed": 0,
+   "planned": 0
+  },
+  "nba": {
+   "espn": 5,
+   "matched": 4,
+   "allowed": 4,
+   "planned": 4
+  }
+ },
+ "funnel_ids": {
+  "football": {
+   "espn": [],
+   "matched": [],
+   "allowed": []
+  },
+  "nba": {
+   "espn": [
+    "nba:401910230",
+    "nba:401910231",
+    "nba:401910232",
+    "nba:401910233",
+    "nba:401910234"
+   ],
+   "matched": [
+    "nba:401910231",
+    "nba:401910232",
+    "nba:401910233",
+    "nba:401910234"
+   ],
+   "allowed": [
+    "nba:401910231",
+    "nba:401910232",
+    "nba:401910233",
+    "nba:401910234"
+   ]
+  }
+ },
+ "nba_only": true
+}

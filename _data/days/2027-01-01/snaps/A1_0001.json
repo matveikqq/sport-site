@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17516230",
+  "ok": true,
+  "live": false,
+  "home": "Сакраменто",
+  "away": "Бруклин",
+  "time": "02:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n2.70\nП2\n1.46\nТотал (с ОТ)\nб 219.5\n1.53\nм 219.5\n2.33\nб 220.5\n1.58\nм 220.5\n2.23\nб 221.5\n1.66\nм 221.5\n2.12\nб 222.5\n1.72\nм 222.5\n2.04\nб 223.5\n1.79\nм 223.5\n1.95\nб 224.5\n1.91\nм 224.5\n1.90\nб 225.5\n1.96\nм 225.5\n1.78\nб 226.5\n2.03\nм 226.5\n1.70\nб 227.5\n2.10\nм 227.5\n1.65\nб 228.5\n2.23\nм 228.5\n1.58\nб 229.5\n2.33\nм 229.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401910231",
+  "sport": "nba",
+  "home": "Sacramento Kings",
+  "away": "Brooklyn Nets",
+  "status": "Scheduled",
+  "dk": null,
+  "alt": {
+   "ml": [
+    2.64,
+    1.508
+   ],
+   "spread": {
+    "line": 4.5,
+    "home": 1.98,
+    "away": 1.84
+   },
+   "total": {
+    "line": 224.5,
+    "over": 1.926,
+    "under": 1.893
+   },
+   "provider": "Draft Kings"
+  },
+  "b365": null,
+  "provider": "Draft Kings",
+  "fallback": true
+ }
+}
