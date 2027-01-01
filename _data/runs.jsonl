@@ -3703,3 +3703,5 @@
 {"ts": "2027-01-01 21:48:11", "kind": "tick", "idle": true}
 {"ts": "2027-01-01 21:58:11", "kind": "tick", "idle": true}
 {"ts": "2027-01-01 22:08:11", "kind": "tick", "idle": true}
+{"ts": "2027-01-01 22:18:11", "kind": "tick", "idle": true}
+{"ts": "2027-01-01 22:18:11", "kind": "settle", "settled": 0, "missing": ["Бёрнли – Шеффилд Юнайтед (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
