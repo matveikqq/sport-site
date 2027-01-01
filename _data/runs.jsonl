@@ -3667,3 +3667,5 @@
 {"ts": "2027-01-01 16:52:36", "kind": "tick", "idle": true}
 {"ts": "2027-01-01 17:02:37", "kind": "tick", "idle": true}
 {"ts": "2027-01-01 17:12:37", "kind": "tick", "idle": true}
+{"ts": "2027-01-01 17:22:46", "kind": "tick", "results": [{"n": 6, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 7, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 8, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 9, "mode": "B", "status": "ok", "note": "", "bets": 0}, {"n": 10, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
+{"ts": "2027-01-01 17:22:46", "kind": "settle", "settled": 0, "missing": ["Миллуолл – Вулверхэмптон (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
