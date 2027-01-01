@@ -3,18 +3,53 @@
   "created_at": "2026-12-25",
   "start_bank": 10000,
   "bank": 10000,
-  "stake_range": [300, 1500],
+  "stake_range": [
+    300,
+    1500
+  ],
   "max_bets_per_day": 3,
-  "last_run_date": null,
-  "last_check_ts": null,
+  "last_run_date": "2027-01-01",
+  "last_check_ts": "2027-01-01 12:25:01",
   "stats": {
-    "total": 0,
+    "total": 2,
     "wins": 0,
     "losses": 0,
     "voids": 0,
-    "open": 0,
+    "open": 2,
     "profit": 0,
     "roi_pct": 0.0
   },
-  "bets": []
+  "bets": [
+    {
+      "id": "ai-2027-01-01-1",
+      "day": "2027-01-01",
+      "kickoff": "15:30",
+      "match": "Миллуолл – Вулверхэмптон",
+      "league": "Англия: Чемпионшип",
+      "label": "1X",
+      "odds": 1.72,
+      "stake": 500,
+      "status": "open",
+      "result": null,
+      "score": null,
+      "profit": 0,
+      "reason": "Миллуолл 6 матчей без поражений, а у Вулвз 4 игры без побед и вылетели главные форварды Армстронг (дисквалификация) и Хименес."
+    },
+    {
+      "id": "ai-2027-01-01-2",
+      "day": "2027-01-01",
+      "kickoff": "23:00",
+      "match": "Лидс Юнайтед – Эвертон",
+      "league": "Англия: АПЛ",
+      "label": "П1",
+      "odds": 1.78,
+      "stake": 800,
+      "status": "open",
+      "result": null,
+      "score": null,
+      "profit": 0,
+      "reason": "Лидс не проигрывает дома и идет в топ-5 после 5:0 с Халлом, Эвертон в серии без побед в лиге."
+    }
+  ],
+  "last_trigger_date": "2027-01-01"
 }
