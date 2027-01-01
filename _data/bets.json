@@ -24652,5 +24652,61 @@
   "close_fair": 1.792,
   "clv_fair": -0.0011,
   "clv_wl": 0.0056
+ },
+ {
+  "id": "2027-01-02-1-CTRL-ml:ot:П1",
+  "day": "2027-01-02",
+  "n": 1,
+  "match": "Вашингтон – Сан-Антонио",
+  "league": "США: NBA",
+  "kickoff": "01:00",
+  "espn": "nba:401910235",
+  "key": "ml:ot:П1",
+  "label": "П1 (с ОТ)",
+  "grp": "main",
+  "odds": 5.35,
+  "p": 0.18769,
+  "push": 0.0,
+  "fair": 5.328,
+  "ev": 0.0041,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "00:28",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2027-01-02-1-CLEAN-tot:ot:all:u:216.5",
+  "day": "2027-01-02",
+  "n": 1,
+  "match": "Вашингтон – Сан-Антонио",
+  "league": "США: NBA",
+  "kickoff": "01:00",
+  "espn": "nba:401910235",
+  "key": "tot:ot:all:u:216.5",
+  "label": "ТМ 216.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.93,
+  "p": 0.50654,
+  "push": 0.0,
+  "fair": 1.974,
+  "ev": -0.0224,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "00:28",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
