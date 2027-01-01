@@ -3716,3 +3716,5 @@
 {"ts": "2027-01-01 23:38:12", "kind": "tick", "idle": true}
 {"ts": "2027-01-01 23:48:12", "kind": "tick", "idle": true}
 {"ts": "2027-01-01 23:58:12", "kind": "tick", "idle": true}
+{"ts": "2027-01-02 00:08:15", "kind": "night_nba", "planned": 6}
+{"ts": "2027-01-02 00:08:20", "kind": "tick", "results": [{"n": 2, "mode": "A", "status": "ok", "note": ""}, {"n": 3, "mode": "A", "status": "ok", "note": ""}, {"n": 4, "mode": "A", "status": "ok", "note": ""}, {"n": 5, "mode": "A", "status": "ok", "note": ""}]}
