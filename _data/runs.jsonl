@@ -3651,3 +3651,4 @@
 {"ts": "2027-01-01 14:01:44", "kind": "tick", "idle": true}
 {"ts": "2027-01-01 14:11:44", "kind": "tick", "idle": true}
 {"ts": "2027-01-01 14:21:45", "kind": "tick", "idle": true}
+{"ts": "2027-01-01 14:52:41", "kind": "tick", "results": [{"n": 5, "mode": "B", "status": "ok", "note": "", "bets": 0}]}

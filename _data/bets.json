@@ -24084,5 +24084,61 @@
   "score": "121:102",
   "profit": 0,
   "paper_profit": 860.0
+ },
+ {
+  "id": "2027-01-01-5-CTRL-btts:ft:Нет",
+  "day": "2027-01-01",
+  "n": 5,
+  "match": "Миллуолл – Вулверхэмптон",
+  "league": "Англия: Чемпионшип",
+  "kickoff": "15:30",
+  "espn": "all:401879660",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 2.12,
+  "p": 0.45938,
+  "push": 0.0,
+  "fair": 2.177,
+  "ev": -0.0261,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "14:52",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2027-01-01-5-CLEAN-btts:ft:Нет",
+  "day": "2027-01-01",
+  "n": 5,
+  "match": "Миллуолл – Вулверхэмптон",
+  "league": "Англия: Чемпионшип",
+  "kickoff": "15:30",
+  "espn": "all:401879660",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 2.12,
+  "p": 0.45938,
+  "push": 0.0,
+  "fair": 2.177,
+  "ev": -0.0261,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "14:52",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
