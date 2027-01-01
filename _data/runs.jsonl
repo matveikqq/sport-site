@@ -3722,3 +3722,4 @@
 {"ts": "2027-01-02 00:28:16", "kind": "tick", "results": [{"n": 1, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2027-01-02 00:38:14", "kind": "tick", "results": [{"n": 6, "mode": "A", "status": "ok", "note": ""}]}
 {"ts": "2027-01-02 00:43:26", "kind": "tick", "idle": true}
+{"ts": "2027-01-02 00:48:29", "kind": "tick", "results": [{"n": 1, "mode": "V", "status": "ok", "note": "", "checked_at": "2027-01-02 00:48:29", "kickoff": "01:00"}]}

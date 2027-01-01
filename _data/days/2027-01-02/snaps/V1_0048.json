@@ -1,0 +1,40 @@
+{
+ "wl": {
+  "url": "https://winline.ru/stavki/event/17528124",
+  "ok": true,
+  "live": false,
+  "home": "Вашингтон",
+  "away": "Сан-Антонио",
+  "time": "01:00",
+  "day": "Сегодня",
+  "raw": "Исход 12\nс ОТ\nП1\n5.37\nП2\n1.15\nТотал (с ОТ)\nб 211.5\n1.53\nм 211.5\n2.33\nб 212.5\n1.58\nм 212.5\n2.23\nб 213.5\n1.66\nм 213.5\n2.12\nб 214.5\n1.72\nм 214.5\n2.04\nб 215.5\n1.79\nм 215.5\n1.95\nб 216.5\n1.91\nм 216.5\n1.90\nб 217.5\n1.96\nм 217.5\n1.78\nб 218.5\n2.06\nм 218.5\n1.71\nб 219.5\n2.10\nм 219.5\n1.65\nб 220.5\n2.23\nм 220.5\n1.58\nб 221.5\n2.33\nм 221.5\n1.53"
+ },
+ "espn": {
+  "id": "nba:401910235",
+  "sport": "nba",
+  "home": "Washington Wizards",
+  "away": "San Antonio Spurs",
+  "status": "Scheduled",
+  "dk": {
+   "ml": [
+    5.24,
+    1.176
+   ],
+   "spread": {
+    "line": 11.5,
+    "home": 1.962,
+    "away": 1.855
+   },
+   "total": {
+    "line": 215.5,
+    "over": 1.87,
+    "under": 1.952
+   },
+   "provider": "DraftKings"
+  },
+  "alt": null,
+  "b365": null,
+  "provider": "DraftKings",
+  "fallback": false
+ }
+}
