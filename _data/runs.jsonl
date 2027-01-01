@@ -3627,3 +3627,4 @@
 {"ts": "2027-01-01 10:01:47", "kind": "tick", "idle": true}
 {"ts": "2027-01-01 10:11:45", "kind": "tick", "idle": true}
 {"ts": "2027-01-01 10:21:44", "kind": "tick", "idle": true}
+{"ts": "2027-01-01 10:31:48", "kind": "tick", "results": [{"n": 5, "mode": "A", "status": "ok", "note": ""}]}
