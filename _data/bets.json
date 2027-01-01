@@ -24542,7 +24542,11 @@
   "bank": false,
   "placed": "19:58",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 2.25,
+  "close_fair": 2.334,
+  "clv_fair": -0.0317,
+  "clv_wl": 0.0044
  },
  {
   "id": "2027-01-01-11-CLEAN-btts:ft:Нет",
@@ -24571,6 +24575,10 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 2.25,
+  "close_fair": 2.334,
+  "clv_fair": -0.0317,
+  "clv_wl": 0.0044
  }
 ]
