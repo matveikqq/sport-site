@@ -3727,3 +3727,4 @@
 {"ts": "2027-01-02 00:53:26", "kind": "settle", "settled": 0, "missing": ["Лидс Юнайтед – Эвертон (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2027-01-02 01:03:26", "kind": "tick", "idle": true}
 {"ts": "2027-01-02 01:03:27", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
+{"ts": "2027-01-02 01:13:26", "kind": "tick", "idle": true}
