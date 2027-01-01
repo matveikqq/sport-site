@@ -1,0 +1,216 @@
+{
+ "mode": "B",
+ "n": 2,
+ "time": "02:53",
+ "ref_kind": "внешний",
+ "px": [
+  0.6924,
+  0.0,
+  0.3076
+ ],
+ "lam": [
+  0.0,
+  0.0
+ ],
+ "resid": 0.0,
+ "steam": null,
+ "wl_margin": 0.0562,
+ "n_markets": 24,
+ "model_low": false,
+ "rows": [
+  {
+   "key": "tot:ot:all:o:211.5",
+   "label": "ТБ 211.5 (с ОТ)",
+   "grp": "line",
+   "odds": 1.87,
+   "fair": 1.855,
+   "ev": 0.0079,
+   "p": 0.53899,
+   "tactics": [
+    "В1"
+   ],
+   "drift": 0.0,
+   "picked": true
+  },
+  {
+   "key": "tot:ot:all:o:210.5",
+   "label": "ТБ 210.5 (с ОТ)",
+   "grp": "line",
+   "odds": 1.76,
+   "fair": 1.781,
+   "ev": -0.0116,
+   "p": 0.5616,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:o:214.5",
+   "label": "ТБ 214.5 (с ОТ)",
+   "grp": "line",
+   "odds": 2.09,
+   "fair": 2.125,
+   "ev": -0.0163,
+   "p": 0.47068,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:o:216.5",
+   "label": "ТБ 216.5 (с ОТ)",
+   "grp": "line",
+   "odds": 2.3,
+   "fair": 2.35,
+   "ev": -0.0213,
+   "p": 0.4255,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:o:213.5",
+   "label": "ТБ 213.5 (с ОТ)",
+   "grp": "line",
+   "odds": 1.98,
+   "fair": 2.027,
+   "ev": -0.023,
+   "p": 0.49346,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:o:212.5",
+   "label": "ТБ 212.5 (с ОТ)",
+   "grp": "line",
+   "odds": 1.89,
+   "fair": 1.937,
+   "ev": -0.0243,
+   "p": 0.51625,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "ml:ot:П2",
+   "label": "П2 (с ОТ)",
+   "grp": "main",
+   "odds": 3.17,
+   "fair": 3.251,
+   "ev": -0.0249,
+   "p": 0.30759,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:o:215.5",
+   "label": "ТБ 215.5 (с ОТ)",
+   "grp": "line",
+   "odds": 2.15,
+   "fair": 2.232,
+   "ev": -0.0368,
+   "p": 0.44801,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "ml:ot:П1",
+   "label": "П1 (с ОТ)",
+   "grp": "main",
+   "odds": 1.35,
+   "fair": 1.444,
+   "ev": -0.0652,
+   "p": 0.69241,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:u:211.5",
+   "label": "ТМ 211.5 (с ОТ)",
+   "grp": "line",
+   "odds": 1.95,
+   "fair": 2.169,
+   "ev": -0.101,
+   "p": 0.46101,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:u:213.5",
+   "label": "ТМ 213.5 (с ОТ)",
+   "grp": "line",
+   "odds": 1.77,
+   "fair": 1.974,
+   "ev": -0.1034,
+   "p": 0.50654,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:u:214.5",
+   "label": "ТМ 214.5 (с ОТ)",
+   "grp": "line",
+   "odds": 1.69,
+   "fair": 1.889,
+   "ev": -0.1055,
+   "p": 0.52932,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:u:215.5",
+   "label": "ТМ 215.5 (с ОТ)",
+   "grp": "line",
+   "odds": 1.62,
+   "fair": 1.812,
+   "ev": -0.1058,
+   "p": 0.55199,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:u:216.5",
+   "label": "ТМ 216.5 (с ОТ)",
+   "grp": "line",
+   "odds": 1.55,
+   "fair": 1.741,
+   "ev": -0.1095,
+   "p": 0.5745,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:u:212.5",
+   "label": "ТМ 212.5 (с ОТ)",
+   "grp": "line",
+   "odds": 1.84,
+   "fair": 2.067,
+   "ev": -0.1099,
+   "p": 0.48375,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  },
+  {
+   "key": "tot:ot:all:u:210.5",
+   "label": "ТМ 210.5 (с ОТ)",
+   "grp": "line",
+   "odds": 1.99,
+   "fair": 2.281,
+   "ev": -0.1276,
+   "p": 0.4384,
+   "tactics": [],
+   "drift": 0.0,
+   "picked": false
+  }
+ ]
+}
