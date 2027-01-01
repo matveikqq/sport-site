@@ -24614,7 +24614,11 @@
   "bank": false,
   "placed": "22:28",
   "result": null,
-  "control": true
+  "control": true,
+  "close_odds": 1.78,
+  "close_fair": 1.792,
+  "clv_fair": -0.0011,
+  "clv_wl": 0.0056
  },
  {
   "id": "2027-01-01-12-CLEAN-tot:ft:home:u:1.5",
@@ -24643,6 +24647,10 @@
   "result": null,
   "control": true,
   "control_kind": "clean",
-  "sport": "football"
+  "sport": "football",
+  "close_odds": 1.78,
+  "close_fair": 1.792,
+  "clv_fair": -0.0011,
+  "clv_wl": 0.0056
  }
 ]
