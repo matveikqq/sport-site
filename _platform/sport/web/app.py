@@ -56,11 +56,20 @@ def _ai_book_summary(ai):
     note = f"свободная стратегия · {sr[0]}–{sr[1]}" if len(sr) == 2 else "свободная стратегия"
     bk = dict(start=start, topups=0, settled_profit=settled_profit, balance=balance,
               open_stakes=open_stakes, available=available)
+    clvs = []
+    for b in done:
+        if b.get("clv") is not None:
+            clvs.append(float(b["clv"]))
+        elif b.get("close_odds") and b.get("odds"):
+            co = float(b["close_odds"])
+            if co > 0:
+                clvs.append(float(b["odds"]) / co - 1.0)
+    avg_clv = (sum(clvs) / len(clvs)) if clvs else None
     return dict(
         id="ai", name="Способ 3 · ИИ-банк", short="С3 ИИ",
         bank=bk, balance=balance, settled_profit=settled_profit,
         n=n, w=wins, p=pushes, l=n - wins - pushes, profit=settled_profit,
-        roi=(settled_profit / staked) if staked else None, ev=None, clv=None, clv_n=0,
+        roi=(settled_profit / staked) if staked else None, ev=None, clv=avg_clv, clv_n=len(clvs),
         note=note, full_width=True,
     )
 
