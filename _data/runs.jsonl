@@ -3689,3 +3689,5 @@
 {"ts": "2027-01-01 19:48:13", "kind": "settle", "settled": 0, "missing": ["Бирмингем – Портсмут (Second Half)", "Бристоль Сити – Вест Хэм (Second Half)", "Дерби Каунти – Блэкберн Роверс (Second Half)", "Мидлсбро – Престон (Second Half)", "Норвич Сити – Линкольн Сити (Second Half)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2027-01-01 19:58:15", "kind": "tick", "results": [{"n": 11, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2027-01-01 19:58:21", "kind": "settle", "settled": 8, "missing": ["Бирмингем – Портсмут (Second Half)"], "settled_bank": 0, "settled_control": 8, "settled_paper": 0}
+{"ts": "2027-01-01 20:08:12", "kind": "tick", "idle": true}
+{"ts": "2027-01-01 20:08:12", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
