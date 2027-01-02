@@ -3743,3 +3743,4 @@
 {"ts": "2027-01-02 03:03:26", "kind": "settle", "settled": 0, "missing": ["Вашингтон – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
 {"ts": "2027-01-02 03:13:26", "kind": "tick", "idle": true}
 {"ts": "2027-01-02 03:13:27", "kind": "settle", "settled": 0, "missing": ["Вашингтон – Сан-Антонио (In Progress)"], "settled_bank": 0, "settled_control": 0, "settled_paper": 0}
+{"ts": "2027-01-02 03:18:29", "kind": "tick", "results": [{"n": 2, "mode": "V", "status": "ok", "note": "", "checked_at": "2027-01-02 03:18:29", "kickoff": "03:30"}, {"n": 3, "mode": "V", "status": "ok", "note": "", "checked_at": "2027-01-02 03:18:29", "kickoff": "03:30"}]}
