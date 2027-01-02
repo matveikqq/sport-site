@@ -3746,3 +3746,4 @@
 {"ts": "2027-01-02 03:18:29", "kind": "tick", "results": [{"n": 2, "mode": "V", "status": "ok", "note": "", "checked_at": "2027-01-02 03:18:29", "kickoff": "03:30"}, {"n": 3, "mode": "V", "status": "ok", "note": "", "checked_at": "2027-01-02 03:18:29", "kickoff": "03:30"}]}
 {"ts": "2027-01-02 03:23:28", "kind": "tick", "results": [{"n": 4, "mode": "B", "status": "ok", "note": "", "bets": 0}]}
 {"ts": "2027-01-02 03:23:29", "kind": "settle", "settled": 2, "missing": [], "settled_bank": 0, "settled_control": 2, "settled_paper": 0}
+{"ts": "2027-01-02 03:33:27", "kind": "tick", "idle": true}
