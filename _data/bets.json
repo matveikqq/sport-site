@@ -25131,5 +25131,61 @@
   "score": "107:121",
   "profit": 0,
   "paper_profit": -1000
+ },
+ {
+  "id": "2027-01-02-7-CTRL-btts:ft:Нет",
+  "day": "2027-01-02",
+  "n": 7,
+  "match": "Кальяри – Дженоа",
+  "league": "Италия: Серия A",
+  "kickoff": "14:30",
+  "espn": "all:401875057",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 1.74,
+  "p": 0.56806,
+  "push": 0.0,
+  "fair": 1.76,
+  "ev": -0.0116,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "13:57",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2027-01-02-7-CLEAN-btts:ft:Нет",
+  "day": "2027-01-02",
+  "n": 7,
+  "match": "Кальяри – Дженоа",
+  "league": "Италия: Серия A",
+  "kickoff": "14:30",
+  "espn": "all:401875057",
+  "key": "btts:ft:Нет",
+  "label": "Обе забьют нет",
+  "grp": "line",
+  "odds": 1.74,
+  "p": 0.56806,
+  "push": 0.0,
+  "fair": 1.76,
+  "ev": -0.0116,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "13:57",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "football"
  }
 ]
