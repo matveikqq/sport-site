@@ -24959,5 +24959,61 @@
   "close_fair": 2.0,
   "clv_fair": -0.045,
   "clv_wl": 0.0
+ },
+ {
+  "id": "2027-01-02-5-CTRL-tot:ot:all:u:219.5",
+  "day": "2027-01-02",
+  "n": 5,
+  "match": "Хьюстон – Даллас",
+  "league": "США: NBA",
+  "kickoff": "04:30",
+  "espn": "nba:401910239",
+  "key": "tot:ot:all:u:219.5",
+  "label": "ТМ 219.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.94,
+  "p": 0.51073,
+  "push": 0.0,
+  "fair": 1.958,
+  "ev": -0.0092,
+  "tactics": [
+   "T5"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:53",
+  "result": null,
+  "control": true
+ },
+ {
+  "id": "2027-01-02-5-CLEAN-tot:ot:all:u:219.5",
+  "day": "2027-01-02",
+  "n": 5,
+  "match": "Хьюстон – Даллас",
+  "league": "США: NBA",
+  "kickoff": "04:30",
+  "espn": "nba:401910239",
+  "key": "tot:ot:all:u:219.5",
+  "label": "ТМ 219.5 (с ОТ)",
+  "grp": "line",
+  "odds": 1.94,
+  "p": 0.51073,
+  "push": 0.0,
+  "fair": 1.958,
+  "ev": -0.0092,
+  "tactics": [
+   "К0"
+  ],
+  "drift": null,
+  "ref": "внешний",
+  "stake": 0,
+  "bank": false,
+  "placed": "03:53",
+  "result": null,
+  "control": true,
+  "control_kind": "clean",
+  "sport": "nba"
  }
 ]
